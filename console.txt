@@ -1,0 +1,350 @@
+LPmud version : DW OS v1.02 on port 4242.
+Welcome to Discworld: the stuff of which dreams are made.
+
+Silently, slowly and surely, Great A'Tuin paddles through space, its
+great eyes surveying the dark, empty wastes before and behind it.
+Standing on A'Tuin's great back are four enormous elephants, straining
+under the colossal weight of the Discworld itself.  It sparkles with
+magic, reflects the light of the stars and generally fails to be as
+unobtrusive as possible.
+
+A large, floppy, black hat recedes into the distance, somehow looking
+satisfied at what it has left behind.
+
+Q - Quit
+M - Print this menu again
+D - Delete your character
+R - Request a temporary password
+U - Short list of who is on-line
+L - Short list of liaisons on-line
+P - Uptime
+F - Finger someone
+N - New character
+G - Guest character
+
+Or, enter your current character's name
+
+Your choice: 
+>> 'N'
+Welcome to Discworld: the mud that launched a thousand telnets, a mud based
+on the Discworld books by Terry Pratchett.
+
+Advice on choosing a name:
+
+ * Do NOT choose a NAME that is offensive, abusive or profane.
+
+ * Do not choose a name from the books OR a name that is similar to a
+   character from the books or the MUD.
+
+ * Do not choose a name that is a NOUN (animal, place, thing, substance,
+   etc.) since this is likely to cause conflicts.
+
+Enter the name you wish to play on Discworld or 'g' for a list of
+generated names: 
+
+>> 'Quillwick'
+Sorry, someone is already trying to create a character of that name.
+Please try again: 
+
+>> 'Barleyfold'
+You have chosen the name [barleyfold], is this correct [y/n]? 
+
+>> 'y'
+
+
+
+
+Advice on choosing a password:
+
+ * Please choose a password that you will remember but that will be hard
+   for others to guess -- your SO's name is NOT a good choice. :-)
+
+ * Do not share your password with anyone else.
+
+ * Anything that happens to your character is your responsibility.
+
+Forgotten Passwords:
+
+ For security reasons we can only send replacement passwords to the
+ address in your finger information.  If you do not set an email address
+ we cannot reset your password.
+
+Enter password: 
+
+>> '********'
+
+Enter password again: 
+
+>> '********'
+
+
+How would you like your name capitalised? [Barleyfold] 
+>> ''
+Should your character be male or female? 
+
+>> 'male'
+Are you using a screenreader? [yes/no/help] 
+
+>> 'no'
+
+
+To play on Discworld you must agree to the following terms and conditions:
+
+  * Profanity is not allowed on public channels.
+
+  * Harassment of any kind (including sexual and racial) is grounds for
+    immediate banishment.
+
+  * Use of robot scripts or triggers is not permitted.
+
+  * You may not have more than one character logged in at once.
+
+  * Bugs must be reported; abuse of bugs is often grounds for banishment.
+
+  * Giving out quest spoilers in public is not permitted.
+
+  * It is your responsibility to read, understand and adhere to the rules as
+    given in "help rules".
+
+Please read the terms and conditions CAREFULLY! (You have time, we'll be back
+in 30 seconds)
+
+Enter 'yes' if you agree to the terms or 'no' if you cannot.
+By typing 'yes' you signify that you have read, understand and agree to be
+bound by these terms and conditions: [yes/no]
+
+>> 'yes'
+
+You have never logged in before.
+
+     **************************************************************
+     * It is your responsibility to know and adhere to the rules. *
+     * If you are not sure what they are read 'help rules'.       *
+     * Ignorance of the rules will not be accepted as a defence.  *
+     **************************************************************
+
+
+> Queued command: look
+Please set your finger information with "chfn".
+
+The 'help' command contains extensive documentation. In addition
+the command 'help essentials' provides details of many basic
+commands.
+
+If you get stuck the command 'newbie' can be used to ask for
+assistance.
+
+
+Inventory regeneration complete.
+
+
+=== login ===
+LPmud version : DW OS v1.02 on port 4242.
+Welcome to Discworld: the stuff of which dreams are made.
+
+Silently, slowly and surely, Great A'Tuin paddles through space, its
+great eyes surveying the dark, empty wastes before and behind it.
+Standing on A'Tuin's great back are four enormous elephants, straining
+under the colossal weight of the Discworld itself.  It sparkles with
+magic, reflects the light of the stars and generally fails to be as
+unobtrusive as possible.
+
+A large, floppy, black hat recedes into the distance, somehow looking
+satisfied at what it has left behind.
+
+Q - Quit
+M - Print this menu again
+D - Delete your character
+R - Request a temporary password
+U - Short list of who is on-line
+L - Short list of liaisons on-line
+P - Uptime
+F - Finger someone
+N - New character
+G - Guest character
+
+Or, enter your current character's name
+
+Your choice: 
+>> 'Barleyfold'
+                                   Discworld
+                     Where all your dreams can't come true.
+
+                                   Auditors                                   
+                                 Wodan    Sojan
+                              Taffyd          Pit     
+
+                          Avatar of the Apocralypse
+                                   Pinkfish 
+
+                                    
+
+Please imagine a very nice picture of four Elephants standing on the back of
+a Turtle (sex unknown) swimming through space.  On the Elephants rests the
+Disc of the world, garlanded by the long waterfall at its vast circumference
+and domed by the baby blue vault of heaven.  Imagine this, because there is
+not enough room here to draw it.
+
+Enter password: 
+
+>> '********'
+You are already playing.
+Throw the other copy out? (y/n/restart/help)
+
+
+=== login ===
+LPmud version : DW OS v1.02 on port 4242.
+Welcome to Discworld: the stuff of which dreams are made.
+
+Silently, slowly and surely, Great A'Tuin paddles through space, its
+great eyes surveying the dark, empty wastes before and behind it.
+Standing on A'Tuin's great back are four enormous elephants, straining
+under the colossal weight of the Discworld itself.  It sparkles with
+magic, reflects the light of the stars and generally fails to be as
+unobtrusive as possible.
+
+A large, floppy, black hat recedes into the distance, somehow looking
+satisfied at what it has left behind.
+
+Q - Quit
+M - Print this menu again
+D - Delete your character
+R - Request a temporary password
+U - Short list of who is on-line
+L - Short list of liaisons on-line
+P - Uptime
+F - Finger someone
+N - New character
+G - Guest character
+
+Or, enter your current character's name
+
+Your choice: 
+>> 'Barleyfold'
+                                   Discworld
+                     Where all your dreams can't come true.
+
+                                   Auditors                                   
+                                 Wodan    Sojan
+                              Taffyd          Pit     
+
+                          Avatar of the Apocralypse
+                                   Pinkfish 
+
+                                    
+
+Please imagine a very nice picture of four Elephants standing on the back of
+a Turtle (sex unknown) swimming through space.  On the Elephants rests the
+Disc of the world, garlanded by the long waterfall at its vast circumference
+and domed by the baby blue vault of heaven.  Imagine this, because there is
+not enough room here to draw it.
+
+Enter password: 
+
+>> '********'
+You are already playing.
+Throw the other copy out? (y/n/restart/help)
+
+>> 'y'
+     @      A swift glance around this cosy hut reveals a small cot and an open
+     +      window, looking out over a welcoming village.  A very large and
+            informative sign has been hung on the wall.
+            Type read sign to read it.
+            When you are done here (and have read the help file!), you can
+            start the introduction by typing south.
+            There are two obvious exits: south and climb through window.
+            A large sign is hanging on a wall.
+> 
+>> 'quit'
+A small gecko takes your hand and rushes you to the departure lounge.
+Greco the Departure Gecko starts inspecting all your items and scribbling on a
+notepad.
+> 
+
+=== login ===
+LPmud version : DW OS v1.02 on port 4242.
+Welcome to Discworld: the stuff of which dreams are made.
+
+Silently, slowly and surely, Great A'Tuin paddles through space, its
+great eyes surveying the dark, empty wastes before and behind it.
+Standing on A'Tuin's great back are four enormous elephants, straining
+under the colossal weight of the Discworld itself.  It sparkles with
+magic, reflects the light of the stars and generally fails to be as
+unobtrusive as possible.
+
+A large, floppy, black hat recedes into the distance, somehow looking
+satisfied at what it has left behind.
+
+Q - Quit
+M - Print this menu again
+D - Delete your character
+R - Request a temporary password
+U - Short list of who is on-line
+L - Short list of liaisons on-line
+P - Uptime
+F - Finger someone
+N - New character
+G - Guest character
+
+Or, enter your current character's name
+
+Your choice: 
+>> 'Barleyfold'
+                                   Discworld
+                     Where all your dreams can't come true.
+
+                                   Auditors                                   
+                                 Wodan    Sojan
+                              Taffyd          Pit     
+
+                          Avatar of the Apocralypse
+                                   Pinkfish 
+
+                                    
+
+Please imagine a very nice picture of four Elephants standing on the back of
+a Turtle (sex unknown) swimming through space.  On the Elephants rests the
+Disc of the world, garlanded by the long waterfall at its vast circumference
+and domed by the baby blue vault of heaven.  Imagine this, because there is
+not enough room here to draw it.
+
+Enter password: 
+
+>> '********'
+
+You last logged in from host81-136-247-247.in-addr.btopenworld.com (::ffff:81.136.247.247) and are currently logged in from host81-136-247-247.in-addr.btopenworld.com (::ffff:81.136.247.247).
+
+     **************************************************************
+     * It is your responsibility to know and adhere to the rules. *
+     * If you are not sure what they are read 'help rules'.       *
+     * Ignorance of the rules will not be accepted as a defence.  *
+     **************************************************************
+
+
+Queued command: look
+Please set your finger information with "chfn".
+
+Inventory regeneration complete.
+     @      A swift glance around this cosy hut reveals a small cot and an open
+     +      window, looking out over a welcoming village.  A very large and
+            informative sign has been hung on the wall.
+            Type read sign to read it.
+            When you are done here (and have read the help file!), you can
+            start the introduction by typing south.
+            There are two obvious exits: south and climb through window.
+            A large sign is hanging on a wall.
+
+>> 'quit'
+A small gecko takes your hand and rushes you to the departure lounge.
+Greco the Departure Gecko starts inspecting all your items and scribbling on a
+notepad.
+> Greco the Departure Gecko smiles brightly.
+Greco the Departure Gecko exclaims: Well, everything seems to be in order.  Bye
+     bye!
+Greco the Departure Gecko waves.
+You clamber aboard the giant spider.  It opens the door, releases a thread of
+silk out into space and, after a brief pause, climbs out after it possibly
+never to be seen again...
+Do come again!
+
+[[EOF]]

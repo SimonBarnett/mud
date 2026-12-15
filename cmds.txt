@@ -1,0 +1,628 @@
+east
+east
+south
+get voucher from satchel
+ask krazzander about talkers
+exchange voucher for talker
+wear bracelet
+north
+west
+west
+north
+north
+south
+south
+south
+south
+south
+south
+south
+south
+south
+south
+south
+south
+south
+south
+locate mime
+north
+east
+east
+east
+east
+east
+northeast
+east
+east
+northeast
+east
+east
+east
+east
+northeast
+east
+east
+northeast
+east
+northeast
+east
+northeast
+north
+northeast
+north
+northeast
+north
+northeast
+north
+northeast
+southwest
+south
+southwest
+southwest
+west
+south
+southwest
+west
+southwest
+west
+west
+west
+southwest
+west
+west
+southwest
+west
+west
+west
+southwest
+west
+west
+west
+southwest
+west
+west
+west
+west
+west
+east
+north
+north
+north
+north
+north
+north
+north
+north
+north
+north
+north
+north
+northwest
+east
+south
+east
+south
+east
+east
+east
+east
+west
+consider rat
+west
+consider rat
+kill rat
+east
+east
+east
+northeast
+east
+east
+northeast
+northeast
+east
+east
+east
+east
+west
+southeast
+southeast
+southeast
+northwest
+west
+east
+northwest
+northwest
+west
+west
+southwest
+north
+east
+east
+advance fighting.defence.dodging
+east
+southeast
+southeast
+southeast
+southeast
+southeast
+southeast
+south
+south
+southwest
+southwest
+southwest
+southwest
+northeast
+northwest
+southwest
+score
+advance fighting.defence.dodging
+advance fighting.defence.parrying
+advance fighting.defence.dodging
+advance fighting.defence.parrying
+advance fighting.defence.dodging
+advance fighting.defence.parrying
+advance fighting.defence.dodging
+advance fighting.defence.parrying
+advance fighting.defence.parrying
+advance fighting.special
+advance fighting.special.tactics
+advance adventuring.health
+advance adventuring.health
+advance other.commands
+commands
+skills
+score
+northeast
+southeast
+southwest
+west
+west
+west
+west
+northwest
+north
+northwest
+north
+northwest
+north
+northwest
+north
+west
+southwest
+west
+west
+west
+west
+west
+south
+south
+south
+south
+south
+comfort man
+put card in satchel
+north
+north
+north
+north
+north
+east
+east
+east
+east
+east
+northeast
+east
+southeast
+south
+southeast
+southeast
+south
+southeast
+south
+southeast
+east
+southeast
+east
+east
+east
+northwest
+northeast
+northwest
+southwest
+advance fighting.defence.dodging
+advance fighting.defence.parrying
+advance fighting.defence.dodging
+advance fighting.defence.parrying
+advance fighting.defence.dodging
+advance fighting.defence.parrying
+advance fighting.defence.dodging
+advance fighting.defence.parrying
+advance fighting.defence.dodging
+advance fighting.defence.parrying
+advance fighting.defence.dodging
+advance fighting.defence.parrying
+advance fighting.defence.dodging
+advance fighting.defence.parrying
+advance fighting.special
+advance fighting.special.tactics
+advance adventuring.health
+advance adventuring.health
+advance adventuring.health
+advance adventuring.health
+score
+northeast
+southeast
+southwest
+west
+west
+west
+northwest
+northwest
+north
+northwest
+north
+northwest
+north
+west
+southwest
+west
+west
+west
+west
+west
+south
+south
+south
+south
+south
+south
+south
+south
+south
+south
+south
+south
+south
+south
+south
+south
+south
+south
+north
+north
+north
+north
+north
+north
+look sign
+read sign
+south
+south
+look flats
+south
+south
+south
+south
+north
+enter five
+look houses
+north
+north
+north
+north
+east
+east
+up
+up
+south
+east
+north
+up
+search nest
+put key in satchel
+down
+south
+west
+north
+down
+down
+west
+west
+get key from satchel
+west
+west
+press switch
+down
+up
+put card in satchel
+put key in satchel
+east
+get key from satchel
+unlock east door with key
+open east door
+east
+east
+put key in satchel
+north
+north
+north
+north
+north
+north
+north
+north
+north
+north
+north
+north
+north
+[[BLANK]]
+north
+south
+east
+east
+east
+east
+east
+northeast
+east
+east
+west
+west
+southwest
+west
+west
+west
+west
+west
+west
+west
+west
+west
+north
+north
+north
+north
+north
+north
+north
+northeast
+northeast
+northeast
+northeast
+northwest
+north
+northeast
+get trousers
+get tunic
+get pumps
+put trousers in satchel
+put tunic in satchel
+put pumps in satchel
+north
+northwest
+west
+get shirt
+put shirt in satchel
+southwest
+get pence
+northeast
+north
+get dress
+put dress in satchel
+get jacket
+put jacket in satchel
+get trousers
+put trousers in satchel
+get shoes
+put shoes in satchel
+north
+drop shoes
+north
+east
+east
+west
+west
+south
+south
+south
+southwest
+south
+get pence
+get trendy shirt
+put trendy shirt in satchel
+get white shirt
+put white shirt in satchel
+get jacket
+put jacket in satchel
+drop trendy shirt
+drop white shirt
+drop jacket
+southeast
+south
+north
+east
+south
+southeast
+southeast
+southeast
+northwest
+northwest
+southwest
+southwest
+southwest
+southwest
+south
+south
+south
+south
+south
+south
+south
+east
+east
+east
+east
+east
+south
+north
+east
+east
+south
+look in satchel
+get jacket from satchel
+sell jacket
+get dress from satchel
+sell dress
+get pumps from satchel
+sell pumps
+get tunic from satchel
+sell tunic
+get trousers from satchel
+sell trousers
+sell trousers
+north
+east
+east
+northeast
+east
+east
+northeast
+northeast
+east
+east
+east
+west
+southeast
+southeast
+southeast
+southeast
+southeast
+south
+southwest
+southwest
+northwest
+southwest
+score
+advance fighting.defence.dodging
+advance fighting.defence.dodging
+advance fighting.defence.dodging
+advance fighting.defence.dodging
+advance fighting.defence.dodging
+advance fighting.defence.dodging
+advance fighting.defence.dodging
+advance fighting.defence.dodging
+score
+advance fighting.defence.parrying
+advance fighting.defence.parrying
+advance fighting.defence.parrying
+advance fighting.defence.parrying
+advance fighting.defence.parrying
+advance fighting.defence.parrying
+advance fighting.defence.parrying
+advance fighting.defence.parrying
+advance fighting.special
+advance fighting.special
+advance fighting.special
+advance fighting.special.tactics
+advance adventuring.health
+advance adventuring.health
+advance adventuring.health
+advance adventuring.health
+score
+skills
+commands
+skills other
+skills people
+advance commands
+help commands
+command_list
+help command_list
+skills languages
+skills primaries
+skills languages
+syntax learn
+learn commands from hatchett
+ask hatchett about commands
+learn guard from hatchett
+learn feint from hatchett
+learn judge from hatchett
+learn bash from hatchett
+say teach me please
+northwest
+southeast
+southwest
+northeast
+southwest
+southwest
+southeast
+northwest
+northeast
+northwest
+say teach me please
+southeast
+northeast
+northeast
+southeast
+southwest
+west
+west
+west
+northwest
+northwest
+north
+northwest
+north
+northwest
+north
+west
+southwest
+west
+west
+south
+list
+buy torch
+inventory
+put torch in satchel
+north
+east
+east
+northeast
+east
+south
+southeast
+south
+southeast
+south
+southeast
+southeast
+east
+east
+east
+northeast
+northwest
+southwest
+southwest
+get lightable torch from satchel
+hold torch
+light torch
+look
+northeast
+unhold torch
+get torch
+inventory
+put torch in satchel
+southwest
+get lightable torch from satchel
+hold torch
+light torch
+northwest
+unhold torch
+say teach me please
+help here
+[[BLANK]]
+learn feint from bacchus
+put torch in satchel
+quit
