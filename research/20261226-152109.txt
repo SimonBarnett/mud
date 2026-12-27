@@ -1,0 +1,18 @@
+query: Discworld MUD: given these skills, which fighting skill should I train next with XP?
+
+context:
+fighting.defence.parrying 120, fighting.melee.sword 110, fighting.special.weapon 112, fighting.special.tactics 155
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+What's on your mind?
+Running routes near me with a 5k loop
+What are the best coffee brewing methods and their differences?
+Recommend the best digital cameras under £50

@@ -1,0 +1,32 @@
+query: Discworld MUD stable help retro raise and horse doctor treat
+
+context:
+Official help: stable syntax includes retro to be more or less docile, and raise. Horse doctor syntax is treat. Dobin is a ghost.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Discworld MUD stable help retro raise and horse doctor treat Official help: stable syntax includes retro to be more or less docile, and raise. Horse doctor syntax is treat. Dobin is a ghost.
+Discworld MUD stable help retro raise and horse doctor treat
+
+Official help: stable syntax includes retro to be more or less docile, and raise. Horse doctor syntax is treat. Dobin is a ghost.
+AI Mode reply for Discworld MUD stable help retro raise and horse doctor treat Official help: stable syntax includes retro to be more or less docile, and raise. Horse doctor syntax is treat. Dobin is a ghost.
+Based on the Discworld MUD Wiki and in-game mechanics, stables adjust mount traits and cure sick horses, though ghost mounts like Dobin do not require living medical treatment. 
+Stable Commands (retro and raise)
+Retrophrenology (retro): Allows you to rebalance your mount's traits at a stable. You can make the mount more docile (which increases docility while reducing another trait, making it easier to ride and handle) or less docile (which lowers docility to boost another trait like speed or strength).
+Raise (raise): In Discworld MUD, raise refers to bringing a dead character or mount back to life. (Note: Exact stable-specific syntax for raise is not documented on the public wiki, so check help stable directly in-game for the exact parameter order). 
+Horse Doctor (treat)
+NPC Horse Doctor: You can visit the horse doctor at the Horsepital in the
+Discworld MUD stable help retro raise and horse doctor treat
+
+Official help: stable syntax includes retro to be more or less docile, and raise. Horse doctor syntax is treat. Dobin is a ghost.
+Searching 
+AI Mode reply for Discworld MUD stable help retro raise and horse doctor treat Official help: stable syntax includes retro to be more or less docile, and raise. Horse doctor syntax is treat. Dobin is a ghost.
+Skip to previous prompt
+AI Mode is thinking about your query 

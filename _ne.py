@@ -1,0 +1,10 @@
+import cmd1
+
+for n in range(8):
+    chunk = cmd1.one("northeast", 25, 1.4)
+    flat = " ".join(chunk.split())
+    print(n, flat[-220:])
+    low = flat.lower()
+    if "filigree" in low or "what?" in low or "one obvious" in low:
+        print("MARK")
+        break

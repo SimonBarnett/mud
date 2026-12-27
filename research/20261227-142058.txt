@@ -1,0 +1,57 @@
+query: In Discworld MUD, what command deletes an alias? Is it unalias name?
+
+context:
+Barleyfold nickname help says unnickname deletes a nickname. Need the alias delete command for a host delete button.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: In Discworld MUD, what command deletes an alias? Is it unalias name? Barleyfold nickname help says unnickname deletes a nickname. Need the alias delete command for a host delete button.
+In Discworld MUD, what command deletes an alias? Is it unalias name?
+
+Barleyfold nickname help says unnickname deletes a nickname. Need the alias delete command for a host delete button.
+AI Mode reply for In Discworld MUD, what command deletes an alias? Is it unalias name? Barleyfold nickname help says unnickname deletes a nickname. Need the alias delete command for a host delete button.
+Yes, the command to delete an alias in Discworld MUD is unalias <name>. 
+Syntax. Type unalias <name> (for example, unalias lw) to permanently delete that alias from your character.
+Confirmation output. When executed, the MUD returns a confirmation message formatted as: Successfully unaliased "<name>": <command>.
+In-game documentation. You can verify additional syntax or bulk-removal options directly via the official Discworld MUD alias documentation or by running help unalias in-game.⁠
+Discworld Mud
+ 
++1
+If you are wiring up client automation or a host UI for Discworld MUD, let me know if you need the exact command formats
+Discworld MUD Wiki
+Alias - Discworld MUD Wiki
+23 May 2024 — To remove an alias, use the command 'unalias '. You can prevent the executing of an alias by preceeing it with noalias: called 'fi...
+Discworld Mud
+Discworld MUD
+You can check all your aliases by simply typing "alias" You can get rid of an unwanted alias with the command "unalias". For a com...
+In Discworld MUD, what command deletes an alias? Is it unalias name?
+
+Barleyfold nickname help says unnickname deletes a nickname. Need the alias delete command for a host delete button.
+AI Mode reply for In Discworld MUD, what command deletes an alias? Is it unalias name? Barleyfold nickname help says unnickname deletes a nickname. Need the alias delete command for a host delete button.
+Yes, the command to delete an alias in Discworld MUD is unalias <name>. 
+Syntax. Send unalias <name> (for example, unalias lw) to remove that specific alias.
+Server confirmation. The MUD outputs Successfully unaliased "<name>": <command> upon deletion.
+Documentation. Additional flags and syntax details are covered on the Discworld MUD alias documentation page and via help unalias in-game.⁠
+Discworld Mud
+ 
++1
+If you are building client automation or a host UI for Discworld MUD, let me know if you need the exact command formats for:
+Creating or overwriting aliases (alias)
+Editing existing aliases (ealias)
+Listing or parsing saved aliases (qalias / alias)
+AI responses may include mistakes. Learn more
+Discworld MUD Wiki
+Alias - Discworld MUD Wiki
+23 May 2024 — To remove an alias, use the command 'unalias '. You can prevent the executing of an alias by preceeing it with noalias: alias comm...
+Discworld Mud
+Discworld MUD
+You can get rid of an unwanted alias with the command "unalias". For a complete tutorial, see help alias tutorial. For a more in-d...
+Skip to previous prompt
+AI Mode response is ready

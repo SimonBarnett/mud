@@ -1,0 +1,283 @@
+PROCS
+12336|pythonw.exe|"C:\Python\Python312\pythonw.exe" -u C:\mud\spectator.py
+15436|grok.exe|grok  --resume
+1428|disc.exe|"C:\mud\disc.exe" 
+13068|grok.exe|"C:\Users\Administrator\.grok\bin\grok.exe" -r 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+10260|python.exe|C:\Python\Python312\python.exe -u C:\mud\play_session.py
+4248|python.exe|"C:\Python\Python312\python.exe" -u C:\mud\_dobin_status.py
+FILE mapgo.pid MISSING
+FILE mapgo.stop MISSING
+FILE mapgo.log size=490 mtime=2026-12-26 20:15:42
+FILE cmds.txt size=963026 mtime=2026-12-26 20:16:07
+FILE play-console.txt size=67644333 mtime=2026-12-26 20:16:12
+CMDS_TAIL
+put grooming kit in backpack
+get two medium-sized burlap sacks from hole
+put two medium-sized burlap sacks in backpack
+get two Gammer Smith apples from hole
+put two Gammer Smith apples in backpack
+get huge brown towel from hole
+put huge brown towel in backpack
+get pair of brown leather saddlebags from hole
+put pair of brown leather saddlebags in backpack
+get pack saddle from hole
+put pack saddle in backpack
+get pack saddle from hole
+get pair of brown leather saddlebags from hole
+get pack saddle from hole
+l hole
+alias spw southwest;southwest;south;east;east;east;south;south;southwest;south;south;south;south;southwest;south;south;south;southwest;south;south;south;southwest;south;south;south;south;southeast;east;southeast;south;south;south;southeast;south;southeast;east;south;south;south;south;south;south;southwest;south;southwest;south;east;southeast;southeast;southeast;northeast;northeast;northeast;northeast;east;east
+spw
+get two Gammer Smith apples from backpack
+put pair of brown leather saddlebags in backpack
+east
+north
+look
+south
+south
+i
+CONSOLE_TAIL
+rchants trying their best to relieve you of it.  The
+  -$-@-$-$- Plaza stretches away in practically all directions, offering a
+  /|x|x|x|x myriad choice of escape routes if needed.
+ *-&-$-*-$- Several groups of people can be seen walking past, quite
+ |/    |x|x energetically.  Either this neighbourhood is near one of the busier
+ &      -$- areas of the city, or people are just in a hurry to get away.
+  \         It is a reasonably hot secundus summer's morning with almost no
+            wind and a beautifully clear sky.
+            There are seven obvious exits: northeast, north, west, southeast,
+            east, south and southwest.
+            A bored palace guard and a tired palace guard are standing here.
+            A street lamp is emitting a grimy light here.
+A paperboy moves northeast onto part of the middle of the Plaza of Broken
+Moons.
+The bored palace guard exclaims: "Join The Guard For Excitement and Adventure",
+     ha!
+     &-&    Oh, dear.  The Plaza of Broken Moons seems never ending from here. 
+  \ /|x|\|  It is all around, full of merchants, traders, thieves, shoppers and
+   $-$-$-$- anyone else who has gotten trapped in its maze of stalls and shops.
+  /|x|x|x|/ The Plaza offers everything a shopper could want.  Well, assuming
+ &-$-@-$-$- you want to be ripped off, that is...
+ |x|x|x|x|\ Several groups of people can be seen walking past, quite
+ &-$-*-$-$  energetically.  Either this neighbourhood is near one of the busier
+     |x|x|  areas of the city, or people are just in a hurry to get away.
+    -*-$-*- It is a reasonably hot secundus summer's morning with almost no
+     |   |  wind and a beautifully clear sky.
+            There are eight obvious exits: north, northwest, southeast,
+            southwest, northeast, west, east and south.
+            A paperboy and Hoff Buchannon are standing here.
+            A street lamp is emitting a grimy light here and the corpse of an
+            angry boot-faced cat and the corpse of a mad alley cat are on the
+            ground.
+You get two Gammer Smith apples from a pocket in a large backpack.
+The pair of brown leather saddlebags is too heavy to put in a pocket in the
+large backpack.
+The paperboy loudly exclaims: The Green Slab!  The two hundred and second
+     edition, out now!  Buy it while it's hot off the presses!
+You get a nagging feeling that you have forgotten about the blood bay horse.
+A wise wizard moves northwest and leaves the Plaza of Broken Moons.
+An old wizard moves southwest onto the south side of the Plaza of Broken Moons.
+A dirty pigeon moves west onto part of the middle of the Plaza of Broken Moons.
+A good-natured warrior arrives from the southwest.
+Someone moves south onto southwest side of the Plaza of Broken Moons.
+Someone moves east onto part of the middle of the Plaza of Broken Moons.
+The sound of someone being pummelled comes from the east.
+The paperboy leaves northwest.
+On the northwest side of the Plaza of Broken Moons, the paperboy loudly
+     exclaims: The Green Slab!  The two hundred and second edition, out now! 
+     Buy it while it's hot off the presses!
+The good-natured warrior exclaims: Ha, ha!
+A paperboy moves northwest and leaves the Plaza of Broken Moons.
+On the northwest side of the Plaza of Broken Moons, Wee Wicauclya says with a
+     Lancrastian accent: All these handsome young men!  All of those back in
+     Blackglass think debonair is when you smooth down your hair beforehand.
+The good-natured warrior scratches himself.
+A lean warrior moves east onto the east side of the Plaza of Broken Moons.
+Someone moves west onto southwest side of the Plaza of Broken Moons.
+Someone moves north onto part of the middle of the Plaza of Broken Moons.
+The good-natured warrior leaves south.
+Hoff Buchannon says: Iiiiiii.... Speared on an Urge.
+A paperboy moves into the Plaza of Broken Moons from the northwest.
+Hoff Buchannon says: I'm on the veerge
+A wise wizard moves into the Plaza of Broken Moons from the northwest.
+Hoff Buchannon says: Of thinking you love meeeeee...
+A dwarf carrying a bag of rats wanders past in search of some ketchup.
+On part of the middle of the Plaza of Broken Moons, the paperboy loudly
+     exclaims: The Green Slab!  The two hundred and second edition, out now! 
+     Buy it while it's hot off the presses!
+A good-natured warrior moves east onto part of the middle of the Plaza of
+Broken Moons.
+A paperboy moves southwest onto the south side of the Plaza of Broken Moons.
+On the north side of the Plaza of Broken Moons, the haughty woman exclaims: My
+     husband is just rolling in money now!
+A tired palace guard and a bored palace guard move south onto southwest side of
+the Plaza of Broken Moons.
+A paperboy moves south onto part of the middle of the Plaza of Broken Moons.
+
+>> 'east'
+   &-&      A maze of stalls makes this area in the middle of the Plaza of
+  /|x|\|    Broken Moons seem a lot bigger than it actually is.  The Plaza is
+ &-$-$-$-   designed to surround and overwhelm the shopper, making them so
+ |x|x|x|/   desperate to get out that they will buy anything to get rid of
+ &-$-@-$-$- their money, at which point they are very quickly shown the exit. 
+ |x|x|x|\   Still, there are sights to be seen and useful things to be bought
+ &-$-$-$    for those that persist in their exploration.
+   |x|x|    Several groups of people can be seen walking past, quite
+  -$-$-*-   energetically.  Either this neighbourhood is near one of the busier
+   |   |    areas of the city, or people are just in a hurry to get away.
+            It is a reasonably hot secundus summer's morning with almost no
+            wind and a beautifully clear sky.
+            There are eight obvious exits: north, northwest, southeast,
+            southwest, northeast, west, east and south.
+            A mercenary is standing here.
+            A street lamp is emitting a grimy light here.
+> 
+>> 'north'
+On the north side of the Plaza of Broken Moons, the haughty woman exclaims: My
+     husband is just rolling in money now!
+   &-&      This is a huge open area where the Plaza of Broken Moons combines
+   |x|      with the wide expanse of The Cham to the north.  The crowds surge
+   $-$      past as they travel between the two major shopping areas, looking
+  /|x|\|    for that elusive bargain, while the traders and merchants do their
+ &-$-@-$-   best to relieve that same crowd of their money without hurting
+ |x|x|x|/   their profit margin.  The Plaza stretches away to the south and
+ &-$-$-$-   continues east and west from here.
+ |x|x|x|\   Several groups of people can be seen walking past, quite
+ &-$-$-$    energetically.  Either this neighbourhood is near one of the busier
+   |x|x|    areas of the city, or people are just in a hurry to get away.
+            It is a reasonably hot secundus summer's morning with almost no
+            wind and a beautifully clear sky.
+            There are seven obvious exits: north, northwest, southeast,
+            southwest, west, east and south.
+            A travelling potter, a tall merchant, six little old ladies and a
+            scruffy crow are standing here.
+            A street lamp is emitting a grimy light here.
+> 
+>> 'look'
+   &-&      This is a huge open area where the Plaza of Broken Moons combines
+   |x|      with the wide expanse of The Cham to the north.  The crowds surge
+   $-$      past as they travel between the two major shopping areas, looking
+  /|x|\|    for that elusive bargain, while the traders and merchants do their
+ &-$-@-$-   best to relieve that same crowd of their money without hurting
+ 39;49m|x|x|x|/   their profit margin.  The Plaza stretches away to the south and
+ &-$-$-$-   continues east and west from here.
+ |x|x|x|\   Several groups of people can be seen walking past, quite
+ &-$-$-$    energetically.  Either this neighbourhood is near one of the busier
+   |x|x|    areas of the city, or people are just in a hurry to get away.
+            It is a reasonably hot secundus summer's morning with almost no
+            wind and a beautifully clear sky.
+            There are seven obvious exits: north, northwest, southeast,
+            southwest, west, east and south.
+            A travelling potter, a tall merchant, six little old ladies and a
+            scruffy crow are standing here.
+            A street lamp is emitting a grimy light here.
+> 
+>> 'south'
+The little old lady stares into space.
+   &-&      A maze of stalls makes this area in the middle of the Plaza of
+  /|x|\|    Broken Moons seem a lot bigger than it actually is.  The Plaza is
+ &-$-$-$-   designed to surround and overwhelm the shopper, making them so
+ |x|x|x|/   desperate to get out that they will buy anything to get rid of
+ &-$-@-$-$- their money, at which point they are very quickly shown the exit. 
+ |x|x|x|\   Still, there are sights to be seen and useful things to be bought
+ &-$-$-$    for those that persist in their exploration.
+   |x|x|    Several groups of people can be seen walking past, quite
+  0m-$-$-*-   energetically.  Either this neighbourhood is near one of the busier
+   |   |    areas of the city, or people are just in a hurry to get away.
+            It is a reasonably hot secundus summer's morning with almost no
+            wind and a beautifully clear sky.
+            There are eight obvious exits: north, northwest, southeast,
+            southwest, northeast, west, east and south.
+            A mercenary is standing here.
+            A street lamp is emitting a grimy light here.
+> 
+>> 'south'
+ &-&-&-&-   The Plaza of Broken Moons is all around, pulsing with the hustle
+ |x|x|x|/   and bustle of traders and shoppers trying to do their best to outdo
+ &-$-$-$-   each other.  The area is not just for traders, it is a busy
+ |x|x|x|\   thoroughfare for those wanting to go from where they are to
+ &-$-@-$    somewhere else, preferably somewhere that isn't as dangerous as
+   |x|x|    most of Ankh-Morpork.
+  -$-$-*-   Several groups of people can be seen walking past, quite
+   |   |    energetically.  Either this neighbourhood is near one of the busier
+            areas of the city, or people are just in a hurry to get away.
+            It is a reasonably hot secundus summer's morning with almost no
+            wind and a beautifully clear sky.
+            There are eight obvious exits: north, northwest, southeast,
+            southwest, northeast, west, east and south.
+            A lean warrior, a good-natured warrior, a blood bay horse and Aunty
+            Gwaulind are standing here.
+            A street lamp is emitting a grimy light here and a blackened piece
+            of wreckage is lying in a deep crater.
+> The blood bay horse nickers at you in greeting.
+An officer of the Watch proceeds past, his eyes on the look-out for any
+miscreanting in progress.
+The blood bay horse's tummy rumbles.
+A paperboy moves west and leaves the Plaza of Broken Moons.
+
+>> 'i'
+The lean warrior exclaims: You should have seen me slay the puzuma!
+You are unburdened (47%) by:
+Wearing : a pair of dark grflx hide boots, a pair of sturdy black grflx leather
+          gloves, a jagged grflx leather bevor, a durable loose-fitting brown
+          linen cloak and a crested steel helm.
+(under) : a pair of leather greaves, a pair of gleaming grflx leather leggings,
+          a mail hauberk, a steel breastplate, a soft grflx leather shirt, a
+          durable simple brown leather shoulder pouch, a durable brown linen
+          medium satchel, a light brown waterskin, a large backpack, a sabre
+          scabbard and a belt loop.
+Carrying: two Gammer Smith apples, a pack saddle and a pair of brown leather
+          saddlebags.
+Your purse contains 6 Ankh-Morpork dollars, 4 Ankh-Morpork ten-pence, one
+Agatean Empire half-rhinu and 10 Agatean Empire saveloy-rhinus.
+> The good-natured warrior leaves northeast.
+
+LAST 'blood bay' idx=44053908
+lying in a deep crater.
+> The blood bay horse nickers at you in greeting.
+An officer of the Watch proceeds past, his eyes on the look-out for any
+miscreanting in progress.
+The blood bay horse's tummy rumbles.
+A paperboy moves west and leaves the Plaza of Broken Moons.
+
+>> 'i'
+The lean warrior exclaims: You should have seen me slay the puzuma!
+You are unburdened (47%) by:
+Wearing : a pair
+LAST 'dobin' idx=43943760
+ow you, but he is having none of
+it.
+> To the northwest, Old Tom, the tongueless and magical octiron bell of Unseen
+     University, tolls eleven sonorous silences.
+
+>> 'lead dobin'
+You try to convince the blood bay horse to follow you, but he is having none of
+it.
+> A travelling potter moves east onto the east side of the Plaza of Broken Moons.
+
+>> 'look north'
+A maze of stalls makes t
+LAST 'forgotten about' idx=44045360
+
+The paperboy loudly exclaims: The Green Slab!  The two hundred and second
+     edition, out now!  Buy it while it's hot off the presses!
+You get a nagging feeling that you have forgotten about the blood bay horse.
+A wise wizard moves northwest and leaves the Plaza of Broken Moons.
+An old wizard moves southwest onto the south side of the Plaza of Broken Moons.
+A dirty pigeon moves west onto p
+LAST 'cannot find "blood bay' idx=39478146
+turn":
+return <mount> to <dealer>                  
+> 
+>> 'return dobin to prinscilla'
+Cannot find "blood bay horse", no match.
+> 
+>> 'return blood bay horse to prinscilla'
+Cannot find "blood bay horse", no match.
+> 
+>> 'shout dobin'
+You shout: dobin
+> 
+>> 'look'
+     @+     This walled field is filled with grass and flowers, which look
+            rather munched on.  There's an old 

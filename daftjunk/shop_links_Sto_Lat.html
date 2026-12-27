@@ -1,0 +1,102 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Sto Lat, with shop links</title>
+	<link rel="stylesheet" type="text/css" href="MainStyle.css" />
+
+	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+	<meta name="author" content="Kefka" />
+	<meta name="keywords" content="Kefka Discworld MUD map item database Terry Pratchett" />
+	<meta name="description" content="Kefka's Discworld MUD website - maps and item database." />
+	<link rel="shortcut icon" href="favicon.ico" />
+
+	<script type="text/javascript" language="javascript" src="size_functions.js"></script>
+
+	<script type="text/javascript">
+
+	function showBox(id, type, group)
+	{
+		if (type == 'shop')
+		{
+			document.getElementById('shop_box').style.width = '540px';
+			document.getElementById('shop_frame').style.width = '520px';
+			frame_offset = 272;
+		}
+		else if (type == 'eatery')
+		{
+			document.getElementById('shop_box').style.width = '700px';
+			document.getElementById('shop_frame').style.width = '680px';
+			frame_offset = 362;
+		}
+
+		document.getElementById('shop_frame').src = 'about:blank';
+		document.getElementById('shop_frame').src = 'items/frame.php?'+type+'='+id;
+		document.getElementById('shop_box').style.left = Math.round(((wWidth())/2)-frame_offset+sHor())+'px';
+		document.getElementById('shop_box').style.top = Math.round(((wHeight())/2)-217+sVert())+'px';
+		document.getElementById('shop_box').style.display = 'block';
+
+	}
+
+	function hideBox()
+	{
+		document.getElementById('shop_box').style.display = 'none';
+
+	}
+	</script>
+
+</head>
+
+<body style="margin: 5px;">
+<div id="shop_box" name="shop_box" style="position: absolute; display: none; width: 540px; height: 430px; border: 2px solid blue; background-color: white; padding: 0px; text-align: right;">
+	<iframe id="shop_frame" name="shop_frame" style="width: 520px; height: 400px; padding: 10px 10px 0px 10px; margin: auto;" scrolling="auto" frameborder="0" src="about:blank"></iframe>
+	<a href="javascript: hideBox();" style="padding-right: 6px;">close</a>
+</div>
+<img src="Sto_Lat.png" usemap="#map" border="0"/ >
+
+<map name="map"><area shape="rect" coords="193, 205 200 212" href="javascript: showBox(497, 'shop')" title="A goldsmith's" />
+<area shape="rect" coords="221, 268, 234, 282" href="javascript: showBox(498, 'shop')" title="Nils Beerman's Light Store" />
+<area shape="rect" coords="238, 286 245 293" href="javascript: showBox(499, 'shop')" title="A corner shop" />
+<area shape="rect" coords="238, 341 245 348" href="javascript: showBox(500, 'shop')" title="Simone's" />
+<area shape="rect" coords="241, 202, 269, 216" href="javascript: showBox(518, 'shop')" title="A quiet little living room" />
+<area shape="rect" coords="249, 233 256 240" href="javascript: showBox(718, 'shop')" title="A cluttered shop" />
+<area shape="rect" coords="259, 392, 276, 404" href="javascript: showBox(501, 'shop')" title="Gerti's Cake shop" />
+<area shape="rect" coords="269, 352 276 359" href="javascript: showBox(502, 'shop')" title="TomTom's flower shop" />
+<area shape="rect" coords="280, 216 287 223" href="javascript: showBox(504, 'shop')" title="Sharp 'n' Pointy Thyngs" />
+<area shape="rect" coords="280, 230, 305, 244" href="javascript: showBox(519, 'shop')" title="Mrs Willikins-Boydle's Tea Parlour and Embroidery Shop" />
+<area shape="rect" coords="296, 258, 329, 272" href="javascript: showBox(698, 'shop')" title="Stapleton's Student Supplies" />
+<area shape="rect" coords="301, 194, 320, 215" href="javascript: showBox(521, 'shop')" title="The Dragon Emporium" />
+<area shape="rect" coords="308, 230 315 237" href="javascript: showBox(520, 'shop')" title="Wylde's Fashionable Ladies Wear" />
+<area shape="rect" coords="322, 313 329 320" href="javascript: showBox(503, 'shop')" title="Omar Amahl's Jewellery Shop" />
+<area shape="rect" coords="322, 380 329 387" href="javascript: showBox(711, 'shop')" title="A temple shop" />
+<area shape="rect" coords="333, 188 340 195" href="javascript: showBox(14, 'shop')" title="A cosy little stationer's shop" />
+<area shape="rect" coords="335, 232, 344, 241" href="javascript: showBox(506, 'shop')" title="A hat stall" />
+<area shape="rect" coords="336, 198 343 205" href="javascript: showBox(516, 'shop')" title="The Royal Market Jewellers" />
+<area shape="rect" coords="336, 208 343 215" href="javascript: showBox(517, 'shop')" title="The Rock-A-Rama jewellery shop" />
+<area shape="rect" coords="336, 244, 343, 267" href="javascript: showBox(505, 'shop')" title="A smelly tannery" />
+<area shape="rect" coords="349, 204, 358, 213" href="javascript: showBox(513, 'shop')" title="A shady stall" />
+<area shape="rect" coords="349, 232, 358, 241" href="javascript: showBox(507, 'shop')" title="A noisy stall" />
+<area shape="rect" coords="349, 407, 358, 416" href="javascript: showBox(529, 'shop')" title="A tent" />
+<area shape="rect" coords="350, 253, 382, 260" href="javascript: showBox(508, 'shop')" title="The Royal Market Pottery" />
+<area shape="rect" coords="351, 76, 374, 89" href="javascript: showBox(523, 'shop')" title="A souvenir shop" />
+<area shape="rect" coords="356, 244, 371, 251" href="javascript: showBox(509, 'shop')" title="The Royal Market smithy" />
+<area shape="rect" coords="363, 204, 372, 213" href="javascript: showBox(514, 'shop')" title="A fruit stall" />
+<area shape="rect" coords="363, 232, 372, 241" href="javascript: showBox(510, 'shop')" title="A vegetable stall" />
+<area shape="rect" coords="377, 218, 386, 227" href="javascript: showBox(515, 'shop')" title="A bag stall" />
+<area shape="rect" coords="378, 208 385 215" href="javascript: showBox(695, 'shop')" title="A wallet shop" />
+<area shape="rect" coords="387, 219, 400, 226" href="javascript: showBox(528, 'shop')" title="A small, quaint bathrobe shop" />
+<area shape="rect" coords="423, 107 430 114" href="javascript: showBox(526, 'shop')" title="A furniture store on Hill Street" />
+<area shape="rect" coords="424, 139 431 146" href="javascript: showBox(527, 'shop')" title="A fresh and airy pet shop" />
+<area shape="rect" coords="498, 163 505 170" href="javascript: showBox(525, 'shop')" title="The olde locket shoppe" />
+<area shape="rect" coords="507, 163 514 170" href="javascript: showBox(524, 'shop')" title="Gerard de Wendelle's evening dress shop" />
+<area shape="rect" coords="280, 352, 287, 359" href="javascript: showBox(87, 'eatery')" title="Blueberry Lane" />
+<area shape="rect" coords="296, 258, 329, 272" href="javascript: showBox(145, 'eatery')" title="The Cat and Fiddle Coffee Shop" />
+<area shape="rect" coords="378, 199, 385, 206" href="javascript: showBox(88, 'eatery')" title="The Dog and Duck" />
+<area shape="rect" coords="406, 286, 413, 293" href="javascript: showBox(86, 'eatery')" title="A swish tavern" />
+<area shape="rect" coords="420, 76, 427, 83" href="javascript: showBox(84, 'eatery')" title="The common room of the Palace Inn" />
+<area shape="rect" coords="430, 293, 437, 300" href="javascript: showBox(85, 'eatery')" title="Tony Robinson's Bar" />
+</map>
+
+
+</body>
+</html>

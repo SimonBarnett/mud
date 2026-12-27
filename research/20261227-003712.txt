@@ -1,0 +1,44 @@
+query: Barleyfold is at Robert Hatchett and wants to train. Which fighting skill should be advanced next, and why?
+
+context:
+Current skills fighting: fighting 78/206, melee 51/185, sword 194/276, mace 156/247, defence 98/206, parrying 234/281, special 140/225, special.weapon 209/256, tactics 240/236, points 169/254. Experience 49272. Guild level 87 Palace Guard. Standing Hatchett rules: parrying stays 5 to 10 ahead of sword; special.weapon stays within 15 to 20 of sword; tactics stays within 35 to 45 of parrying and at least level 200; mace stays 10 to 20 below sword and is not trained with experience. Current gaps: parrying is 5 ahead of sword, special.weapon is 20 behind sword, tactics is 45 behind parrying, mace bonus is 29 behind sword. Do not recommend mace experience training.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Barleyfold is at Robert Hatchett and wants to train. Which fighting skill should be advanced next, and why? Current skills fighting: fighting 78/206, melee 51/185, sword 194/276, mace 156/247, defence 98/206, parrying 234/281, special 140/225, special.weapon 209/256, tactics 240/236, points 169/254. Experience 49272. Guild level 87 Palace Guard. Standing Hatchett rules: parrying stays 5 to 10 ahead of sword; special.weapon stays within 15 to 20 of sword; tactics stays within 35 to 45 of parrying and at least level 200; mace stays 10 to 20 below sword and is not trained with experience. Current gaps: parrying is 5 ahead of sword, special.weapon is 20 behind sword, tactics is 45 behind parrying, mace bonus is 29 behind sword. Do not recommend mace experience training.
+Barleyfold is at Robert Hatchett and wants to train. Which fighting skill should be advanced next, and why?
+
+Current skills fighting: fighting 78/206, melee 51/185, sword 194/276, mace 156/247, defence 98/206, parrying 234/281, special 140/225, special.weapon 209/256, tactics 240/236, points 169/254. Experience 49272. Guild level 87 Palace Guard. Standing Hatchett rules: parrying stays 5 to 10 ahead of sword; special.weapon stays within 15 to 20 of sword; tactics stays within 35 to 45 of parrying and at least level 200; mace stays 10 to 20 below sword and is not trained with experience. Current gaps: parrying is 5 ahead of sword, special.weapon is 20 behind sword, tactics is 45 behind parrying, mace bonus is 29 behind sword. Do not recommend mace experience training.
+AI Mode reply for Barleyfold is at Robert Hatchett and wants to train. Which fighting skill should be advanced next, and why? Current skills fighting: fighting 78/206, melee 51/185, sword 194/276, mace 156/247, defence 98/206, parrying 234/281, special 140/225, special.weapon 209/256, tactics 240/236, points 169/254. Experience 49272. Guild level 87 Palace Guard. Standing Hatchett rules: parrying stays 5 to 10 ahead of sword; special.weapon stays within 15 to 20 of sword; tactics stays within 35 to 45 of parrying and at least level 200; mace stays 10 to 20 below sword and is not trained with experience. Current gaps: parrying is 5 ahead of sword, special.weapon is 20 behind sword, tactics is 45 behind parrying, mace bonus is 29 behind sword. Do not recommend mace experience training.
+I recommend advancing 
+[Highlight start]
+fighting.defence.parrying next because it is sitting right at the bottom edge of your rule range while giving you the best immediate safety and room to grow
+[Highlight end]
+.
+Barleyfold is at Robert Hatchett and wants to train. Which fighting skill should be advanced next, and why?
+
+Current skills fighting: fighting 78/206, melee 51/185, sword 194/276, mace 156/247, defence 98/206, parrying 234/281, special 140/225, special.weapon 209/256, tactics 240/236, points 169/254. Experience 49272. Guild level 87 Palace Guard. Standing Hatchett rules: parrying stays 5 to 10 ahead of sword; special.weapon stays within 15 to 20 of sword; tactics stays within 35 to 45 of parrying and at least level 200; mace stays 10 to 20 below sword and is not trained with experience. Current gaps: parrying is 5 ahead of sword, special.weapon is 20 behind sword, tactics is 45 behind parrying, mace bonus is 29 behind sword. Do not recommend mace experience training.
+AI Mode reply for Barleyfold is at Robert Hatchett and wants to train. Which fighting skill should be advanced next, and why? Current skills fighting: fighting 78/206, melee 51/185, sword 194/276, mace 156/247, defence 98/206, parrying 234/281, special 140/225, special.weapon 209/256, tactics 240/236, points 169/254. Experience 49272. Guild level 87 Palace Guard. Standing Hatchett rules: parrying stays 5 to 10 ahead of sword; special.weapon stays within 15 to 20 of sword; tactics stays within 35 to 45 of parrying and at least level 200; mace stays 10 to 20 below sword and is not trained with experience. Current gaps: parrying is 5 ahead of sword, special.weapon is 20 behind sword, tactics is 45 behind parrying, mace bonus is 29 behind sword. Do not recommend mace experience training.
+[Highlight start]
+Parrying
+[Highlight end]
+ (fighting.defence.parrying) should be advanced next.
+Prevents rule violations: Parrying is currently at the minimum allowed lead of 5 bonus points ahead of sword (281 vs 276), meaning advancing sword first would immediately break the 5 to 10 ahead rule.
+Unlocks downstream training: Special.weapon (256) is at the maximum allowed lag of 20 behind sword, and tactics (236) is at the maximum allowed lag of 45 behind parrying, so neither can be pushed further without breaking symmetry or getting ahead of your core weapon and defence skills.
+Creates room for sword: Raising parrying first widens its lead over sword (toward the 10-point cap), which then gives you the safe margin needed to advance sword, special.weapon, and tactics afterward.
+Respects your mace constraint: Since mace (247, which is 29 behind sword) is excluded from experience training, advancing parrying is the only legal move that progresses your primary combat tree without violating your standing Hatchett rules.
+If you'd like, let me know:
+Your target bonus goals for sword and parrying
+How much experience you want to keep in reserve
+I can map out the exact step-by-step advancement order to spend your remaining 49,272 XP.
+Show Code
+AI responses may include mistakes. Learn more
+Skip to previous prompt
+AI Mode response is ready

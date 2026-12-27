@@ -1,0 +1,4 @@
+east ok ['north', 'south', 'west']
+north ok ['south', 'east', 'west']
+west ok ['northwest', 'east', 'west']
+REJOINED

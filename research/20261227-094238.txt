@@ -1,0 +1,36 @@
+query: Discworld MUD horse retrophrenology and horse doctor
+
+context:
+Live help: at a stable, retro <mount> to be more or less docile, and raise <mount>. At the Horsespital, treat <mount>. Retro gives a concussion. Dobin is currently a ghost, and treat dobin said the ghost is too dead and needs a priest.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Discworld MUD horse retrophrenology and horse doctor Live help: at a stable, retro <mount> to be more or less docile, and raise <mount>. At the Horsespital, treat <mount>. Retro gives a concussion. Dobin is currently a ghost, and treat dobin said the ghost is too dead and needs a priest.
+Discworld MUD horse retrophrenology and horse doctor
+
+Live help: at a stable, retro <mount> to be more or less docile, and raise <mount>. At the Horsespital, treat <mount>. Retro gives a concussion. Dobin is currently a ghost, and treat dobin said the ghost is too dead and needs a priest.
+AI Mode reply for Discworld MUD horse retrophrenology and horse doctor Live help: at a stable, retro <mount> to be more or less docile, and raise <mount>. At the Horsespital, treat <mount>. Retro gives a concussion. Dobin is currently a ghost, and treat dobin said the ghost is too dead and needs a priest.
+To get Dobin back on his hooves and recover from retrophrenology, find a player priest of Pishe or Gufnork (or visit a resurrection NPC) to raise his ghost, then take him to the Horsepital in Ankh-Morpork to treat his concussion. 
+Discworld MUD horse retrophrenology and horse doctor
+
+Live help: at a stable, retro <mount> to be more or less docile, and raise <mount>. At the Horsespital, treat <mount>. Retro gives a concussion. Dobin is currently a ghost, and treat dobin said the ghost is too dead and needs a priest.
+AI Mode reply for Discworld MUD horse retrophrenology and horse doctor Live help: at a stable, retro <mount> to be more or less docile, and raise <mount>. At the Horsespital, treat <mount>. Retro gives a concussion. Dobin is currently a ghost, and treat dobin said the ghost is too dead and needs a priest.
+Repeated use of retro stacked concussions and killed Dobin, turning him into a ghost that the Horsepital can no longer treat. To get Dobin back, you must have a priest (or a Raise location/NPC) bring him back from the dead first.
+How to Revive Dobin
+Find a priest or raising NPC. Ask a player priest of Pishe, Gufnork, or Sek to cast Raise Dead or Resurrect on Dobin, or lead/bring him to an NPC raiser such as Harry at the Temple of Small Gods in Ankh-Morpork.
+Treat his remaining concussion. Once Dobin is alive again, take him back to the Horsepital (at the King's Down stable in northern Ankh-Morpork) and use treat <mount> to clear the concussion, or have a Witch treat him using the treat command (which uses turpentine, cussing, or a kick).
+Retrophrenology & Horsepital Rules
+How retro works. Using retro <mount> at a stable shifts 1–5 trait points to make a mount more or less docile and costs A$0.50 per use.
+Why Dobin died. Every retro gives the mount a concussion, and using it while already concussed increases the severity by roughly 13 percentage points per hit until the mount dies and becomes a ghost.
+Safe usage. Treat the concussion at the Horsepital or with a Witch between retro attempts rather than spamming the command, and keep in mind that breeds with naturally high docility have a cap on how much docility can be shifted into other traits.
+Would you like directions to the Temple of Small Gods or help checking which horse breeds have the best base stats so you don't need to retro as much?
+AI responses may include mistakes. Learn more
+Skip to previous prompt
+AI Mode response is ready

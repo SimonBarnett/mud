@@ -1,0 +1,24 @@
+LONG hq-waypoint-circuit steps=780 start=761
+762 east ok
+763 east ok
+764 west ok
+765 west ok
+766 southwest ok
+767 southwest ok
+768 southwest ok
+769 southeast ok
+skip old troll
+770 south skip
+771 southeast ok
+skip interesting troll child
+772 south skip
+773 southeast ok
+774 southeast ok
+775 east ok
+776 east ok
+777 east ok
+skip boring troll child
+778 northeast skip
+779 northwest ok
+780 southwest ok
+CIRCUIT DONE

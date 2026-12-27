@@ -1,0 +1,26 @@
+query: In Discworld MUD, does except come after the container, as in get all from backpack except kept things? What happens with put money in drawer except lcur if lcur is a coin nickname? Does deposit lcur work at a bank?
+
+context:
+Barleyfold nicknames: lcur expands to ankh-morpork ten-dollars&ankh-morpork dollars&ankh-morpork half-dollars&ankh-morpork ten-pence&ankh-morpork pence&ankh-morpork penny&ankh-morpork royals&ankh-morpork royal. Live aliases use get $*$ from backpack except kept things. Earlier put money except lcur in backpack put Ankh-Morpork ten-pence into the backpack, so that word order did not keep local coins in the purse. Need the command that puts money in the vault drawer except local currency, and the bank command that deposits local currency.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: In Discworld MUD, does except come after the container, as in get all from backpack except kept things? What happens with put money in drawer except lcur if lcur is a coin nickname? Does deposit lcur work at a bank? Barleyfold nicknames: lcur expands to ankh-morpork ten-dollars&ankh-morpork dollars&ankh-morpork half-dollars&ankh-morpork ten-pence&ankh-morpork pence&ankh-morpork penny&ankh-morpork royals&ankh-morpork royal. Live aliases use get $*$ from backpack except kept things. Earlier put money except lcur in backpack put Ankh-Morpork ten-pence into the backpack, so that word order did not keep local coins in the purse. Need the command that puts money in the vault drawer except local currency, and the bank command that deposits local currency.
+In Discworld MUD, does except come after the container, as in get all from backpack except kept things? What happens with put money in drawer except lcur if lcur is a coin nickname? Does deposit lcur work at a bank?
+
+Barleyfold nicknames: lcur expands to ankh-morpork ten-dollars&ankh-morpork dollars&ankh-morpork half-dollars&ankh-morpork ten-pence&ankh-morpork pence&ankh-morpork penny&ankh-morpork royals&ankh-morpork royal. Live aliases use get $*$ from backpack except kept things. Earlier put money except lcur in backpack put Ankh-Morpork ten-pence into the backpack, so that word order did not keep local coins in the purse. Need the command that puts money in the vault drawer except local currency, and the bank command that deposits local currency.
+AI Mode reply for In Discworld MUD, does except come after the container, as in get all from backpack except kept things? What happens with put money in drawer except lcur if lcur is a coin nickname? Does deposit lcur work at a bank? Barleyfold nicknames: lcur expands to ankh-morpork ten-dollars&ankh-morpork dollars&ankh-morpork half-dollars&ankh-morpork ten-pence&ankh-morpork pence&ankh-morpork penny&ankh-morpork royals&ankh-morpork royal. Live aliases use get $*$ from backpack except kept things. Earlier put money except lcur in backpack put Ankh-Morpork ten-pence into the backpack, so that word order did not keep local coins in the purse. Need the command that puts money in the vault drawer except local currency, and the bank command that deposits local currency.
+In Discworld MUD, does except come after the container, as in get all from backpack except kept things? What happens with put money in drawer except lcur if lcur is a coin nickname? Does deposit lcur work at a bank?
+
+Barleyfold nicknames: lcur expands to ankh-morpork ten-dollars&ankh-morpork dollars&ankh-morpork half-dollars&ankh-morpork ten-pence&ankh-morpork pence&ankh-morpork penny&ankh-morpork royals&ankh-morpork royal. Live aliases use get $*$ from backpack except kept things. Earlier put money except lcur in backpack put Ankh-Morpork ten-pence into the backpack, so that word order did not keep local coins in the purse. Need the command that puts money in the vault drawer except local currency, and the bank command that deposits local currency.
+Searching 
+AI Mode reply for In Discworld MUD, does except come after the container, as in get all from backpack except kept things? What happens with put money in drawer except lcur if lcur is a coin nickname? Does deposit lcur work at a bank? Barleyfold nicknames: lcur expands to ankh-morpork ten-dollars&ankh-morpork dollars&ankh-morpork half-dollars&ankh-morpork ten-pence&ankh-morpork pence&ankh-morpork penny&ankh-morpork royals&ankh-morpork royal. Live aliases use get $*$ from backpack except kept things. Earlier put money except lcur in backpack put Ankh-Morpork ten-pence into the backpack, so that word order did not keep local coins in the purse. Need the command that puts money in the vault drawer except local currency, and the bank command that deposits local currency.
+Skip to previous prompt
+AI Mode is thinking about your query 

@@ -139,6 +139,9 @@ def is_store(room) -> bool:
         return True
     if "mrs green" in text and ("second-hand" in brief or "second hand" in brief):
         return True
+    # Sto Lat general store, entered east from Rimwards Road. The only exit is west.
+    if "rather blue store" in brief and exits == "west":
+        return True
     return any(mark in brief for mark in STORE_MARKS)
 
 
@@ -179,6 +182,7 @@ def save_place(room, text: str = "") -> tuple[str, str, str]:
     key = room_key(room)
     store = is_store({**room, "text": text or room.get("brief") or ""})
     brief = clean_brief(room.get("brief") or "")[:240]
+    street = room_map.is_street_room(brief, key[2], key[0], store)
     with disc_db.connect() as con:
         cur = con.cursor()
         cur.execute("SELECT place_id, is_store FROM dbo.place WHERE place_key = ?", place_key(key))
@@ -189,12 +193,14 @@ def save_place(room, text: str = "") -> tuple[str, str, str]:
                 UPDATE dbo.place
                 SET brief = COALESCE(NULLIF(brief, ''), ?),
                     is_store = CASE WHEN ? = 1 THEN 1 ELSE is_store END,
+                    is_street = ?,
                     notes = CASE WHEN ? = 1 THEN 'General store. Sell loot here.' ELSE notes END,
                     updated_at = sysdatetime()
                 WHERE place_id = ?
                 """,
                 brief,
                 1 if store else 0,
+                1 if street else 0,
                 1 if store else 0,
                 row[0],
             )
@@ -202,8 +208,8 @@ def save_place(room, text: str = "") -> tuple[str, str, str]:
             cur.execute(
                 """
                 INSERT INTO dbo.place
-                    (place_key, street_name, minimap, exits, brief, is_store, notes)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                    (place_key, street_name, minimap, exits, brief, is_store, is_street, notes)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 place_key(key),
                 key[0][:120],
@@ -211,6 +217,7 @@ def save_place(room, text: str = "") -> tuple[str, str, str]:
                 key[2][:200],
                 brief,
                 1 if store else 0,
+                1 if street else 0,
                 "General store. Sell loot here." if store else None,
             )
         con.commit()
@@ -267,6 +274,20 @@ def rooms_with_street(text: str):
     return found
 
 
+def fill_street(room, carried: str = ""):
+    """Give a street room the street it is on when the brief does not name it."""
+    if (room.get("street_name") or "").strip():
+        return room
+    if not carried:
+        previous = _previous.get("key")
+        if previous:
+            carried = previous[0]
+    if carried and room_map.is_street_room(room.get("brief") or "", room.get("exits") or "", carried):
+        room = dict(room)
+        room["street_name"] = carried
+    return room
+
+
 def record_current(text: str, direction: str = "") -> str:
     """Save the current room by street and map, and link the step that reached it."""
     rooms = rooms_with_street(text)
@@ -275,7 +296,11 @@ def record_current(text: str, direction: str = "") -> str:
         if not room:
             return ""
         rooms = [("", room)]
-    room = rooms[-1][1]
+    room = fill_street(rooms[-1][1])
+    if not (room.get("street_name") or "").strip() and CONSOLE.exists():
+        earlier = rooms_with_street(CONSOLE.read_text(encoding="utf-8", errors="replace"))
+        if earlier:
+            room = fill_street(room, earlier[-1][1].get("street_name") or "")
     key = save_place(room, room.get("text") or text)
     previous = _previous["key"]
     if direction and previous and previous != key:
@@ -291,8 +316,9 @@ def record_current(text: str, direction: str = "") -> str:
 def current_room(text: str):
     rooms = rooms_with_street(text)
     if rooms:
-        return rooms[-1][1]
-    return room_from_text(text)
+        return fill_street(rooms[-1][1])
+    room = room_from_text(text)
+    return fill_street(room) if room else room
 
 
 def record_history() -> tuple[int, int]:
@@ -334,11 +360,13 @@ def record_history() -> tuple[int, int]:
                     """
                     UPDATE dbo.place
                     SET is_store = CASE WHEN ? = 1 THEN 1 ELSE is_store END,
+                        is_street = ?,
                         notes = CASE WHEN ? = 1 THEN 'General store. Sell loot here.' ELSE notes END,
                         updated_at = sysdatetime()
                     WHERE place_id = ?
                     """,
                     1 if store else 0,
+                    1 if room_map.is_street_room(brief, key[2], key[0], store) else 0,
                     1 if store else 0,
                     row[0],
                 )
@@ -347,9 +375,9 @@ def record_history() -> tuple[int, int]:
                 cur.execute(
                     """
                     INSERT INTO dbo.place
-                        (place_key, street_name, minimap, exits, brief, is_store, notes)
+                        (place_key, street_name, minimap, exits, brief, is_store, is_street, notes)
                     OUTPUT INSERTED.place_id
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     place_key(key),
                     key[0][:120],
@@ -357,6 +385,7 @@ def record_history() -> tuple[int, int]:
                     key[2][:200],
                     brief,
                     1 if store else 0,
+                    1 if room_map.is_street_room(brief, key[2], key[0], store) else 0,
                     "General store. Sell loot here." if store else None,
                 )
                 ids[key] = cur.fetchone()[0]
@@ -422,6 +451,124 @@ def walked_graph():
     return edges, names, current
 
 
+def brief_key(brief: str) -> str:
+    """Stable opening of a room brief, ignoring moon, weather, and chatter."""
+    text = norm(brief)
+    moon = re.search(r"the land is lit up by the eerie light of the [^.]*\.\s*", text)
+    if moon:
+        text = text[moon.end():]
+    opener = re.search(
+        r"(?:^|[.!?]\s+)(this is |this segment |there is |nearby |to the |here, |the owner of |this huge )",
+        text,
+    )
+    if opener:
+        text = text[opener.start(1):]
+    return text[:55]
+
+
+def map_compatible(left: str, right: str) -> bool:
+    """True when two maps are the same room, including a truncated tail."""
+    a = stable_map(left or "").strip()
+    b = stable_map(right or "").strip()
+    if a == b:
+        return True
+    short, long = (a, b) if len(a) <= len(b) else (b, a)
+    if not short or not long.startswith(short):
+        return False
+    rest = long[len(short):].strip()
+    return len(short.splitlines()) >= 6 and len(rest.splitlines()) <= 3
+
+
+def exits_match(left: str, right: str) -> bool:
+    """True when two exit lists name the same room. A wrapped line can drop the last exit."""
+    a, b = norm(left), norm(right)
+    if a == b:
+        return True
+    short, long = (a, b) if len(a) <= len(b) else (b, a)
+    if not short.endswith(" and"):
+        return False
+    stem = short[:-4].rstrip(" ,")
+    return bool(stem) and long.startswith(stem)
+
+
+def _place_groups(rows):
+    """Join place keys that are the same street room recorded under two maps."""
+    parent = {}
+
+    def find(key):
+        parent.setdefault(key, key)
+        while parent[key] != key:
+            parent[key] = parent[parent[key]]
+            key = parent[key]
+        return key
+
+    def union(left, right):
+        left_root, right_root = find(left), find(right)
+        if left_root != right_root:
+            parent[right_root] = left_root
+
+    buckets = {}
+    briefs = {}
+    stores = set()
+    for street, minimap, exits, brief, is_store in rows:
+        key = (norm(street), minimap, norm(exits))
+        find(key)
+        briefs[key] = brief or ""
+        if is_store:
+            stores.add(key)
+        label = (norm(street), norm(exits), brief_key(brief or ""))
+        if not label[2]:
+            continue
+        if label in buckets:
+            union(buckets[label], key)
+        else:
+            buckets[label] = key
+    # A wrapped exits line and a shorter map can record one street room twice.
+    by_brief = {}
+    for street, minimap, exits, brief, is_store in rows:
+        key = (norm(street), minimap, norm(exits))
+        mark = brief_key(brief or "")
+        if not mark:
+            continue
+        slot = (norm(street), mark)
+        by_brief.setdefault(slot, []).append(key)
+    for keys in by_brief.values():
+        for index, left in enumerate(keys):
+            for right in keys[index + 1:]:
+                if exits_match(left[2], right[2]):
+                    union(left, right)
+    # The same junction can be saved once with a short map and once in full.
+    by_street = {}
+    for street, minimap, exits, brief, is_store in rows:
+        key = (norm(street), minimap, norm(exits))
+        by_street.setdefault(norm(street), []).append(key)
+    for keys in by_street.values():
+        for index, left in enumerate(keys):
+            for right in keys[index + 1:]:
+                if exits_match(left[2], right[2]) and map_compatible(left[1], right[1]):
+                    union(left, right)
+    return find, briefs, stores
+
+
+def same_place(left, right) -> bool:
+    """True when two room keys are the same street room."""
+    if left == right:
+        return True
+    if not left or not right or left[0] != right[0] or not exits_match(left[2], right[2]):
+        return False
+    if map_compatible(left[1], right[1]):
+        return True
+    ensure_places()
+    with disc_db.connect() as con:
+        cur = con.cursor()
+        briefs = []
+        for key in (left, right):
+            cur.execute("SELECT brief FROM dbo.place WHERE place_key = ?", place_key(key))
+            row = cur.fetchone()
+            briefs.append(norm(row[0]) if row and row[0] else "")
+    return bool(brief_key(briefs[0]) and brief_key(briefs[0]) == brief_key(briefs[1]))
+
+
 def route_to_store():
     """Shortest recorded route from the current room to a general store."""
     ensure_places()
@@ -433,8 +580,14 @@ def route_to_store():
     current = room_key(current_room)
     if is_store(current_room):
         return [], clean_brief(current_room.get("brief") or ""), []
+    current_brief = brief_key(current_room.get("brief") or "")
     with disc_db.connect() as con:
         cur = con.cursor()
+        cur.execute(
+            "SELECT street_name, minimap, exits, brief, is_store FROM dbo.place"
+        )
+        find, briefs, store_keys = _place_groups(cur.fetchall())
+        stores = {find(key) for key in store_keys}
         cur.execute(
             """
             SELECT a.street_name, a.minimap, a.exits, e.direction,
@@ -445,10 +598,8 @@ def route_to_store():
             """
         )
         best = {}
-        stores = set()
-        briefs = {}
         for row in cur.fetchall():
-            src = (norm(row[0]), row[1], norm(row[2]))
+            src = find((norm(row[0]), row[1], norm(row[2])))
             dest = (norm(row[4]), row[5], norm(row[6]))
             direction = row[3]
             count = row[9]
@@ -456,25 +607,35 @@ def route_to_store():
             old = slot.get(direction)
             if old is None or count > old[0] or (count == old[0] and dest < old[1]):
                 slot[direction] = (count, dest)
-            briefs[dest] = row[7] or ""
-            if row[8]:
-                stores.add(dest)
-    queue = deque([(current, [], [])])
-    seen = {current}
+            briefs[dest] = row[7] or briefs.get(dest, "")
+    start = find(current)
+    if current_brief and not best.get(start):
+        for key, brief in briefs.items():
+            if (
+                key[0] == current[0]
+                and exits_match(key[2], current[2])
+                and (brief_key(brief) == current_brief or map_compatible(key[1], current[1]))
+                and best.get(find(key))
+            ):
+                start = find(key)
+                break
+    queue = deque([(start, [], [])])
+    seen = {start}
     while queue:
         node, path, expected = queue.popleft()
         for direction, (_count, dest) in sorted(
             best.get(node, {}).items(),
             key=lambda item: DIRS.index(item[0]) if item[0] in DIRS else 99,
         ):
-            if dest in seen or direction in ("up", "down"):
+            dest_group = find(dest)
+            if dest_group in seen or direction in ("up", "down"):
                 continue
-            seen.add(dest)
+            seen.add(dest_group)
             next_path = path + [direction]
             next_expected = expected + [dest]
-            if dest in stores:
+            if dest_group in stores:
                 return next_path, briefs.get(dest, ""), next_expected
-            queue.append((dest, next_path, next_expected))
+            queue.append((dest_group, next_path, next_expected))
     return None, "", []
 
 

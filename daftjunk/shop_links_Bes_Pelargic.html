@@ -1,0 +1,228 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Bes Pelargic, with shop links</title>
+	<link rel="stylesheet" type="text/css" href="MainStyle.css" />
+
+	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+	<meta name="author" content="Kefka" />
+	<meta name="keywords" content="Kefka Discworld MUD map item database Terry Pratchett" />
+	<meta name="description" content="Kefka's Discworld MUD website - maps and item database." />
+	<link rel="shortcut icon" href="favicon.ico" />
+
+	<script type="text/javascript" language="javascript" src="size_functions.js"></script>
+
+	<script type="text/javascript">
+
+	function showBox(id, type, group)
+	{
+		if (type == 'shop')
+		{
+			document.getElementById('shop_box').style.width = '540px';
+			document.getElementById('shop_frame').style.width = '520px';
+			frame_offset = 272;
+		}
+		else if (type == 'eatery')
+		{
+			document.getElementById('shop_box').style.width = '700px';
+			document.getElementById('shop_frame').style.width = '680px';
+			frame_offset = 362;
+		}
+
+		document.getElementById('shop_frame').src = 'about:blank';
+		document.getElementById('shop_frame').src = 'items/frame.php?'+type+'='+id;
+		document.getElementById('shop_box').style.left = Math.round(((wWidth())/2)-frame_offset+sHor())+'px';
+		document.getElementById('shop_box').style.top = Math.round(((wHeight())/2)-217+sVert())+'px';
+		document.getElementById('shop_box').style.display = 'block';
+
+	}
+
+	function hideBox()
+	{
+		document.getElementById('shop_box').style.display = 'none';
+
+	}
+	</script>
+
+</head>
+
+<body style="margin: 5px;">
+<div id="shop_box" name="shop_box" style="position: absolute; display: none; width: 540px; height: 430px; border: 2px solid blue; background-color: white; padding: 0px; text-align: right;">
+	<iframe id="shop_frame" name="shop_frame" style="width: 520px; height: 400px; padding: 10px 10px 0px 10px; margin: auto;" scrolling="auto" frameborder="0" src="about:blank"></iframe>
+	<a href="javascript: hideBox();" style="padding-right: 6px;">close</a>
+</div>
+<img src="Bes_Pelargic.png" usemap="#map" border="0"/ >
+
+<map name="map"><area shape="rect" coords="1008, 661, 1027, 668" href="javascript: showBox(406, 'shop')" title="A grocery store" />
+<area shape="rect" coords="1015, 511, 1036, 518" href="javascript: showBox(377, 'shop')" title="A classy kite shop" />
+<area shape="rect" coords="1024, 618, 1033, 627" href="javascript: showBox(400, 'shop')" title="A jewellery stall" />
+<area shape="rect" coords="1038, 240, 1047, 249" href="javascript: showBox(365, 'shop')" title="A tool stall" />
+<area shape="rect" coords="1038, 618, 1047, 627" href="javascript: showBox(399, 'shop')" title="A small item shop" />
+<area shape="rect" coords="1038, 632, 1047, 641" href="javascript: showBox(402, 'shop')" title="A well illuminated stall" />
+<area shape="rect" coords="1038, 646, 1047, 655" href="javascript: showBox(403, 'shop')" title="A clothing stall" />
+<area shape="rect" coords="1052, 618, 1061, 627" href="javascript: showBox(405, 'shop')" title="A small souvenir stall" />
+<area shape="rect" coords="1052, 632, 1061, 641" href="javascript: showBox(401, 'shop')" title="An aromatic bread stall" />
+<area shape="rect" coords="1052, 646, 1061, 655" href="javascript: showBox(404, 'shop')" title="A fruit and vegetable stall" />
+<area shape="rect" coords="1056, 723, 1085, 737" href="javascript: showBox(392, 'shop')" title="The front of a ferry shop" />
+<area shape="rect" coords="1066, 212, 1075, 221" href="javascript: showBox(366, 'shop')" title="A clothing stall" />
+<area shape="rect" coords="1081, 510 1088 517" href="javascript: showBox(378, 'shop')" title="A jewellery shop" />
+<area shape="rect" coords="1081, 759 1088 766" href="javascript: showBox(386, 'shop')" title="A silk sampan" />
+<area shape="rect" coords="1081, 773 1088 780" href="javascript: showBox(389, 'shop')" title="An ornament sampan" />
+<area shape="rect" coords="1094, 576, 1103, 585" href="javascript: showBox(418, 'shop')" title="An illegal goods stall" />
+<area shape="rect" coords="1108, 170, 1117, 179" href="javascript: showBox(367, 'shop')" title="A jewellery stall" />
+<area shape="rect" coords="1108, 562, 1117, 571" href="javascript: showBox(419, 'shop')" title="An illegal contraband stall" />
+<area shape="rect" coords="1108, 576, 1117, 585" href="javascript: showBox(420, 'shop')" title="A mysterious shady stall" />
+<area shape="rect" coords="1122, 170, 1131, 179" href="javascript: showBox(368, 'shop')" title="A towel stall" />
+<area shape="rect" coords="1122, 576, 1131, 585" href="javascript: showBox(421, 'shop')" title="An illegal contraband stall" />
+<area shape="rect" coords="1123, 532, 1142, 539" href="javascript: showBox(379, 'shop')" title="A toy store" />
+<area shape="rect" coords="1124, 87 1131 94" href="javascript: showBox(371, 'shop')" title="Under a tarpaulin at the west end of Chopsticks" />
+<area shape="rect" coords="1136, 170, 1145, 179" href="javascript: showBox(369, 'shop')" title="A scent stall" />
+<area shape="rect" coords="1136, 86, 1145, 95" href="javascript: showBox(370, 'shop')" title="A noodle stall" />
+<area shape="rect" coords="1145, 650 1152 657" href="javascript: showBox(413, 'shop')" title="A boring chopsticks shop" />
+<area shape="rect" coords="1157, 650 1164 657" href="javascript: showBox(414, 'shop')" title="A kipper shop" />
+<area shape="rect" coords="1169, 518, 1190, 532" href="javascript: showBox(380, 'shop')" title="A bucket shop" />
+<area shape="rect" coords="1173, 650 1180 657" href="javascript: showBox(415, 'shop')" title="A shoe shop" />
+<area shape="rect" coords="1181, 291 1188 298" href="javascript: showBox(364, 'shop')" title="The Imperial Guard forge" />
+<area shape="rect" coords="1183, 721 1190 728" href="javascript: showBox(385, 'shop')" title="Tu Thyme Nightly's Brothal" />
+<area shape="rect" coords="1185, 650 1192 657" href="javascript: showBox(416, 'shop')" title="A plant shop" />
+<area shape="rect" coords="1189, 583, 1205, 597" href="javascript: showBox(381, 'shop')" title="A fluffy towel shop" />
+<area shape="rect" coords="1189, 630 1196 637" href="javascript: showBox(417, 'shop')" title="A strange shop" />
+<area shape="rect" coords="118, 521 125 528" href="javascript: showBox(451, 'shop')" title="A cushion shop in the silk market" />
+<area shape="rect" coords="118, 535 125 542" href="javascript: showBox(449, 'shop')" title="A backpack shop on the Silk market" />
+<area shape="rect" coords="118, 549 125 556" href="javascript: showBox(448, 'shop')" title="Crease's Silk Exclusives" />
+<area shape="rect" coords="1196, 153, 1229, 162" href="javascript: showBox(635, 'shop')" title="A craft room" />
+<area shape="rect" coords="1196, 647 1203 654" href="javascript: showBox(383, 'shop')" title="A cluttered gong shop" />
+<area shape="rect" coords="1217, 605, 1242, 621" href="javascript: showBox(382, 'shop')" title="The front of a stationary shop" />
+<area shape="rect" coords="1217, 727 1224 734" href="javascript: showBox(384, 'shop')" title="An underwear shop" />
+<area shape="rect" coords="153, 195 160 202" href="javascript: showBox(324, 'shop')" title="An extravagant dress shop" />
+<area shape="rect" coords="154, 535 161 542" href="javascript: showBox(450, 'shop')" title="Ripe Pumpkin's shop" />
+<area shape="rect" coords="154, 549 161 556" href="javascript: showBox(447, 'shop')" title="Co Coa Sanel Exclusives" />
+<area shape="rect" coords="157, 248 164 255" href="javascript: showBox(340, 'shop')" title="The Buffalo Bar at the Queen's Inn Cafe" />
+<area shape="rect" coords="170, 562, 179, 571" href="javascript: showBox(446, 'shop')" title="A fruit stall" />
+<area shape="rect" coords="185, 126 192 133" href="javascript: showBox(339, 'shop')" title="The Squishy Fishy Bar" />
+<area shape="rect" coords="185, 353 192 360" href="javascript: showBox(325, 'shop')" title="High Tide Road" />
+<area shape="rect" coords="194, 126, 215, 148" href="javascript: showBox(342, 'shop')" title="The Wung-Chi Cushion Emporium" />
+<area shape="rect" coords="199, 353 206 360" href="javascript: showBox(326, 'shop')" title="The covered market's junction with Park Lane" />
+<area shape="rect" coords="199, 462 206 469" href="javascript: showBox(443, 'shop')" title="Wai Yu Mun Ching Yum-Yum Shop" />
+<area shape="rect" coords="210, 493, 237, 500" href="javascript: showBox(444, 'shop')" title="Elt On Wong's Wig-O-Rama" />
+<area shape="rect" coords="213, 353 220 360" href="javascript: showBox(327, 'shop')" title="The covered market between Park Lane and Fountain Road" />
+<area shape="rect" coords="213, 546, 245, 553" href="javascript: showBox(445, 'shop')" title="A fine crockery shop" />
+<area shape="rect" coords="218, 126, 239, 133" href="javascript: showBox(338, 'shop')" title="Wung-Chi Lane Pearl Shop" />
+<area shape="rect" coords="218, 97, 243, 111" href="javascript: showBox(343, 'shop')" title="A cramped table shop" />
+<area shape="rect" coords="227, 353 234 360" href="javascript: showBox(328, 'shop')" title="The High Tide covered market" />
+<area shape="rect" coords="241, 353 248 360" href="javascript: showBox(329, 'shop')" title="High Tide covered market outside a restaurant" />
+<area shape="rect" coords="241, 363 248 370" href="javascript: showBox(341, 'shop')" title="A tented restaurant" />
+<area shape="rect" coords="255, 353 262 360" href="javascript: showBox(330, 'shop')" title="High Tide Road's junction with Fountain Road" />
+<area shape="rect" coords="265, 60, 280, 67" href="javascript: showBox(337, 'shop')" title="A small niche" />
+<area shape="rect" coords="269, 353 276 360" href="javascript: showBox(331, 'shop')" title="Near the eastern end of the covered market" />
+<area shape="rect" coords="272, 126, 304, 133" href="javascript: showBox(344, 'shop')" title="A gently illuminated shop" />
+<area shape="rect" coords="273, 172 280 179" href="javascript: showBox(438, 'shop')" title="A small stall" />
+<area shape="rect" coords="280, 717 287 724" href="javascript: showBox(452, 'shop')" title="Whispers of Agatea Interior Design" />
+<area shape="rect" coords="281, 91 288 98" href="javascript: showBox(336, 'shop')" title="A small equipment shop" />
+<area shape="rect" coords="286, 479 293 486" href="javascript: showBox(442, 'shop')" title="Tinydragon's charm shop" />
+<area shape="rect" coords="291, 104, 332, 111" href="javascript: showBox(347, 'shop')" title="A screen shop" />
+<area shape="rect" coords="300, 717 307 724" href="javascript: showBox(453, 'shop')" title="The Golden Falls grocer" />
+<area shape="rect" coords="307, 181 314 188" href="javascript: showBox(335, 'shop')" title="Jui-Pi Way Shoe-Shop" />
+<area shape="rect" coords="311, 126 318 133" href="javascript: showBox(345, 'shop')" title="A cluttered wardrobe shop" />
+<area shape="rect" coords="312, 475, 325, 490" href="javascript: showBox(440, 'shop')" title="A dimly lit lantern shop" />
+<area shape="rect" coords="314, 503, 321, 518" href="javascript: showBox(439, 'shop')" title="A quiet antique shop" />
+<area shape="rect" coords="325, 126 332 133" href="javascript: showBox(346, 'shop')" title="A Fung Shooey shop" />
+<area shape="rect" coords="325, 286 332 293" href="javascript: showBox(333, 'shop')" title="Mr Woo's Bargain Basement House of Wallpaper" />
+<area shape="rect" coords="328, 83 335 90" href="javascript: showBox(348, 'shop')" title="The Jui-Pi Home Decoration Showroom" />
+<area shape="rect" coords="331, 483, 362, 490" href="javascript: showBox(441, 'shop')" title="Little Spoon's porcelain shop" />
+<area shape="rect" coords="339, 286, 370, 293" href="javascript: showBox(332, 'shop')" title="Mr Foo's Bargain Basement Hall of Paint" />
+<area shape="rect" coords="344, 126, 371, 140" href="javascript: showBox(349, 'shop')" title="A stuffy futon shop" />
+<area shape="rect" coords="362, 696, 379, 710" href="javascript: showBox(455, 'shop')" title="The Golden Rise bonsai shop" />
+<area shape="rect" coords="364, 717 371 724" href="javascript: showBox(454, 'shop')" title="A household accessory shop" />
+<area shape="rect" coords="367, 104 374 111" href="javascript: showBox(350, 'shop')" title="Wung-Chi Lane Restaurant" />
+<area shape="rect" coords="378, 126, 393, 147" href="javascript: showBox(351, 'shop')" title="A silk plant stall" />
+<area shape="rect" coords="394, 674, 403, 683" href="javascript: showBox(456, 'shop')" title="Goldenleaf's Quality Packaging" />
+<area shape="rect" coords="395, 126 402 133" href="javascript: showBox(352, 'shop')" title="A shop full of wind chimes" />
+<area shape="rect" coords="409, 104, 430, 111" href="javascript: showBox(354, 'shop')" title="A fanciful art gallery" />
+<area shape="rect" coords="409, 126, 435, 133" href="javascript: showBox(353, 'shop')" title="A handmade bed shop" />
+<area shape="rect" coords="412, 479 419 486" href="javascript: showBox(643, 'shop')" title="Xoo Xoo Ha's General Trading" />
+<area shape="rect" coords="426, 255 433 262" href="javascript: showBox(334, 'shop')" title="The Butterfly Boulevard stone carver" />
+<area shape="rect" coords="437, 518, 463, 525" href="javascript: showBox(719, 'shop')" title="Kou Tures Sake Emporium" />
+<area shape="rect" coords="493, 174 500 181" href="javascript: showBox(136, 'shop')" title="Hayaryu's" />
+<area shape="rect" coords="507, 370 514 377" href="javascript: showBox(148, 'shop')" title="A tasteless clothes shop" />
+<area shape="rect" coords="524, 213 531 220" href="javascript: showBox(147, 'shop')" title="A shoe shop" />
+<area shape="rect" coords="530, 167, 547, 181" href="javascript: showBox(137, 'shop')" title="A smelly perfume store" />
+<area shape="rect" coords="532, 465 539 472" href="javascript: showBox(437, 'shop')" title="A sweet shop" />
+<area shape="rect" coords="532, 630, 557, 643" href="javascript: showBox(430, 'shop')" title="A very flammable shop" />
+<area shape="rect" coords="536, 101, 559, 108" href="javascript: showBox(733, 'shop')" title="An Assemble an Animal Workshop" />
+<area shape="rect" coords="545, 678, 560, 685" href="javascript: showBox(425, 'shop')" title="The Green Tea Takeaway Restaurant" />
+<area shape="rect" coords="546, 213 553 220" href="javascript: showBox(146, 'shop')" title="A fruit and vegetable shop" />
+<area shape="rect" coords="567, 195, 574, 210" href="javascript: showBox(138, 'shop')" title="The Happy Joy Takeaway Restaurant" />
+<area shape="rect" coords="576, 604, 585, 613" href="javascript: showBox(428, 'shop')" title="Phoenix Square" />
+<area shape="rect" coords="586, 204, 600, 211" href="javascript: showBox(149, 'shop')" title="A fan shop" />
+<area shape="rect" coords="587, 195 594 202" href="javascript: showBox(139, 'shop')" title="The Laughing Dog Restaurant" />
+<area shape="rect" coords="588, 255 595 262" href="javascript: showBox(145, 'shop')" title="A cosy second-hand bookshop" />
+<area shape="rect" coords="591, 636, 627, 643" href="javascript: showBox(427, 'shop')" title="A kitchen utensil shop" />
+<area shape="rect" coords="598, 255 605 262" href="javascript: showBox(618, 'shop')" title="A stylish alcove" />
+<area shape="rect" coords="605, 174 612 181" href="javascript: showBox(140, 'shop')" title="An affordable jewellery store" />
+<area shape="rect" coords="605, 272 612 279" href="javascript: showBox(144, 'shop')" title="A calligrapher's shop" />
+<area shape="rect" coords="605, 616 612 623" href="javascript: showBox(434, 'shop')" title="A clean little shop" />
+<area shape="rect" coords="617, 196, 638, 210" href="javascript: showBox(141, 'shop')" title="An arty chopstick gallery" />
+<area shape="rect" coords="619, 742 626 749" href="javascript: showBox(435, 'shop')" title="A cluttered shoe shop" />
+<area shape="rect" coords="629, 504, 644, 517" href="javascript: showBox(433, 'shop')" title="A plant shop" />
+<area shape="rect" coords="630, 174, 654, 181" href="javascript: showBox(142, 'shop')" title="A simple timepiece shop" />
+<area shape="rect" coords="630, 675, 643, 689" href="javascript: showBox(426, 'shop')" title="A small, dingy shop" />
+<area shape="rect" coords="633, 720 640 727" href="javascript: showBox(436, 'shop')" title="A colourful shop" />
+<area shape="rect" coords="635, 742, 670, 749" href="javascript: showBox(424, 'shop')" title="Mae Tang's Leather Goods shop" />
+<area shape="rect" coords="647, 196 654 203" href="javascript: showBox(143, 'shop')" title="Sixstone's Home Security Emporium" />
+<area shape="rect" coords="647, 510 654 517" href="javascript: showBox(431, 'shop')" title="A wedding shop" />
+<area shape="rect" coords="660, 657, 687, 664" href="javascript: showBox(429, 'shop')" title="A Hai Kee Hai Waste Management" />
+<area shape="rect" coords="672, 563, 693, 570" href="javascript: showBox(432, 'shop')" title="A small light shop" />
+<area shape="rect" coords="675, 689, 699, 703" href="javascript: showBox(422, 'shop')" title="A school shop" />
+<area shape="rect" coords="703, 100 710 107" href="javascript: showBox(690, 'shop')" title="A run-down general store" />
+<area shape="rect" coords="713, 727, 732, 734" href="javascript: showBox(423, 'shop')" title="A small shop" />
+<area shape="rect" coords="714, 135, 721, 150" href="javascript: showBox(150, 'shop')" title="Fruitbat Fabrics Pty Ltd" />
+<area shape="rect" coords="761, 131, 776, 140" href="javascript: showBox(634, 'shop')" title="Fai Chu's Exclusive Weaponry" />
+<area shape="rect" coords="798, 591, 853, 598" href="javascript: showBox(396, 'shop')" title="A busy impstomatic store" />
+<area shape="rect" coords="843, 230 850 237" href="javascript: showBox(151, 'shop')" title="Pant Shack" />
+<area shape="rect" coords="846, 353 853 360" href="javascript: showBox(152, 'shop')" title="A dimly-lit shop" />
+<area shape="rect" coords="846, 367 853 374" href="javascript: showBox(153, 'shop')" title="A woodwork shop" />
+<area shape="rect" coords="846, 549 853 556" href="javascript: showBox(397, 'shop')" title="A front room" />
+<area shape="rect" coords="857, 510 864 517" href="javascript: showBox(372, 'shop')" title="Won Huge Sausage's Morporkian eating house" />
+<area shape="rect" coords="863, 678, 881, 685" href="javascript: showBox(395, 'shop')" title="An Auriental food stall" />
+<area shape="rect" coords="868, 143, 900, 150" href="javascript: showBox(355, 'shop')" title="Spectacular Spectacles, the spectacle specialists" />
+<area shape="rect" coords="868, 177, 901, 192" href="javascript: showBox(356, 'shop')" title="The official Hello Monkey! shop" />
+<area shape="rect" coords="868, 255, 899, 262" href="javascript: showBox(357, 'shop')" title="A small forge filled with stoves" />
+<area shape="rect" coords="871, 532 878 539" href="javascript: showBox(373, 'shop')" title="An Auriental food store" />
+<area shape="rect" coords="888, 678, 919, 685" href="javascript: showBox(394, 'shop')" title="A luggage shop" />
+<area shape="rect" coords="894, 363, 920, 377" href="javascript: showBox(363, 'shop')" title="The House of the Happy Fish" />
+<area shape="rect" coords="899, 734 906 741" href="javascript: showBox(393, 'shop')" title="Harbourside Fishing Supplies" />
+<area shape="rect" coords="913, 252 920 259" href="javascript: showBox(358, 'shop')" title="A well-stocked cutlery shop" />
+<area shape="rect" coords="918, 230, 948, 237" href="javascript: showBox(359, 'shop')" title="A bottle shop" />
+<area shape="rect" coords="923, 365, 936, 378" href="javascript: showBox(362, 'shop')" title="The artifacts shop on Champion Way" />
+<area shape="rect" coords="927, 510 934 517" href="javascript: showBox(374, 'shop')" title="A garden shop" />
+<area shape="rect" coords="943, 510, 976, 517" href="javascript: showBox(375, 'shop')" title="A swanky origami shop" />
+<area shape="rect" coords="952, 568, 992, 598" href="javascript: showBox(398, 'shop')" title="A small shop" />
+<area shape="rect" coords="954, 688, 963, 697" href="javascript: showBox(408, 'shop')" title="A small fish stall" />
+<area shape="rect" coords="954, 702, 963, 711" href="javascript: showBox(410, 'shop')" title="Bait stall" />
+<area shape="rect" coords="968, 688, 977, 697" href="javascript: showBox(407, 'shop')" title="A large fish stall" />
+<area shape="rect" coords="980, 283, 995, 290" href="javascript: showBox(360, 'shop')" title="Five Hungry Ronin Take Out Restaurant" />
+<area shape="rect" coords="980, 322, 1006, 335" href="javascript: showBox(361, 'shop')" title="Champion Way Souvenirs" />
+<area shape="rect" coords="982, 674, 991, 683" href="javascript: showBox(409, 'shop')" title="A squishi bar" />
+<area shape="rect" coords="982, 688, 991, 697" href="javascript: showBox(411, 'shop')" title="A luxury seafood shop" />
+<area shape="rect" coords="991, 700, 1031, 714" href="javascript: showBox(412, 'shop')" title="A crowded gift shop" />
+<area shape="rect" coords="993, 510, 1010, 517" href="javascript: showBox(376, 'shop')" title="A joke shop" />
+<area shape="rect" coords="1134, 549, 1141, 556" href="javascript: showBox(108, 'eatery')" title="The Tea Clipper bar" />
+<area shape="rect" coords="1151, 734, 1158, 741" href="javascript: showBox(110, 'eatery')" title="The Sailors' Bounty pub" />
+<area shape="rect" coords="1196, 153, 1229, 162" href="javascript: showBox(166, 'eatery')" title="restaurant" />
+<area shape="rect" coords="1263, 759, 1270, 766" href="javascript: showBox(109, 'eatery')" title="A restaurant sampan" />
+<area shape="rect" coords="132, 367, 139, 374" href="javascript: showBox(103, 'eatery')" title="Tap Tong's market bar" />
+<area shape="rect" coords="507, 468, 514, 475" href="javascript: showBox(114, 'eatery')" title="The foyer of the Agatean Gasthaus" />
+<area shape="rect" coords="577, 174, 584, 181" href="javascript: showBox(104, 'eatery')" title="The Belching Dragon pub" />
+<area shape="rect" coords="605, 510, 612, 517" href="javascript: showBox(113, 'eatery')" title="The Rising Phoenix bar" />
+<area shape="rect" coords="693, 707, 700, 714" href="javascript: showBox(112, 'eatery')" title="The common room of the Paper Dragon Inn" />
+<area shape="rect" coords="871, 756, 878, 763" href="javascript: showBox(111, 'eatery')" title="The Flying Buffalo Pub" />
+<area shape="rect" coords="955, 476, 962, 483" href="javascript: showBox(107, 'eatery')" title="Riverside Bar" />
+<area shape="rect" coords="980, 297, 987, 304" href="javascript: showBox(105, 'eatery')" title="The Sensei's Rest" />
+<area shape="rect" coords="980, 339, 987, 346" href="javascript: showBox(106, 'eatery')" title="The Tanto and Lotus" />
+</map>
+
+
+</body>
+</html>

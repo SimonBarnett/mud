@@ -1,0 +1,61 @@
+query: What is the room description when you look inside each Discworld MUD player vault interior: Nella Barbican iron-lined vault, Jonas Ridings vault, Genua Philip LeGrande vault, Ephebe Nostos strongroom, Bes Pelargic Free Sitting Birds vault, Djelibeybi Thella vault, and Ohulan Cutash Will vault? Give the distinctive look text and the storage container name for each.
+
+context:
+Need distinctive room-look phrases to detect which vault the character is standing in. Known: Nella vault is a large iron-lined room with wooden drawers and exit south. Jonas vault has stone walls with many small metal doors and a cubby hole, exit southwest. Genua vault is a square stone chamber with steel lockers, exit south. Ephebe vault is an octiron-lined strongroom.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: What is the room description when you look inside each Discworld MUD player vault interior: Nella Barbican iron-lined vault, Jonas Ridings vault, Genua Philip LeGrande vault, Ephebe Nostos strongroom, Bes Pelargic Free Sitting Birds vault, Djelibeybi Thella vault, and Ohulan Cutash Will vault? Give the distinctive look text and the storage container name for each. Need distinctive room-look phrases to detect which vault the character is standing in. Known: Nella vault is a large iron-lined room with wooden drawers and exit south. Jonas vault has stone walls with many small metal doors and a cubby hole, exit southwest. Genua vault is a square stone chamber with steel lockers, exit south. Ephebe vault is an octiron-lined strongroom.
+What is the room description when you look inside each Discworld MUD player vault interior: Nella Barbican iron-lined vault, Jonas Ridings vault, Genua Philip LeGrande vault, Ephebe Nostos strongroom, Bes Pelargic Free Sitting Birds vault, Djelibeybi Thella vault, and Ohulan Cutash Will vault? Give the distinctive look text and the storage container name for each.
+
+Need distinctive room-look phrases to detect which vault the character is standing in. Known: Nella vault is a large iron-lined room with wooden drawers and exit south. Jonas vault has stone walls with many small metal doors and a cubby hole, exit southwest. Genua vault is a square stone chamber with steel lockers, exit south. Ephebe vault is an octiron-lined strongroom.
+AI Mode reply for What is the room description when you look inside each Discworld MUD player vault interior: Nella Barbican iron-lined vault, Jonas Ridings vault, Genua Philip LeGrande vault, Ephebe Nostos strongroom, Bes Pelargic Free Sitting Birds vault, Djelibeybi Thella vault, and Ohulan Cutash Will vault? Give the distinctive look text and the storage container name for each. Need distinctive room-look phrases to detect which vault the character is standing in. Known: Nella vault is a large iron-lined room with wooden drawers and exit south. Jonas vault has stone walls with many small metal doors and a cubby hole, exit southwest. Genua vault is a square stone chamber with steel lockers, exit south. Ephebe vault is an octiron-lined strongroom.
+What is the room description when you look inside each Discworld MUD player vault interior: Nella Barbican iron-lined vault, Jonas Ridings vault, Genua Philip LeGrande vault, Ephebe Nostos strongroom, Bes Pelargic Free Sitting Birds vault, Djelibeybi Thella vault, and Ohulan Cutash Will vault? Give the distinctive look text and the storage container name for each.
+
+Need distinctive room-look phrases to detect which vault the character is standing in. Known: Nella vault is a large iron-lined room with wooden drawers and exit south. Jonas vault has stone walls with many small metal doors and a cubby hole, exit southwest. Genua vault is a square stone chamber with steel lockers, exit south. Ephebe vault is an octiron-lined strongroom.
+AI Mode reply for What is the room description when you look inside each Discworld MUD player vault interior: Nella Barbican iron-lined vault, Jonas Ridings vault, Genua Philip LeGrande vault, Ephebe Nostos strongroom, Bes Pelargic Free Sitting Birds vault, Djelibeybi Thella vault, and Ohulan Cutash Will vault? Give the distinctive look text and the storage container name for each. Need distinctive room-look phrases to detect which vault the character is standing in. Known: Nella vault is a large iron-lined room with wooden drawers and exit south. Jonas vault has stone walls with many small metal doors and a cubby hole, exit southwest. Genua vault is a square stone chamber with steel lockers, exit south. Ephebe vault is an octiron-lined strongroom.
+In Discworld MUD, the exact room descriptions for player vault interiors are not published on public wikis or databases, meaning exact look text is only available in-game or via player-recorded client logs. 
+Based on the Discworld MUD Wiki and standard MUD vault room conventions, below is what is documented alongside your known descriptions:⁠
+Discworld Mud
+ 
++1
+Verified & Known Vault Details
+Ankh-Morpork — Nella's Vault (Barbican Plaza)
+Known Room Text: A large iron-lined room with wooden drawers; exit south.
+Storage Container: drawer / wooden drawer
+Ankh-Morpork — Jonas's Vault (The Ridings)
+Known Room Text: Stone walls lined with many small metal doors and a cubby hole; exit southwest.
+Storage Container: cubby hole / cubby
+Genua — Philip LeGrande's Vault (Royal Avenue)
+Known Room Text: A square stone chamber with steel lockers; exit south.
+Storage Container: locker / steel locker
+Ephebe — Nostos's Vault (Logical Lane, KCB Basement)
+Known Room Text: An octiron-lined strongroom.
+Storage Container: Exact container noun is unverified in public logs (commonly drawer, locker, box, or vault in Discworld MUD rooms).
+Bes Pelargic — Free Sitting Birds Vault (Way of the Dragon)
+Public Data: Listed on the Discworld MUD Wiki (4000 base / 8Rh 40s to open), but exact interior room text and container noun are missing from public sources. 
+Djelibeybi — Thella's Vault (Scarab Walk)
+Public Data: Listed on the Discworld MUD Wiki (2000 base / DjToon 10.00 to open), but exact interior room text and container noun are missing from public sources. 
+Ohulan Cutash — Will's Vault (Dock Street)
+Public Data: Listed on the Discworld MUD Wiki (3000 base / LC 1|8|10 to open), but exact interior room text and container noun are missing from public sources. 
+Trigger & Detection Tips for MUD Clients
+If you are writing triggers (e.g., in MUSHclient, Mudlet, or TinTin++) to auto-detect which vault your character has entered:
+Check the inventory line: Every regular vault room displays a dynamic container status line directly below the room description (e.g., "The [container] is almost full with..." or "The [container] is completely full with..."). Matching that line reveals the exact container noun immediately upon entering.
+Match the entry message: Because the proprietor NPC lets you in when your queue turn arrives, triggering off the entry room's proprietor name (Nella, Jonas, Philip LeGrande, Nostos, Thella, Will, or the Free Sitting Birds clerk) right before moving inside is often more reliable than matching the interior text alone. 
+If you have raw look output or client logs from any of the missing vaults (Bes Pelargic, Djelibeybi, Ephebe, or Ohulan Cutash), paste them here and I can extract the exact regex triggers and container nouns for your script.
+AI responses may include mistakes. Learn more
+Discworld MUD Wiki
+Vault
+17 Jun 2023 — All regular vaults have a capacity of 111 1/9 lb, with roughly 127 items before the description changes 'is completely full with' ...
+Discworld Mud
+Discworld MUD
+A vault is a place to hold all of your possessions; it will save over reboots but not over refreshes. Some vaults use a queueing s...
+Skip to previous prompt
+AI Mode response is ready

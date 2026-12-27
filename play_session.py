@@ -141,6 +141,37 @@ class Session:
         self.write(f"\n>> {shown!r}\n")
 
 
+def send_and_read(sess: Session, cmd: str, wait: float = 12) -> str:
+    sess.send(cmd)
+    got = sess.read_for(wait, quiet=0.2, until_prompt=True)
+    for _ in range(20):
+        low = got.lower()
+        if "return to continue" in low or "press return" in low or "h for help" in low:
+            sess.send("")
+            got += sess.read_for(10, quiet=0.2, until_prompt=True)
+            continue
+        break
+    return got
+
+
+def wait_for_inventory_regen(sess: Session, seen: str, timeout: float = 45) -> str:
+    """Read until Discworld finishes regenerating inventory after login."""
+    text = seen
+    deadline = time.time() + timeout
+    while (
+        "inventory regeneration complete" not in text.lower()
+        and time.time() < deadline
+        and not sess.closed
+    ):
+        text += sess.read_for(2.0, quiet=0.25)
+    return text
+
+
+def store_login_panels(sess: Session) -> None:
+    """Run the stats alias once login has landed."""
+    send_and_read(sess, "stats")
+
+
 def main() -> None:
     password = load_password()
     if not OUT.exists():
@@ -165,6 +196,9 @@ def main() -> None:
         # Wait until the room or a prompt we must answer.
         if "obvious exits" not in blob.lower():
             blob += sess.read_for(20, quiet=1.6)
+        if "obvious exits" in blob.lower():
+            wait_for_inventory_regen(sess, blob)
+            store_login_panels(sess)
         idle = time.time() + 600
         while time.time() < idle and not sess.closed:
             if not CMDS.exists():
@@ -179,6 +213,15 @@ def main() -> None:
                 extra = sess.read_for(0.05, quiet=0.05)
                 if extra.strip():
                     idle = time.time() + 600
+                    low = extra.lower()
+                    # stats and skills can page after the short command read ends.
+                    if (
+                        "return to continue" in low
+                        or "press return" in low
+                        or "h for help" in low
+                    ):
+                        sess.send("")
+                        sess.read_for(10, quiet=0.2, until_prompt=True)
                 continue
             offset = len(pending)
             for raw in fresh.splitlines():

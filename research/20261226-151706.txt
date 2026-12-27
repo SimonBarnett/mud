@@ -1,0 +1,18 @@
+query: Discworld MUD: what does fighting.defence.parrying do, and should it stay ahead of fighting.melee.sword?
+
+context:
+fighting.defence.parrying 120, fighting.melee.sword 110, fighting.special.tactics 155
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+What's on your mind?
+Running routes near me with a 5k loop
+How exactly does blockchain technology work, in simple terms?
+Make a table comparing different types of coffee makers

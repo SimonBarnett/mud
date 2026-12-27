@@ -1,0 +1,32 @@
+LONG Morpork steps=738 start=709
+710 south ok
+711 east ok
+712 east ok
+713 east ok
+714 east ok
+715 east ok
+716 east ok
+717 east ok
+718 south ok
+SOLD
+719 north store
+720 east ok
+721 east ok
+722 northeast ok
+723 east ok
+724 northeast ok
+725 northeast ok
+726 east ok
+727 east ok
+728 east ok
+729 southeast ok
+730 southeast ok
+731 southeast ok
+732 southeast ok
+733 southeast ok
+734 south ok
+735 southwest ok
+736 southwest ok
+737 northwest ok
+738 southwest ok
+CIRCUIT DONE

@@ -1,0 +1,43 @@
+query: Discworld MUD skill for horse saddlebag stash retrieve without being kicked
+
+context:
+Need the skill name. Barleyfold riding horse is 63/194. Dobin docility about 80. Failed access kicks.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Discworld MUD skill for horse saddlebag stash retrieve without being kicked Need the skill name. Barleyfold riding horse is 63/194. Dobin docility about 80. Failed access kicks.
+Discworld MUD skill for horse saddlebag stash retrieve without being kicked
+
+Need the skill name. Barleyfold riding horse is 63/194. Dobin docility about 80. Failed access kicks.
+AI Mode reply for Discworld MUD skill for horse saddlebag stash retrieve without being kicked Need the skill name. Barleyfold riding horse is 63/194. Dobin docility about 80. Failed access kicks.
+The skill used to stash and retrieve items from horse saddlebags without getting kicked is adventuring.movement.riding.horse (short form: ad.mo.ri.ho). 
+Discworld MUD skill for horse saddlebag stash retrieve without being kicked
+
+Need the skill name. Barleyfold riding horse is 63/194. Dobin docility about 80. Failed access kicks.
+AI Mode reply for Discworld MUD skill for horse saddlebag stash retrieve without being kicked Need the skill name. Barleyfold riding horse is 63/194. Dobin docility about 80. Failed access kicks.
+The skill used to stash and retrieve items from horse saddlebags without getting kicked is adventuring.movement.riding.horse (short form: ad.mo.ri.ho). 
+Why you are getting kicked: With a bonus of 194 on a horse with ~80 docility, you are still near the lower end of the check. Failing the ad.mo.ri.ho skillcheck causes the horse to kick you for moderate damage.
+Difficulty modifiers: Attempting to stash or retrieve while mounted or in combat makes the skillcheck significantly harder. Dismounting before accessing your bags will improve your success rate.
+Covert alternative: If you use stash covert, the game performs an additional check against covert.manipulation.passing. 
+More details on mount mechanics and skillcheck modifiers are documented on the Discworld MUD Wiki. 
+If you'd like, let me know:
+Whether you are trying to access the bags mounted or dismounted
+Whether you are in or out of combat
+If you are trying to TM (taskmaster) the skill safely
+I can suggest the easiest ways to raise your ad.mo.ri.ho bonus without taking kick damage.
+AI responses may include mistakes. Learn more
+Discworld MUD Wiki
+Adventuring.movement.riding.horse
+8 Apr 2025 — horse is a skill used to determine a player's ability to mount and ride a horse. 4 saps from saddlebags on horse during combat. St...
+Discworld MUD Wiki
+Mounts - Discworld MUD Wiki
+3 Jan 2026 — Horses wearing saddlebags and pack saddles can carry equipment. Stash and retrieve are used for getting things in and out equipped...
+Skip to previous prompt
+AI Mode response is ready

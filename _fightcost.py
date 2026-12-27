@@ -1,0 +1,23 @@
+import time
+import hunt_loop as h
+
+text = h.console()
+print("chars", len(text))
+t = time.perf_counter()
+room = h.latest_room(text)
+print("latest_room", round(time.perf_counter() - t, 3), "roomlen", len(room))
+t = time.perf_counter()
+h.priest_target("brat", room)
+print("priest_target", round(time.perf_counter() - t, 3))
+t = time.perf_counter()
+h.room_with_exits(room)
+print("room_with_exits", round(time.perf_counter() - t, 3))
+t = time.perf_counter()
+h.watchman_present(room)
+print("watchman", round(time.perf_counter() - t, 3))
+t = time.perf_counter()
+h.sabre_held()
+print("sabre_held", round(time.perf_counter() - t, 3))
+t = time.perf_counter()
+h.plain(text)
+print("plain full", round(time.perf_counter() - t, 3))

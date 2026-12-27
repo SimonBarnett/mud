@@ -1,0 +1,883 @@
+STOLAT SURVEY
+  already outside the store
+  refuse gate east
+  at >> 'look' & here, garlic grove meets wall street at the broad eastern gates | leading out 
+  roads: ['north', 'west', 'south']
+  survey south
+  move south: +& this is wall street, just south of where the eastern city gates | open onto the broad sweep of ga
+  at >> 'south' +& this is wall street, just south of where the eastern city gates | open onto 
+  roads: ['north', 'southwest']
+  survey southwest
+  move southwest: | the wall of the unfashionable but regrettably useful warehouse to $ the west has been screened by 
+  at >> 'southwest' | the wall of the unfashionable but regrettably useful warehouse to $ the w
+  roads: ['northeast', 'southwest']
+  survey southwest
+  move southwest: queued command: southwest > & the urban designers have been at this area of eastern wall street. / a
+  at >> 'southwest' queued command: southwest > & the urban designers have been at this area of
+  roads: ['northeast', 'south']
+  survey south
+  move south: & wall street continues wide and spacious, between a rich-looking / house, set well back from the ro
+  at >> 'south' & wall street continues wide and spacious, between a rich-looking / house, set 
+  roads: ['north', 'south']
+  survey south
+  move south: queued command: south > & the haughty length of wall street widens here into a broad, | pleasantly d
+  at >> 'south' queued command: south > & the haughty length of wall street widens here into a 
+  roads: ['north', 'southwest']
+  survey southwest
+  move southwest: | wall street runs on here between a few blocks of apartments to the * west and the carefully manicu
+  at >> 'southwest' | wall street runs on here between a few blocks of apartments to the * west
+  roads: ['northeast', 'southwest']
+  survey southwest
+  move southwest: queued command: southwest > & * hill street curves gently away to the north, between the | / respect
+  at >> 'southwest' queued command: southwest > & * hill street curves gently away to the north
+  roads: ['north', 'northeast', 'south']
+  survey north
+  move north: & hill street heads straight down here to intersect wall street to /| the south. many children are r
+  at >> 'north' & hill street heads straight down here to intersect wall street to /| the south
+  roads: ['north', 'south', 'west']
+  survey north
+  move north: queued command: north > & judging from the houses along this section of hill street it seems \ a saf
+  at >> 'north' queued command: north > & judging from the houses along this section of hill st
+  roads: ['south', 'north']
+  survey north
+  move north: &- along the north side of the street is a wrought iron fence with \ high brush growing along on the
+  at >> 'north' &- along the north side of the street is a wrought iron fence with \ high brush
+  roads: ['northwest', 'south', 'southwest']
+  survey southwest
+  move southwest: queued command: southwest > \ this is the end (or the beginning) of cabbage street, just $ southwest
+  at >> 'southwest' queued command: southwest > \ this is the end (or the beginning) of cabbage
+  roads: ['northeast', 'southwest']
+  survey southwest
+  move southwest: & this is a shady part of cabbage street. causing this shade are /| tall buildings lining both sides
+  at >> 'southwest' & this is a shady part of cabbage street. causing this shade are /| tall bu
+  roads: ['south', 'northeast']
+  survey south
+  move south: queued command: south > & cabbage street runs from one side of the city to the other. it is / in fac
+  at >> 'south' queued command: south > & cabbage street runs from one side of the city to the 
+  roads: ['north', 'southwest']
+  survey southwest
+  move southwest: | this is cabbage street. not many people are to be seen around $ here. perhaps everyone is minding 
+  at >> 'southwest' | this is cabbage street. not many people are to be seen around $ here. per
+  roads: ['southwest', 'northeast', 'south']
+  refuse south: not a safe street
+  survey southwest
+  move southwest: & you are standing at the edge of a residential area on cabbage / street. there are a few houses lin
+  at >> 'southwest' & you are standing at the edge of a residential area on cabbage / street. t
+  roads: ['west', 'east', 'northeast']
+  survey east
+  move east: / / this is eastern wall street, just east of the junction with cabbage *-*-@-$-$ street. the cobble
+  at >> 'east' / / this is eastern wall street, just east of the junction with cabbage *-*-@-$-
+  roads: ['east', 'west']
+  survey east
+  move east: queued command: east > | this is the unfashionable end of eastern wall street, where it * abandons t
+  at >> 'east' queued command: east > | this is the unfashionable end of eastern wall street, w
+  roads: ['east', 'west']
+  survey east
+  move east: | wall street runs along the outskirts of the city here, between a * grassy vacant lot and a woeful 
+  at >> 'east' | wall street runs along the outskirts of the city here, between a * grassy vaca
+  roads: ['northeast', 'west']
+  survey northeast
+  move northeast: queued command: northeast > -* * wall street runs along the crumbling city wall, showing the general
+  at >> 'northeast' queued command: northeast > -* * wall street runs along the crumbling city 
+  roads: ['north', 'southwest']
+  survey north
+  move north: & * hill street curves gently away to the north, between the | / respectable and prosperous dwelling
+  at >> 'north' & * hill street curves gently away to the north, between the | / respectable an
+  roads: ['north', 'northeast', 'south']
+  survey north
+  move north: queued command: north > & hill street heads straight down here to intersect wall street to /| the so
+  at >> 'north' queued command: north > & hill street heads straight down here to intersect wal
+  roads: ['north', 'south', 'west']
+  survey north
+  move north: & judging from the houses along this section of hill street it seems \ a safe guess that this is a r
+  at >> 'north' & judging from the houses along this section of hill street it seems \ a safe g
+  roads: ['north', 'south']
+  survey north
+  move north: queued command: north > &- along the north side of the street is a wrought iron fence with \ high br
+  at >> 'north' queued command: north > &- along the north side of the street is a wrought iron
+  roads: ['northwest', 'south', 'southwest']
+  survey southwest
+  move southwest: \ this is the end (or the beginning) of cabbage street, just * southwest of where it melts together 
+  at >> 'southwest' \ this is the end (or the beginning) of cabbage street, just * southwest of
+  roads: ['northeast', 'southwest']
+  survey southwest
+  move southwest: queued command: southwest > * this is a shady part of cabbage street. causing this shade are /| tall
+  at >> 'southwest' queued command: southwest > * this is a shady part of cabbage street. causi
+  roads: ['south', 'northeast']
+  survey south
+  move south: * cabbage street runs from one side of the city to the other. it is / in fact one of the longest str
+  at >> 'south' * cabbage street runs from one side of the city to the other. it is / in fact o
+  roads: ['southwest', 'north']
+  survey southwest
+  move southwest: queued command: southwest > | this is cabbage street. not many people are to be seen around * here. 
+  at >> 'southwest' queued command: southwest > | this is cabbage street. not many people are t
+  roads: ['southwest', 'northeast', 'south']
+  refuse south: not a safe street
+  survey southwest
+  move southwest: & you are standing at the edge of a residential area on cabbage / street. there are a few houses lin
+  at >> 'southwest' & you are standing at the edge of a residential area on cabbage / street. t
+  roads: ['west', 'east', 'northeast']
+  survey west
+  move west: / this is a large residential area on cabbage street. houses line * both sides of the street, and it
+  at >> 'west' / this is a large residential area on cabbage street. houses line * both sides o
+  roads: ['east', 'west']
+  survey west
+  move west: queued command: west > / this is cabbage street. why one would name a street after a @-*-*- vegetabl
+  at >> 'west' queued command: west > / this is cabbage street. why one would name a street aft
+  roads: ['east', 'south', 'southwest']
+  survey south
+  move south: $- a very nice spot indeed, this is. it is an alley running down from /| cabbage street, curving aro
+  at >> 'south' $- a very nice spot indeed, this is. it is an alley running down from /| cabbag
+  roads: ['north', 'south']
+  survey south
+  move south: queued command: south > $- this is an amiable alley, just above where it runs into park lane. /| thi
+  at >> 'south' queued command: south > $- this is an amiable alley, just above where it runs i
+  roads: ['north', 'southwest', 'east']
+  survey east
+  move east: | | the loading dock is a very busy spot indeed. used for the loading $-@-* and unloading the many c
+  at >> 'east' | | the loading dock is a very busy spot indeed. used for the loading $-@-* and 
+  roads: ['east', 'west']
+  refuse east: not a safe street
+  survey west
+  move west: queued command: west > $- this is an amiable alley, just above where it runs into park lane. /| this
+  at >> 'west' queued command: west > $- this is an amiable alley, just above where it runs int
+  roads: ['north', 'southwest', 'east']
+  survey southwest
+  move southwest: & this is a junction where park lane leads south, and cabbage street \ / | leads off to the northwes
+  at >> 'southwest' & this is a junction where park lane leads south, and cabbage street \ / | 
+  roads: ['south', 'northeast', 'northwest']
+  survey south
+  move south: queued command: south > & &- this is the north end of park lane, a quiet residential road in sto \ /
+  at >> 'south' queued command: south > & &- this is the north end of park lane, a quiet reside
+  roads: ['south', 'north']
+  refuse south: not a safe street
+  survey north
+  move north: & this is a junction where park lane leads south, and cabbage street \ / | leads off to the northwes
+  at >> 'north' & this is a junction where park lane leads south, and cabbage street \ / | lead
+  roads: ['south', 'northeast', 'northwest']
+  survey northwest
+  move northwest: queued command: northwest > a peasant arrives from the south. $- this is cabbage street, where it tu
+  at >> 'northwest' queued command: northwest > a peasant arrives from the south. $- this is ca
+  roads: ['northwest', 'northeast', 'southeast']
+  survey northeast
+  move northeast: $- this part of cabbage street appears to be very calm. this is the /| kind of place where everythin
+  at >> 'northeast' $- this part of cabbage street appears to be very calm. this is the /| kind
+  roads: ['southwest', 'northeast']
+  survey northeast
+  move northeast: queued command: northeast > a sweet decrepit chandler arrives from the northeast. / this is cabbage 
+  at >> 'northeast' queued command: northeast > a sweet decrepit chandler arrives from the nort
+  roads: ['east', 'south', 'southwest']
+  survey east
+  move east: / this is a large residential area on cabbage street. houses line $ both sides of the street, and it
+  at >> 'east' / this is a large residential area on cabbage street. houses line $ both sides o
+  roads: ['east', 'west']
+  survey east
+  move east: * you are standing at the edge of a residential area on cabbage / street. there are a few houses lin
+  at >> 'east' * you are standing at the edge of a residential area on cabbage / street. there 
+  roads: ['west', 'east', 'northeast']
+  survey northeast
+  move northeast: queued command: northeast > | this is cabbage street. not many people are to be seen around * here. 
+  at >> 'northeast' queued command: northeast > | this is cabbage street. not many people are t
+  roads: ['southwest', 'northeast']
+  survey northeast
+  move northeast: queued command: northeast > & cabbage street runs from one side of the city to the other. it is / in
+  at >> 'northeast' queued command: northeast > & cabbage street runs from one side of the city
+  roads: ['north', 'southwest']
+  survey north
+  move north: queued command: north > & this is a shady part of cabbage street. causing this shade are /| tall bui
+  at >> 'north' queued command: north > & this is a shady part of cabbage street. causing this 
+  roads: ['south', 'northeast']
+  survey northeast
+  move northeast: \ this is the end (or the beginning) of cabbage street, just $ southwest of where it melts together 
+  at >> 'northeast' \ this is the end (or the beginning) of cabbage street, just $ southwest of
+  roads: ['southwest', 'northeast']
+  survey northeast
+  move northeast: *- along the north side of the street is a wrought iron fence with \ high brush growing along on the
+  at >> 'northeast' *- along the north side of the street is a wrought iron fence with \ high b
+  roads: ['northwest', 'south', 'southwest']
+  survey northwest
+  move northwest: queued command: northwest > | an older part of the exclusively residential district of hill -*- stre
+  at >> 'northwest' queued command: northwest > | an older part of the exclusively residential 
+  roads: ['southeast', 'northwest']
+  survey northwest
+  move northwest: the thin brawler peers at you. * this is the intersection of garlic grove and hill street. the | / s
+  at >> 'northwest' the thin brawler peers at you. * this is the intersection of garlic grove a
+  roads: ['west', 'north', 'east', 'southeast']
+  survey north
+  move north: * this is a tranquil part of hill street, about half way down its / + serpentine length. it's typica
+  at >> 'north' * this is a tranquil part of hill street, about half way down its / + serpentin
+  roads: ['north', 'south']
+  survey north
+  move north: | this is a sedate stretch near the middle of hill street. aside * from the well cobbled street and 
+  at >> 'north' | this is a sedate stretch near the middle of hill street. aside * from the wel
+  roads: ['south', 'northeast']
+  survey northeast
+  move northeast: & this is hill street just south of quirm street. if any single +\ location along hill street can be
+  at >> 'northeast' & this is hill street just south of quirm street. if any single +\ location
+  roads: ['north', 'southwest', 'southeast']
+  survey north
+  move north: | this is a fairly busy intersection where hill street and quirm $ street cross. these two streets a
+  at >> 'north' | this is a fairly busy intersection where hill street and quirm $ street cross
+  roads: ['south', 'east', 'west', 'northwest']
+  survey east
+  move east: | this is quirm street, between its intersections with hill street * and queen's road. quirm street 
+  at >> 'east' | this is quirm street, between its intersections with hill street * and queen's
+  roads: ['east', 'west']
+  survey east
+  move east: & quirm street is a long street lined with mansions on either side. | | it's obviously a more upmark
+  at >> 'east' & quirm street is a long street lined with mansions on either side. | | it's obv
+  roads: ['north', 'south', 'east', 'west']
+  survey north
+  move north: & queen's road is a long winding spiral that wends its bleak way \ around a spire of rock in the cen
+  at >> 'north' & queen's road is a long winding spiral that wends its bleak way \ around a spi
+  roads: ['north', 'south']
+  survey north
+  move north: * queen's road is a barren road carved out of the raw rock that rises \ from the centre of sto lat, 
+  at >> 'north' * queen's road is a barren road carved out of the raw rock that rises \ from th
+  roads: ['northwest', 'south']
+  refuse northwest: not a safe street
+  survey south
+  move south: & queen's road is a long winding spiral that wends its bleak way \ around a spire of rock in the cen
+  at >> 'south' & queen's road is a long winding spiral that wends its bleak way \ around a spi
+  roads: ['south', 'north']
+  survey south
+  move south: & quirm street is a long street lined with mansions on either side. | | it's obviously a more upmark
+  at >> 'south' & quirm street is a long street lined with mansions on either side. | | it's ob
+  roads: ['west', 'north', 'east', 'south']
+  survey east
+  move east: | this is quirm street, a long cobbled road which is home to many of * sto lat's richest inhabitants
+  at >> 'east' | this is quirm street, a long cobbled road which is home to many of * sto lat's
+  roads: ['west', 'northeast']
+  survey northeast
+  move northeast: queued command: northeast > & quirm street is a long road along which many of sto lat's wealthy |\ f
+  at >> 'northeast' queued command: northeast > & quirm street is a long road along which many 
+  roads: ['north', 'southwest']
+  survey north
+  move north: & this is quirm street, just south of the intersection with wall \ street. quirm street is lined wit
+  at >> 'north' & this is quirm street, just south of the intersection with wall \ street. quir
+  roads: ['south', 'north']
+  survey north
+  move north: queued command: north > & the broad, wealthy expanse of quirm street leads away to the south, \ whil
+  at >> 'north' queued command: north > & the broad, wealthy expanse of quirm street leads away
+  roads: ['south', 'northwest', 'southeast']
+  survey southeast
+  move southeast: & wall street curves around the side of the hill, following the line \ of the elm-masked city wall. 
+  refuse gate northwest
+  at >> 'southeast' & wall street curves around the side of the hill, following the line \ of t
+  roads: ['south']
+  survey south
+  move south: queued command: south > & the established aristocratic air of northern wall street falters |\ \| her
+  refuse gate east
+  at >> 'south' queued command: south > & the established aristocratic air of northern wall str
+  roads: ['south', 'north']
+  survey south
+  move south: the dull pigeon potters about brainlessly. & the large, smooth stones of the street further to the n
+  at >> 'south' the dull pigeon potters about brainlessly. & the large, smooth stones of the st
+  roads: ['north', 'south']
+  survey south
+  move south: queued command: south > &+ this is a moderately wide road just north of the eastern city | gates. it
+  at >> 'south' queued command: south > &+ this is a moderately wide road just north of the eas
+  roads: ['north', 'south']
+  survey south
+  move south: & here, garlic grove meets wall street at the broad eastern gates | leading out of the city. both st
+  refuse gate east
+  at >> 'south' & here, garlic grove meets wall street at the broad eastern gates | leading out
+  roads: ['north', 'west', 'south']
+  survey west
+  move west: | + | this is garlic grove just west of the hubwards gate of sto lat. *-$-@-$-* the crowds are thick
+  at >> 'west' | + | this is garlic grove just west of the hubwards gate of sto lat. *-$-@-$-* 
+  roads: ['east', 'west']
+  survey west
+  move west: queued command: west > | + | this is near the eastern end of garlic grove. to the south is the *-@-*
+  at >> 'west' queued command: west > | + | this is near the eastern end of garlic grove. to th
+  roads: ['east', 'west']
+  survey west
+  move west: -&- this is a busy intersection where queen's road comes sweeping | majestically in from the north a
+  at >> 'west' -&- this is a busy intersection where queen's road comes sweeping | majestically
+  roads: ['north', 'east', 'southwest']
+  survey north
+  move north: queued command: north > & this is the beginning of queen's road. here the cobbles start to | peter o
+  at >> 'north' queued command: north > & this is the beginning of queen's road. here the cobbl
+  roads: ['north', 'south']
+  survey north
+  move north: & quirm street is a long street lined with mansions on either side. | | it's obviously a more upmark
+  at >> 'north' & quirm street is a long street lined with mansions on either side. | | it's ob
+  roads: ['north', 'south', 'east', 'west']
+  survey south
+  move south: & this is the beginning of queen's road. here the cobbles start to | peter out, being replaced gradu
+  at >> 'south' & this is the beginning of queen's road. here the cobbles start to | peter out,
+  roads: ['north', 'south', 'west']
+  survey south
+  move south: queued command: south > -&- this is a busy intersection where queen's road comes sweeping | majestic
+  at >> 'south' queued command: south > -&- this is a busy intersection where queen's road come
+  roads: ['north', 'east', 'southwest']
+  survey east
+  move east: | + | this is near the eastern end of garlic grove. to the south is the *-@-*-$- wall of a large war
+  at >> 'east' | + | this is near the eastern end of garlic grove. to the south is the *-@-*-$-
+  roads: ['east', 'west']
+  survey east
+  move east: queued command: east > | + | this is garlic grove just west of the hubwards gate of sto lat. *-$-@-$
+  at >> 'east' queued command: east > | + | this is garlic grove just west of the hubwards gate
+  roads: ['east', 'west']
+  survey east
+  move east: & here, garlic grove meets wall street at the broad eastern gates | leading out of the city. both st
+  refuse gate east
+  at >> 'east' & here, garlic grove meets wall street at the broad eastern gates | leading out 
+  roads: ['north', 'west', 'south']
+  survey north
+  move north: &+ this is a moderately wide road just north of the eastern city | gates. it is flanked on the east 
+  at >> 'north' &+ this is a moderately wide road just north of the eastern city | gates. it is
+  roads: ['north', 'south']
+  survey north
+  move north: & the large, smooth stones of the street further to the north give | way here to broad cobbles. the 
+  at >> 'north' & the large, smooth stones of the street further to the north give | way here t
+  roads: ['north', 'south']
+  survey north
+  move north: & the established aristocratic air of northern wall street falters |\ \| here in the face of the was
+  refuse gate east
+  at >> 'north' & the established aristocratic air of northern wall street falters |\ \| here i
+  roads: ['north', 'south']
+  survey north
+  move north: queued command: north > & wall street curves around the side of the hill, following the line \ of th
+  refuse gate northwest
+  at >> 'north' queued command: north > & wall street curves around the side of the hill, follo
+  roads: ['south']
+  survey south
+  move south: queued command: south > & the established aristocratic air of northern wall street falters |\ \| her
+  refuse gate east
+  at >> 'south' queued command: south > & the established aristocratic air of northern wall str
+  roads: ['north', 'south']
+  survey north
+  move north: the stuck-up nobleman leaves north. & wall street curves around the side of the hill, following the 
+  refuse gate northwest
+  at >> 'north' the stuck-up nobleman leaves north. & wall street curves around the side of the
+  roads: ['south']
+  toward gap: south south north
+  move south: & the established aristocratic air of northern wall street falters |\ \| here in the face of the was
+  refuse gate east
+  at >> 'south' & the established aristocratic air of northern wall street falters |\ \| here i
+  roads: ['north', 'south']
+  survey south
+  move south: a horseman dressed in studded leather gallops to the south on a white horse. the sound of the horse'
+  at >> 'south' a horseman dressed in studded leather gallops to the south on a white horse. th
+  roads: ['north', 'south']
+  toward gap: south
+  move south: &+ this is a moderately wide road just north of the eastern city | gates. it is flanked on the east 
+  at >> 'south' &+ this is a moderately wide road just north of the eastern city | gates. it is
+  roads: ['north', 'south', 'west']
+  refuse west: not a safe street
+  toward gap: south south
+  move south: a dopey looking yokel walks by with a dog on a leash. you could swear he was telling the dog a fairy
+  refuse gate east
+  at >> 'south' a dopey looking yokel walks by with a dog on a leash. you could swear he was te
+  roads: ['north', 'west', 'south']
+  toward gap: south
+  move south: +* this is wall street, just south of where the eastern city gates | open onto the broad sweep of ga
+  at >> 'south' +* this is wall street, just south of where the eastern city gates | open onto 
+  roads: ['north', 'southwest']
+  survey north
+  move north: & here, garlic grove meets wall street at the broad eastern gates | leading out of the city. both st
+  refuse gate east
+  at >> 'north' & here, garlic grove meets wall street at the broad eastern gates | leading out
+  roads: ['north', 'west', 'south']
+  toward gap: west
+  move west: queued command: west > | + | this is garlic grove just west of the hubwards gate of sto lat. &-$-@-$
+  at >> 'west' queued command: west > | + | this is garlic grove just west of the hubwards gate
+  roads: ['north', 'east', 'west']
+  refuse north: not a safe street
+  survey west
+  move west: | + | this is near the eastern end of garlic grove. to the south is the $-@-$-$- wall of a large war
+  at >> 'west' | + | this is near the eastern end of garlic grove. to the south is the $-@-$-$-
+  roads: ['east', 'west']
+  survey west
+  move west: a brainless pigeon potters in from the east. -*- this is a busy intersection where queen's road come
+  at >> 'west' a brainless pigeon potters in from the east. -*- this is a busy intersection whe
+  roads: ['north', 'east', 'southwest']
+  survey southwest
+  move southwest: | this is a stretch of garlic grove, a rather narrow cobbled road $- flanked by overgrown hedges and
+  at >> 'southwest' | this is a stretch of garlic grove, a rather narrow cobbled road $- flanke
+  roads: ['northeast', 'south', 'southwest']
+  refuse south: not a safe street
+  survey southwest
+  move southwest: *- this is just east of the intersection of garlic grove and hill / street. a large two-story house 
+  at >> 'southwest' *- this is just east of the intersection of garlic grove and hill / street.
+  roads: ['west', 'northeast']
+  survey west
+  move west: & this is the intersection of garlic grove and hill street. the | / smell of garlic is at its most p
+  at >> 'west' & this is the intersection of garlic grove and hill street. the | / smell of gar
+  roads: ['west', 'east', 'north', 'southeast']
+  refuse west: not a safe street
+  survey east
+  move east: queued command: east > &- this is just east of the intersection of garlic grove and hill / street. a
+  at >> 'east' queued command: east > &- this is just east of the intersection of garlic grove 
+  roads: ['west', 'northeast']
+  survey northeast
+  move northeast: | this is a stretch of garlic grove, a rather narrow cobbled road $- flanked by overgrown hedges and
+  at >> 'northeast' | this is a stretch of garlic grove, a rather narrow cobbled road $- flanke
+  roads: ['northeast', 'southwest']
+  survey northeast
+  move northeast: queued command: northeast > -*- this is a busy intersection where queen's road comes sweeping | maje
+  at >> 'northeast' queued command: northeast > -*- this is a busy intersection where queen's r
+  roads: ['north', 'east', 'southwest']
+  survey north
+  move north: queued command: north > a sad brawler arrives from the east. & this is the beginning of queen's road
+  at >> 'north' queued command: north > a sad brawler arrives from the east. & this is the begi
+  roads: ['north', 'south']
+  survey north
+  move north: queued command: north > * quirm street is a long street lined with mansions on either side. | | it's
+  at >> 'north' queued command: north > * quirm street is a long street lined with mansions on 
+  roads: ['north', 'south', 'east', 'west']
+  survey north
+  move north: & queen's road is a long winding spiral that wends its bleak way \ around a spire of rock in the cen
+  at >> 'north' & queen's road is a long winding spiral that wends its bleak way \ around a spi
+  roads: ['north', 'south']
+  toward gap: south
+  move south: * quirm street is a long street lined with mansions on either side. | | it's obviously a more upmark
+  at >> 'south' * quirm street is a long street lined with mansions on either side. | | it's ob
+  roads: ['north', 'south', 'east', 'west']
+  survey west
+  move west: queued command: west > | this is quirm street, between its intersections with hill street * and quee
+  at >> 'west' queued command: west > | this is quirm street, between its intersections with hi
+  roads: ['west', 'east']
+  survey west
+  move west: | this is a fairly busy intersection where hill street and quirm * street cross. these two streets a
+  at >> 'west' | this is a fairly busy intersection where hill street and quirm * street cross.
+  roads: ['south', 'east', 'west', 'northwest']
+  survey west
+  move west: queued command: west > | \ this is somewhere in the middle of quirm street. quirm street is &-*-@-$-
+  at >> 'west' queued command: west > | \ this is somewhere in the middle of quirm street. quir
+  roads: ['east', 'west']
+  refuse west: not a safe street
+  survey east
+  move east: | this is a fairly busy intersection where hill street and quirm * street cross. these two streets a
+  at >> 'east' | this is a fairly busy intersection where hill street and quirm * street cross.
+  roads: ['south', 'east', 'west', 'northwest']
+  survey northwest
+  move northwest: +& this is hill street, just northwest of where it crosses quirm | street. it is evenly paved with h
+  at >> 'northwest' +& this is hill street, just northwest of where it crosses quirm | street. 
+  roads: ['north', 'southeast']
+  survey north
+  move north: -$- this is a quiet part of hill street on the north side of sto lat. | like all of hill street the 
+  at >> 'north' -$- this is a quiet part of hill street on the north side of sto lat. | like al
+  roads: ['north', 'south', 'east']
+  survey north
+  move north: queued command: north > -$- running south from the gyratory spiral of queen's road, hill street | is
+  at >> 'north' queued command: north > -$- running south from the gyratory spiral of queen's r
+  roads: ['north', 'south', 'west']
+  survey north
+  move north: & this is fairly high up on the rock in the centre of sto lat, \ although still far from the top. qu
+  at >> 'north' & this is fairly high up on the rock in the centre of sto lat, \ although still
+  roads: ['south', 'west', 'east']
+  survey east
+  move east: queued command: east > *-$-@ to the west and southeast, queen's road spirals onwards, the hard | \ u
+  at >> 'east' queued command: east > *-$-@ to the west and southeast, queen's road spirals onw
+  roads: ['west', 'southeast']
+  refuse southeast: not a safe street
+  at >> 'east' queued command: east > *-$-@ to the west and southeast, queen's road spirals onw
+  roads: ['southeast', 'west']
+  refuse southeast: not a safe street
+  at >> 'east' queued command: east > *-$-@ to the west and southeast, queen's road spirals onw
+  roads: ['southeast', 'west']
+  refuse southeast: not a safe street
+  at >> 'east' queued command: east > *-$-@ to the west and southeast, queen's road spirals onw
+  roads: ['west', 'southeast']
+  refuse southeast: not a safe street
+  at >> 'east' queued command: east > *-$-@ to the west and southeast, queen's road spirals onw
+  roads: ['southeast', 'west']
+  survey west
+  move west: queued command: west > & this is fairly high up on the rock in the centre of sto lat, \ although sti
+  at >> 'west' queued command: west > & this is fairly high up on the rock in the centre of sto
+  roads: ['west', 'south', 'east']
+  survey east
+  move east: queued command: east > *-$-@ to the west and southeast, queen's road spirals onwards, the hard | \ u
+  at >> 'east' queued command: east > *-$-@ to the west and southeast, queen's road spirals onw
+  roads: ['southeast', 'west']
+  survey west
+  move west: the plump warehouse worker complains about the management. & this is fairly high up on the rock in t
+  at >> 'west' the plump warehouse worker complains about the management. & this is fairly high
+  roads: ['west', 'south', 'east']
+  survey west
+  move west: -$ queen's road is a long winding road that spirals up around the rock \ in the centre of sto lat. i
+  at >> 'west' -$ queen's road is a long winding road that spirals up around the rock \ in the 
+  roads: ['northwest', 'east']
+  survey northwest
+  move northwest: queued command: northwest > / this part of queen's road is above the city now, but still less & than
+  at >> 'northwest' queued command: northwest > / this part of queen's road is above the city n
+  roads: ['west', 'southeast']
+  survey west
+  move west: / this is queen's road, the long spiral road that leads around the -* rock in the centre of sto lat.
+  at >> 'west' / this is queen's road, the long spiral road that leads around the -* rock in th
+  roads: ['northwest', 'east']
+  survey northwest
+  move northwest: queued command: northwest > \ queen's road is fairly uninteresting in and of itself. it is & $- mere
+  at >> 'northwest' queued command: northwest > \ queen's road is fairly uninteresting in and o
+  roads: ['west', 'south', 'northeast', 'southeast']
+  survey northeast
+  move northeast: & this is the junction of wall street and heritage hill. heritage \ hill is one of the oldest street
+  at >> 'northeast' & this is the junction of wall street and heritage hill. heritage \ hill is
+  roads: ['northwest', 'east', 'southwest']
+  survey east
+  move east: queued command: east > * this is wall street, to the east of the intersection with heritage \ hill. 
+  at >> 'east' queued command: east > * this is wall street, to the east of the intersection wi
+  roads: ['east', 'west']
+  survey east
+  move east: &-$-@ this is wall street, just inside the northern wall of sto lat. the |\ huge stone wall lies to 
+  at >> 'east' &-$-@ this is wall street, just inside the northern wall of sto lat. the |\ huge
+  roads: ['west', 'southeast', 'south']
+  survey southeast
+  move southeast: queued command: southeast > -$ wall street leads east and northwest along the inside of sto lat's |\
+  at >> 'southeast' queued command: southeast > -$ wall street leads east and northwest along t
+  roads: ['east', 'northwest']
+  survey east
+  move east: & this is wall street, sto lat's longest street. it follows the |\ curve of the old city wall on the
+  at >> 'east' & this is wall street, sto lat's longest street. it follows the |\ curve of the 
+  roads: ['west', 'southeast', 'south']
+  survey southeast
+  move southeast: queued command: southeast > -$ this is wall street, where it begins to curve around the east face +\
+  at >> 'southeast' queued command: southeast > -$ this is wall street, where it begins to curv
+  roads: ['east', 'northwest']
+  survey east
+  move east: & wall street curves gently here around the side of the hill. this +\ is clearly part of the old ric
+  at >> 'east' & wall street curves gently here around the side of the hill. this +\ is clearly
+  roads: ['southeast', 'west']
+  survey southeast
+  move southeast: queued command: southeast > -$ the elegance of wall street is enhanced here by an ornate old \ lover
+  at >> 'southeast' queued command: southeast > -$ the elegance of wall street is enhanced here
+  roads: ['southeast', 'northwest']
+  survey southeast
+  move southeast: & the broad, wealthy expanse of quirm street leads away to the south, \ while elegant wall street fo
+  at >> 'southeast' & the broad, wealthy expanse of quirm street leads away to the south, \ whi
+  roads: ['northwest', 'southeast', 'south']
+  survey southeast
+  move southeast: queued command: southeast > & wall street curves around the side of the hill, following the line \ o
+  refuse gate northwest
+  at >> 'southeast' queued command: southeast > & wall street curves around the side of the hil
+  roads: ['south']
+  survey south
+  move south: & the established aristocratic air of northern wall street falters |\ \| here in the face of the was
+  refuse gate east
+  at >> 'south' & the established aristocratic air of northern wall street falters |\ \| here i
+  roads: ['north', 'south']
+  toward gap: south south south south southwest
+  move south: * the large, smooth stones of the street further to the north give | way here to broad cobbles. the 
+  at >> 'south' * the large, smooth stones of the street further to the north give | way here t
+  roads: ['north', 'south']
+  toward gap: south south south southwest
+  move south: the priest looks behind him. &+ this is a moderately wide road just north of the eastern city | gate
+  at >> 'south' the priest looks behind him. &+ this is a moderately wide road just north of th
+  roads: ['north', 'south', 'west']
+  toward gap: south south southwest
+  move south: queued command: south > & here, garlic grove meets wall street at the broad eastern gates | leading 
+  refuse gate east
+  at >> 'south' queued command: south > & here, garlic grove meets wall street at the broad eas
+  roads: ['north', 'west', 'south']
+  survey south
+  move south: +* this is wall street, just south of where the eastern city gates | open onto the broad sweep of ga
+  at >> 'south' +* this is wall street, just south of where the eastern city gates | open onto 
+  roads: ['north', 'southwest']
+  toward gap: southwest
+  move southwest: | the wall of the unfashionable but regrettably useful warehouse to $ the west has been screened by 
+  at >> 'southwest' | the wall of the unfashionable but regrettably useful warehouse to $ the w
+  roads: ['northeast', 'southwest']
+  survey northeast
+  move northeast: +* this is wall street, just south of where the eastern city gates | open onto the broad sweep of ga
+  at >> 'northeast' +* this is wall street, just south of where the eastern city gates | open o
+  roads: ['north', 'southwest']
+  toward gap: southwest southwest
+  move southwest: | the wall of the unfashionable but regrettably useful warehouse to $ the west has been screened by 
+  at >> 'southwest' | the wall of the unfashionable but regrettably useful warehouse to $ the w
+  roads: ['northeast', 'southwest']
+  toward gap: southwest
+  move southwest: queued command: southwest > & the urban designers have been at this area of eastern wall street. / a
+  at >> 'southwest' queued command: southwest > & the urban designers have been at this area of
+  roads: ['northeast', 'south']
+  survey northeast
+  move northeast: queued command: northeast > | the wall of the unfashionable but regrettably useful warehouse to $ th
+  at >> 'northeast' queued command: northeast > | the wall of the unfashionable but regrettably
+  roads: ['northeast', 'southwest']
+  survey northeast
+  move northeast: +* this is wall street, just south of where the eastern city gates | open onto the broad sweep of ga
+  at >> 'northeast' +* this is wall street, just south of where the eastern city gates | open o
+  roads: ['north', 'southwest']
+  toward gap: north north south
+  move north: & here, garlic grove meets wall street at the broad eastern gates | leading out of the city. both st
+  refuse gate east
+  at >> 'north' & here, garlic grove meets wall street at the broad eastern gates | leading out
+  roads: ['north', 'south', 'west']
+  toward gap: north south
+  move north: &+ this is a moderately wide road just north of the eastern city | gates. it is flanked on the east 
+  at >> 'north' &+ this is a moderately wide road just north of the eastern city | gates. it is
+  roads: ['north', 'south', 'west']
+  toward gap: south
+  move south: queued command: south > & here, garlic grove meets wall street at the broad eastern gates | leading 
+  refuse gate east
+  at >> 'south' queued command: south > & here, garlic grove meets wall street at the broad eas
+  roads: ['north', 'west', 'south']
+  survey west
+  move west: | + | this is garlic grove just west of the hubwards gate of sto lat. *-*-@-$-* the crowds are thick
+  at >> 'west' | + | this is garlic grove just west of the hubwards gate of sto lat. *-*-@-$-* 
+  roads: ['north', 'east', 'west']
+  refuse north: not a safe street
+  survey east
+  move east: the priest puts the holy symbol and the small leather shield in a pocket in the medium satchel. & he
+  refuse gate east
+  at >> 'east' the priest puts the holy symbol and the small leather shield in a pocket in the 
+  roads: ['north', 'west', 'south']
+  toward gap: west west west
+  move west: | + | this is garlic grove just west of the hubwards gate of sto lat. *-*-@-$-* the crowds are thick
+  at >> 'west' | + | this is garlic grove just west of the hubwards gate of sto lat. *-*-@-$-* 
+  roads: ['east', 'west']
+  toward gap: west
+  move west: queued command: west > | + | this is near the eastern end of garlic grove. to the south is the *-@-$
+  at >> 'west' queued command: west > | + | this is near the eastern end of garlic grove. to th
+  roads: ['east', 'west']
+  survey east
+  move east: queued command: east > | + | this is garlic grove just west of the hubwards gate of sto lat. *-*-@-$
+  at >> 'east' queued command: east > | + | this is garlic grove just west of the hubwards gate
+  roads: ['east', 'west']
+  toward gap: west west
+  move west: queued command: west > | + | this is near the eastern end of garlic grove. to the south is the *-@-$
+  at >> 'west' queued command: west > | + | this is near the eastern end of garlic grove. to th
+  roads: ['east', 'west']
+  toward gap: west
+  move west: -*- this is a busy intersection where queen's road comes sweeping | majestically in from the north a
+  at >> 'west' -*- this is a busy intersection where queen's road comes sweeping | majestically
+  roads: ['north', 'east', 'southwest']
+  survey east
+  move east: | + | this is near the eastern end of garlic grove. to the south is the *-@-$-$- wall of a large war
+  at >> 'east' | + | this is near the eastern end of garlic grove. to the south is the *-@-$-$-
+  roads: ['east', 'west']
+  toward gap: west north
+  move west: -*- this is a busy intersection where queen's road comes sweeping | majestically in from the north a
+  at >> 'west' -*- this is a busy intersection where queen's road comes sweeping | majestically
+  roads: ['north', 'east', 'southwest']
+  toward gap: north
+  move north: & this is the beginning of queen's road. here the cobbles start to | peter out, being replaced gradu
+  at >> 'north' & this is the beginning of queen's road. here the cobbles start to | peter out,
+  roads: ['north', 'south', 'west']
+  refuse west: not a safe street
+  toward gap: north
+  move north: * quirm street is a long street lined with mansions on either side. | | it's obviously a more upmark
+  at >> 'north' * quirm street is a long street lined with mansions on either side. | | it's ob
+  roads: ['west', 'north', 'east', 'south']
+  toward gap: west
+  move west: queued command: west > | this is quirm street, between its intersections with hill street $ and quee
+  at >> 'west' queued command: west > | this is quirm street, between its intersections with hi
+  roads: ['west', 'east']
+  survey east
+  move east: queued command: east > & quirm street is a long street lined with mansions on either side. | | it's 
+  at >> 'east' queued command: east > & quirm street is a long street lined with mansions on ei
+  roads: ['west', 'north', 'east', 'south']
+  survey east
+  move east: | this is quirm street, a long cobbled road which is home to many of $ sto lat's richest inhabitants
+  at >> 'east' | this is quirm street, a long cobbled road which is home to many of $ sto lat's
+  roads: ['northeast', 'west']
+  survey west
+  move west: & quirm street is a long street lined with mansions on either side. | | it's obviously a more upmark
+  at >> 'west' & quirm street is a long street lined with mansions on either side. | | it's obv
+  roads: ['north', 'south', 'east', 'west']
+  toward gap: west east
+  move west: | this is quirm street, between its intersections with hill street $ and queen's road. quirm street 
+  at >> 'west' | this is quirm street, between its intersections with hill street $ and queen's
+  roads: ['east', 'west']
+  survey west
+  move west: queued command: west > | this is a fairly busy intersection where hill street and quirm * street cro
+  at >> 'west' queued command: west > | this is a fairly busy intersection where hill street an
+  roads: ['east', 'south', 'west', 'northwest']
+  survey south
+  move south: * this is hill street just south of quirm street. if any single +\ location along hill street can be
+  at >> 'south' * this is hill street just south of quirm street. if any single +\ location alo
+  roads: ['north', 'southwest', 'southeast']
+  refuse southeast: not a safe street
+  survey southwest
+  move southwest: | this is a sedate stretch near the middle of hill street. aside * from the well cobbled street and 
+  at >> 'southwest' | this is a sedate stretch near the middle of hill street. aside * from the
+  roads: ['south', 'northeast']
+  survey south
+  move south: queued command: south > * this is a tranquil part of hill street, about half way down its / + serpen
+  at >> 'south' queued command: south > * this is a tranquil part of hill street, about half wa
+  roads: ['north', 'south']
+  survey south
+  move south: * this is the intersection of garlic grove and hill street. the | / smell of garlic is at its most p
+  at >> 'south' * this is the intersection of garlic grove and hill street. the | / smell of ga
+  roads: ['west', 'east', 'north', 'southeast']
+  survey southeast
+  move southeast: | an older part of the exclusively residential district of hill -$- street, this stretch of street h
+  at >> 'southeast' | an older part of the exclusively residential district of hill -$- street,
+  roads: ['northwest', 'southeast']
+  survey southeast
+  move southeast: queued command: southeast > &- along the north side of the street is a wrought iron fence with \ hig
+  at >> 'southeast' queued command: southeast > &- along the north side of the street is a wrou
+  roads: ['south', 'southwest', 'northwest']
+  survey south
+  move south: queued command: south > * judging from the houses along this section of hill street it seems \ a saf
+  at >> 'south' queued command: south > * judging from the houses along this section of hill st
+  roads: ['north', 'south']
+  survey south
+  move south: * hill street heads straight down here to intersect wall street to /| the south. many children are r
+  at >> 'south' * hill street heads straight down here to intersect wall street to /| the south
+  roads: ['north', 'south', 'west']
+  survey west
+  move west: queued command: west > you toddle off westward to the playground. | this is the northeast corner of 
+  at >> 'west' queued command: west > you toddle off westward to the playground. | this is the 
+  roads: ['east', 'west', 'south']
+  survey south
+  move south: -*- this is the southeast corner of a small playground on hill street. | | like the rest of the play
+  at >> 'south' -*- this is the southeast corner of a small playground on hill street. | | like
+  roads: ['north', 'west']
+  refuse west: not a safe street
+  survey north
+  move north: queued command: north > | this is the northeast corner of a small playground on hill street. *-@-$ p
+  at >> 'north' queued command: north > | this is the northeast corner of a small playground on
+  roads: ['east', 'west', 'south']
+  survey east
+  move east: * hill street heads straight down here to intersect wall street to /| the south. many children are r
+  at >> 'east' * hill street heads straight down here to intersect wall street to /| the south.
+  roads: ['north', 'south', 'west']
+  survey south
+  move south: * * hill street curves gently away to the north, between the | / respectable and prosperous dwelling
+  at >> 'south' * * hill street curves gently away to the north, between the | / respectable an
+  roads: ['north', 'south', 'northeast']
+  survey northeast
+  move northeast: | wall street runs on here between a few blocks of apartments to the * west and the carefully manicu
+  at >> 'northeast' | wall street runs on here between a few blocks of apartments to the * west
+  roads: ['northeast', 'southwest']
+  survey northeast
+  move northeast: & the haughty length of wall street widens here into a broad, | pleasantly designed square. the spac
+  at >> 'northeast' & the haughty length of wall street widens here into a broad, | pleasantly 
+  roads: ['north', 'southwest']
+  survey north
+  move north: queued command: north > * wall street continues wide and spacious, between a rich-looking / house, s
+  at >> 'north' queued command: north > * wall street continues wide and spacious, between a ri
+  roads: ['north', 'south']
+  survey north
+  move north: & the urban designers have been at this area of eastern wall street. / a trendy rise of new flats is
+  at >> 'north' & the urban designers have been at this area of eastern wall street. / a trendy
+  roads: ['northeast', 'south']
+  survey northeast
+  move northeast: queued command: northeast > | the wall of the unfashionable but regrettably useful warehouse to $ th
+  at >> 'northeast' queued command: northeast > | the wall of the unfashionable but regrettably
+  roads: ['northeast', 'southwest']
+  survey southwest
+  move southwest: queued command: southwest > & the urban designers have been at this area of eastern wall street. / a
+  at >> 'southwest' queued command: southwest > & the urban designers have been at this area of
+  roads: ['northeast', 'south']
+  toward gap: south
+  move south: queued command: south > * wall street continues wide and spacious, between a rich-looking / house, s
+  at >> 'south' queued command: south > * wall street continues wide and spacious, between a ri
+  roads: ['north', 'south']
+  survey south
+  move south: & the haughty length of wall street widens here into a broad, | pleasantly designed square. the spac
+  at >> 'south' & the haughty length of wall street widens here into a broad, | pleasantly desi
+  roads: ['north', 'southwest']
+  survey southwest
+  move southwest: | wall street runs on here between a few blocks of apartments to the * west and the carefully manicu
+  at >> 'southwest' | wall street runs on here between a few blocks of apartments to the * west
+  roads: ['northeast', 'southwest']
+  toward gap: southwest
+  move southwest: * * hill street curves gently away to the north, between the | / respectable and prosperous dwelling
+  at >> 'southwest' * * hill street curves gently away to the north, between the | / respectabl
+  roads: ['north', 'south', 'northeast']
+  survey south
+  move south: -& * wall street runs along the crumbling city wall, showing the general |/ carelessness to its appe
+  at >> 'south' -& * wall street runs along the crumbling city wall, showing the general |/ car
+  roads: ['north', 'southwest']
+  survey southwest
+  move southwest: queued command: southwest > | wall street runs along the outskirts of the city here, between a * gra
+  at >> 'southwest' queued command: southwest > | wall street runs along the outskirts of the c
+  roads: ['northeast', 'west']
+  survey west
+  move west: | this is the unfashionable end of eastern wall street, where it * abandons the remains of the city 
+  at >> 'west' | this is the unfashionable end of eastern wall street, where it * abandons the 
+  roads: ['east', 'west']
+  survey west
+  move west: queued command: west > / / this is eastern wall street, just east of the junction with cabbage &-$-@
+  at >> 'west' queued command: west > / / this is eastern wall street, just east of the junctio
+  roads: ['east', 'west']
+  survey west
+  move west: & you are standing at the edge of a residential area on cabbage / street. there are a few houses lin
+  at >> 'west' & you are standing at the edge of a residential area on cabbage / street. there 
+  roads: ['west', 'east', 'northeast']
+  toward gap: east
+  move east: / / this is eastern wall street, just east of the junction with cabbage &-$-@-$-* street. the cobble
+  at >> 'east' / / this is eastern wall street, just east of the junction with cabbage &-$-@-$-
+  roads: ['east', 'west']
+  survey west
+  move west: the busy blackbird carols sweetly from a convenient wall. queued command: west > & you are standing 
+  at >> 'west' the busy blackbird carols sweetly from a convenient wall. queued command: west >
+  roads: ['east', 'northeast', 'west']
+  survey northeast
+  move northeast: | this is cabbage street. not many people are to be seen around $ here. perhaps everyone is minding 
+  at >> 'northeast' | this is cabbage street. not many people are to be seen around $ here. per
+  roads: ['southwest', 'northeast', 'south']
+  survey northeast
+  move northeast: * cabbage street runs from one side of the city to the other. it is / in fact one of the longest str
+  at >> 'northeast' * cabbage street runs from one side of the city to the other. it is / in fa
+  roads: ['southwest', 'north']
+  survey north
+  move north: * this is a shady part of cabbage street. causing this shade are /| tall buildings lining both sides
+  at >> 'north' * this is a shady part of cabbage street. causing this shade are /| tall buildi
+  roads: ['south', 'northeast']
+  survey northeast
+  move northeast: \ this is the end (or the beginning) of cabbage street, just * southwest of where it melts together 
+  at >> 'northeast' \ this is the end (or the beginning) of cabbage street, just * southwest of
+  roads: ['southwest', 'northeast']
+  toward gap: northeast
+  move northeast: queued command: northeast > &- along the north side of the street is a wrought iron fence with \ hig
+  at >> 'northeast' queued command: northeast > &- along the north side of the street is a wrou
+  roads: ['south', 'southwest', 'northwest']
+  survey northwest
+  move northwest: queued command: northwest > | an older part of the exclusively residential district of hill -$- stre
+  at >> 'northwest' queued command: northwest > | an older part of the exclusively residential 
+  roads: ['southeast', 'northwest']
+  survey southeast
+  move southeast: queued command: southeast > &- along the north side of the street is a wrought iron fence with \ hig
+  at >> 'southeast' queued command: southeast > &- along the north side of the street is a wrou
+  roads: ['northwest', 'south', 'southwest']
+  toward gap: south
+  move south: * judging from the houses along this section of hill street it seems \ a safe guess that this is a r
+  at >> 'south' * judging from the houses along this section of hill street it seems \ a safe g
+  roads: ['north', 'south']
+  survey south
+  move south: * hill street heads straight down here to intersect wall street to /| the south. many children are r
+  at >> 'south' * hill street heads straight down here to intersect wall street to /| the south
+  roads: ['north', 'south', 'west']
+  toward gap: north
+  move north: * judging from the houses along this section of hill street it seems \ a safe guess that this is a r
+  at * judging from the houses along this section of hill street it seems \ a safe guess that t
+  roads: ['north', 'south']
+  toward gap: south west
+  move south: * hill street heads straight down here to intersect wall street to /| the south. many children are r
+  at >> 'south' * hill street heads straight down here to intersect wall street to /| the south
+  roads: ['north', 'south', 'west']
+  toward gap: west
+  move west: you toddle off westward to the playground. | this is the northeast corner of a small playground on h
+  at you toddle off westward to the playground. | this is the northeast corner of a small playg
+  roads: ['east', 'west', 'south']
+  survey west
+  move west: | no playground would be complete without that crowning achievement @-*-$ in recreational technology
+  at >> 'west' | no playground would be complete without that crowning achievement @-*-$ in rec
+  roads: ['east', 'south']
+  refuse south: not a safe street
+  survey east
+  move east: | this is the northeast corner of a small playground on hill street. *-@-$ parents (or more likely a
+  at >> 'east' | this is the northeast corner of a small playground on hill street. *-@-$ paren
+  roads: ['east', 'south', 'west']
+  survey east
+  move east: queued command: east > * hill street heads straight down here to intersect wall street to /| the sou
+  at >> 'east' queued command: east > * hill street heads straight down here to intersect wall 
+  roads: ['north', 'south', 'west']
+  survey south
+  move south: queued command: south > * & hill street curves gently away to the north, between the | / respectable
+  at >> 'south' queued command: south > * & hill street curves gently away to the north, betwee
+  roads: ['north', 'northeast', 'south']
+  survey south
+  move south: -& & wall street runs along the crumbling city wall, showing the general |/ carelessness to its appe
+  at >> 'south' -& & wall street runs along the crumbling city wall, showing the general |/ car
+  roads: ['north', 'southwest']
+  survey north
+  move north: * * hill street curves gently away to the north, between the | / respectable and prosperous dwelling
+  at >> 'north' * * hill street curves gently away to the north, between the | / respectable an
+  roads: ['north', 'south', 'northeast']
+  toward gap: north
+  move north: * hill street heads straight down here to intersect wall street to /| the south. many children are r

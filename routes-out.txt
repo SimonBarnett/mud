@@ -1,0 +1,222 @@
+ROUTES
+1	turnwise-plaza-survey	First circuit toward Turnwise Broadway, Plaza of Broken Moons, Sator Square, and the lumpy bit.
+2	fronts-to-plaza	Return from the Fronts toward the vault between Turnwise Broadway and Small Gods.
+3	to-vault	From the middle of the Plaza of Broken Moons to the Barbican vault.
+4	vault-to-filigree	From the Barbican vault to the Filigree Street general store.
+5	filigree-to-trainer	From the Queen Shelox corner to Robert Hatchett in Palace Guard HQ.
+HUNTS
+1	street survey	2	Recorded on the walk back. Each step was on the obvious-exits line.
+2	vault	3	Come back here to store cards, spare lamp oil, and non-Ankh money. Keep one lamp oil, the lantern, and the pink tea.
+3	filigree general store	4	Keep the lantern, one lamp oil, the pink tea, and the black suede boots.
+4	palace guard trainer	5	Northwest at the northwestern extreme of Upper Broadway is the palace gate. Southwest from the gate is HQ.
+STEPS
+filigree-to-trainer	1	east	either this neighbourhood is near one of the busier areas of the city, or people are just in a hurry to get away
+filigree-to-trainer	2	east	either this neighbourhood is near one of the busier areas of the city, or people are just in a hurry to get away
+filigree-to-trainer	3	northeast	either this neighbourhood is near one of the busier areas of the city, or people are just in a hurry to get away
+filigree-to-trainer	4	east	filigree street enters peasant parade
+filigree-to-trainer	5	northeast	northwest corner of peasant parade
+filigree-to-trainer	6	northeast	lower broadway enters peasant parade
+filigree-to-trainer	7	east	gibbet
+filigree-to-trainer	8	east	peach pie
+filigree-to-trainer	9	east	turnwise broadway
+filigree-to-trainer	10	west	turnwise broadway
+filigree-to-trainer	11	west	turnwise broadway
+filigree-to-trainer	12	southwest	peach pie
+filigree-to-trainer	13	southwest	$
+filigree-to-trainer	14	southwest	big pillory
+filigree-to-trainer	15	southeast	for those brave enough to loiter in this area, the parade stretches out to the northeast
+filigree-to-trainer	16	south	-$ it is a slightly chilly secundus spring's evening with slight /| breezes and some puffy clouds
+filigree-to-trainer	17	southeast	either this neighbourhood is near one of the busier /| areas of the city, or people are just in a hurry to get away
+filigree-to-trainer	18	south	* it is a slightly chilly secundus spring's evening with slight / \ breezes and some puffy clouds
+filigree-to-trainer	19	southeast	/ \ it is a slightly chilly secundus spring's evening with slight $- breezes and some puffy clouds
+filigree-to-trainer	20	southeast	either this neighbourhood is near one of the busier areas of the city, or people are just in a hurry to get away
+filigree-to-trainer	21	east	either this neighbourhood is near one of the busier areas of the city, or people are just in a hurry to get away
+filigree-to-trainer	22	east	either this neighbourhood is near one of the busier areas of the city, or people are just in a hurry to get away
+filigree-to-trainer	23	east	turnwise broadway
+filigree-to-trainer	24	northeast	either this neighbourhood is near one of the busier areas of the city, or people are just in a hurry to get away
+filigree-to-trainer	25	northwest	turnwise broadway
+filigree-to-trainer	26	southwest	to the southwest is the \ headquarters of the ankh-morporkian palace guard, a grand building built alongside the palace walls
+fronts-to-plaza	1	east	return toward Turnwise Broadway and Small Gods
+fronts-to-plaza	2	southeast	return toward Turnwise Broadway and Small Gods
+fronts-to-plaza	3	east	return toward Turnwise Broadway and Small Gods
+fronts-to-plaza	4	east	return toward Turnwise Broadway and Small Gods
+fronts-to-plaza	5	south	return toward Turnwise Broadway and Small Gods
+fronts-to-plaza	6	south	return toward Turnwise Broadway and Small Gods
+fronts-to-plaza	7	southwest	return toward Turnwise Broadway and Small Gods
+fronts-to-plaza	8	southwest	return toward Turnwise Broadway and Small Gods
+fronts-to-plaza	9	southwest	return toward Turnwise Broadway and Small Gods
+fronts-to-plaza	10	west	return toward Turnwise Broadway and Small Gods
+fronts-to-plaza	11	south	return toward Turnwise Broadway and Small Gods
+fronts-to-plaza	12	south	return toward Turnwise Broadway and Small Gods
+fronts-to-plaza	13	south	return toward Turnwise Broadway and Small Gods
+fronts-to-plaza	14	south	return toward Turnwise Broadway and Small Gods
+fronts-to-plaza	15	south	return toward Turnwise Broadway and Small Gods
+to-vault	1	southwest	plaza middle to the south side where Small Gods joins
+to-vault	2	south	onto the Street of Small Gods
+to-vault	3	south	past the temples
+to-vault	4	south	to the Sandelfon and Barbican corner
+to-vault	5	southwest	Barbican opens west; do not take northeast into Sandelfon
+to-vault	6	west	into the Barbican Plaza
+to-vault	7	northwest	secluded part of the plaza
+to-vault	8	down	through the open hatch to Nella
+to-vault	9	north	through the iron door into the vault
+turnwise-plaza-survey	1	northeast	lumpy
+turnwise-plaza-survey	2	east	lumpy
+turnwise-plaza-survey	3	east	lumpy
+turnwise-plaza-survey	4	north	lumpy
+turnwise-plaza-survey	5	northeast	lumpy
+turnwise-plaza-survey	6	east	lumpy
+turnwise-plaza-survey	7	east	lumpy
+turnwise-plaza-survey	8	east	lumpy
+turnwise-plaza-survey	9	southeast	lumpy
+turnwise-plaza-survey	10	southeast	lumpy
+turnwise-plaza-survey	11	southeast	lumpy
+turnwise-plaza-survey	12	northeast	lumpy
+turnwise-plaza-survey	13	east	lumpy
+turnwise-plaza-survey	14	northeast	lumpy
+turnwise-plaza-survey	15	north	lumpy
+turnwise-plaza-survey	16	east	lumpy
+turnwise-plaza-survey	17	north	lumpy
+turnwise-plaza-survey	18	southeast	lumpy
+turnwise-plaza-survey	19	north	lumpy
+turnwise-plaza-survey	20	north	lumpy
+turnwise-plaza-survey	21	northeast	lumpy
+turnwise-plaza-survey	22	southeast	lumpy
+turnwise-plaza-survey	23	north	lumpy
+turnwise-plaza-survey	24	north	lumpy
+turnwise-plaza-survey	25	north	lumpy
+turnwise-plaza-survey	26	north	lumpy
+turnwise-plaza-survey	27	north	lumpy
+turnwise-plaza-survey	28	north	lumpy
+turnwise-plaza-survey	29	north	lumpy
+turnwise-plaza-survey	30	north	lumpy
+turnwise-plaza-survey	31	north	lumpy
+turnwise-plaza-survey	32	north	lumpy
+turnwise-plaza-survey	33	south	lumpy
+turnwise-plaza-survey	34	south	lumpy
+turnwise-plaza-survey	35	south	lumpy
+turnwise-plaza-survey	36	west	lumpy
+turnwise-plaza-survey	37	south	lumpy
+turnwise-plaza-survey	38	south	lumpy
+turnwise-plaza-survey	39	east	lumpy
+turnwise-plaza-survey	40	north	lumpy
+turnwise-plaza-survey	41	north	lumpy
+turnwise-plaza-survey	42	west	lumpy
+turnwise-plaza-survey	43	south	lumpy
+turnwise-plaza-survey	44	south	lumpy
+turnwise-plaza-survey	45	east	lumpy
+turnwise-plaza-survey	46	northeast	lumpy
+turnwise-plaza-survey	47	northeast	lumpy
+turnwise-plaza-survey	48	northeast	lumpy
+turnwise-plaza-survey	49	northeast	lumpy
+turnwise-plaza-survey	50	southeast	lumpy
+turnwise-plaza-survey	51	east	lumpy
+turnwise-plaza-survey	52	east	lumpy
+turnwise-plaza-survey	53	southeast	lumpy
+turnwise-plaza-survey	54	southeast	lumpy
+turnwise-plaza-survey	55	southeast	lumpy
+turnwise-plaza-survey	56	northwest	lumpy
+turnwise-plaza-survey	57	northwest	lumpy
+turnwise-plaza-survey	58	northwest	lumpy
+turnwise-plaza-survey	59	west	lumpy
+turnwise-plaza-survey	60	east	lumpy
+turnwise-plaza-survey	61	west	lumpy
+turnwise-plaza-survey	62	west	lumpy
+turnwise-plaza-survey	63	north	lumpy
+turnwise-plaza-survey	64	west	lumpy
+turnwise-plaza-survey	65	south	lumpy
+turnwise-plaza-survey	66	north	lumpy
+turnwise-plaza-survey	67	south	lumpy
+turnwise-plaza-survey	68	north	lumpy
+turnwise-plaza-survey	69	west	lumpy
+turnwise-plaza-survey	70	west	lumpy
+turnwise-plaza-survey	71	north	lumpy
+turnwise-plaza-survey	72	north	lumpy
+turnwise-plaza-survey	73	west	lumpy
+turnwise-plaza-survey	74	west	lumpy
+turnwise-plaza-survey	75	west	lumpy
+turnwise-plaza-survey	76	west	lumpy
+turnwise-plaza-survey	77	north	lumpy
+turnwise-plaza-survey	78	west	lumpy
+turnwise-plaza-survey	79	southwest	lumpy
+turnwise-plaza-survey	80	south	lumpy
+turnwise-plaza-survey	81	east	lumpy
+turnwise-plaza-survey	82	east	lumpy
+turnwise-plaza-survey	83	east	lumpy
+turnwise-plaza-survey	84	east	lumpy
+turnwise-plaza-survey	85	northeast	lumpy
+turnwise-plaza-survey	86	west	lumpy
+turnwise-plaza-survey	87	west	lumpy
+turnwise-plaza-survey	88	west	lumpy
+turnwise-plaza-survey	89	south	lumpy
+turnwise-plaza-survey	90	east	lumpy
+turnwise-plaza-survey	91	east	lumpy
+turnwise-plaza-survey	92	northeast	lumpy
+turnwise-plaza-survey	93	west	lumpy
+turnwise-plaza-survey	94	west	lumpy
+turnwise-plaza-survey	95	west	lumpy
+turnwise-plaza-survey	96	south	lumpy
+turnwise-plaza-survey	97	east	lumpy
+turnwise-plaza-survey	98	east	lumpy
+turnwise-plaza-survey	99	northeast	lumpy
+turnwise-plaza-survey	100	west	lumpy
+turnwise-plaza-survey	101	west	lumpy
+turnwise-plaza-survey	102	west	lumpy
+turnwise-plaza-survey	103	south	lumpy
+turnwise-plaza-survey	104	east	lumpy
+turnwise-plaza-survey	105	east	lumpy
+turnwise-plaza-survey	106	northeast	lumpy
+turnwise-plaza-survey	107	northwest	lumpy
+turnwise-plaza-survey	108	west	lumpy
+turnwise-plaza-survey	109	west	lumpy
+turnwise-plaza-survey	110	west	lumpy
+turnwise-plaza-survey	111	southwest	lumpy
+turnwise-plaza-survey	112	south	lumpy
+turnwise-plaza-survey	113	east	lumpy
+turnwise-plaza-survey	114	east	lumpy
+turnwise-plaza-survey	115	east	lumpy
+turnwise-plaza-survey	116	north	lumpy
+turnwise-plaza-survey	117	west	lumpy
+turnwise-plaza-survey	118	south	lumpy
+turnwise-plaza-survey	119	east	lumpy
+turnwise-plaza-survey	120	north	lumpy
+turnwise-plaza-survey	121	west	lumpy
+turnwise-plaza-survey	122	northwest	lumpy
+turnwise-plaza-survey	123	west	lumpy
+turnwise-plaza-survey	124	south	lumpy
+turnwise-plaza-survey	125	east	lumpy
+turnwise-plaza-survey	126	east	lumpy
+turnwise-plaza-survey	127	northwest	lumpy
+turnwise-plaza-survey	128	west	lumpy
+turnwise-plaza-survey	129	south	lumpy
+turnwise-plaza-survey	130	north	lumpy
+turnwise-plaza-survey	131	north	lumpy
+turnwise-plaza-survey	132	southwest	lumpy
+turnwise-plaza-survey	133	south	lumpy
+turnwise-plaza-survey	134	east	lumpy
+turnwise-plaza-survey	135	north	lumpy
+turnwise-plaza-survey	136	north	lumpy
+turnwise-plaza-survey	137	southeast	lumpy
+turnwise-plaza-survey	138	north	lumpy
+turnwise-plaza-survey	139	north	lumpy
+turnwise-plaza-survey	140	southwest	lumpy
+turnwise-plaza-survey	141	southeast	lumpy
+turnwise-plaza-survey	142	north	lumpy
+turnwise-plaza-survey	143	east	lumpy
+turnwise-plaza-survey	144	southeast	lumpy
+turnwise-plaza-survey	145	north	lumpy
+turnwise-plaza-survey	146	northeast	lumpy
+turnwise-plaza-survey	147	west	lumpy
+turnwise-plaza-survey	148	west	lumpy
+turnwise-plaza-survey	149	southeast	lumpy
+turnwise-plaza-survey	150	southeast	lumpy
+turnwise-plaza-survey	151	north	lumpy
+turnwise-plaza-survey	152	northeast	lumpy
+turnwise-plaza-survey	153	west	lumpy
+vault-to-filigree	1	southwest	filigree street enters peasant parade
+vault-to-filigree	2	west	either this neighbourhood is near one of the busier areas of the city, or people are just in a hurry to get away
+vault-to-filigree	3	west	either this neighbourhood is near one of the busier areas of the city, or people are just in a hurry to get away
+vault-to-filigree	4	south	either this neighbourhood is near one of the busier areas of the city, or people are just in a hurry to get away
+COUNTS
+locations 152
+exits 622

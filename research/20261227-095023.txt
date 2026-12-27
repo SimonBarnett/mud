@@ -1,0 +1,62 @@
+query: Discworld MUD which priest can resurrect a ghost horse
+
+context:
+Need Raise dead or Resurrect on a horse ghost. Resurrect is Pishe only. Raise dead is Pishe, Gufnork, Sek. Online now: Latherous Pishe cannot res yet; Juppie Gapp RES 600; Reikon Gufnork; Sek priests Bubachko, Mormo, subiox. Barleyfold is in the King's Down stable with the ghost.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Discworld MUD which priest can resurrect a ghost horse Need Raise dead or Resurrect on a horse ghost. Resurrect is Pishe only. Raise dead is Pishe, Gufnork, Sek. Online now: Latherous Pishe cannot res yet; Juppie Gapp RES 600; Reikon Gufnork; Sek priests Bubachko, Mormo, subiox. Barleyfold is in the King's Down stable with the ghost.
+Discworld MUD which priest can resurrect a ghost horse
+
+Need Raise dead or Resurrect on a horse ghost. Resurrect is Pishe only. Raise dead is Pishe, Gufnork, Sek. Online now: Latherous Pishe cannot res yet; Juppie Gapp RES 600; Reikon Gufnork; Sek priests Bubachko, Mormo, subiox. Barleyfold is in the King's Down stable with the ghost.
+AI Mode reply for Discworld MUD which priest can resurrect a ghost horse Need Raise dead or Resurrect on a horse ghost. Resurrect is Pishe only. Raise dead is Pishe, Gufnork, Sek. Online now: Latherous Pishe cannot res yet; Juppie Gapp RES 600; Reikon Gufnork; Sek priests Bubachko, Mormo, subiox. Barleyfold is in the King's Down stable with the ghost.
+Neither Raise Dead nor Resurrect can be cast on a horse ghost—those rituals only target player ghosts. 
+Important Mechanics & Who Can Help
+Horse ghosts cannot be raised: In Discworld MUD, Raise Dead and Resurrect apply strictly to player ghosts. Once a horse dies, it becomes a ghost briefly before Death collects it, and you must buy or rent a replacement mount from Prinscilla at the King's Down stable.
+If you need a player ghost raised instead: If Barleyfold (or another player) is actually the ghost needing a raise at the King's Down stable, reach out to Reikon (Gufnork) or any of the online Sek priests (Bubachko, Mormo, or subiox) for Raise Dead (learned at 40 levels of faith.rituals.curing.target).
+Using a rod: Juppie (Gapp, RES 600) can only perform a resurrection if they are holding a charged rod of resurrection (imbuing/using a rod at ~600 bonus achieves max results), as Gapp priests
++2
+Discworld MUD Wiki
+Resurrect
+20 Aug 2026 — (player ghost) | | Description | Raises a player from the dead. (returns a portion of the experience earned before death)
+Discworld MUD Wiki
+Raise Dead
+8 Jul 2022 — This ritual will bring you back to life, from your not-so-lively-self. This will NOT return your stats to full, and you will NOT b...
+Discworld MUD Wiki
+Death - Discworld MUD Wiki
+30 Oct 2024 — Resurrect is a ritual granted by Pishe. The advantages of resurrect is that it can restore some of the lost XP and will also resto...
+Show all
+Discworld MUD which priest can resurrect a ghost horse
+
+Need Raise dead or Resurrect on a horse ghost. Resurrect is Pishe only. Raise dead is Pishe, Gufnork, Sek. Online now: Latherous Pishe cannot res yet; Juppie Gapp RES 600; Reikon Gufnork; Sek priests Bubachko, Mormo, subiox. Barleyfold is in the King's Down stable with the ghost.
+AI Mode reply for Discworld MUD which priest can resurrect a ghost horse Need Raise dead or Resurrect on a horse ghost. Resurrect is Pishe only. Raise dead is Pishe, Gufnork, Sek. Online now: Latherous Pishe cannot res yet; Juppie Gapp RES 600; Reikon Gufnork; Sek priests Bubachko, Mormo, subiox. Barleyfold is in the King's Down stable with the ghost.
+Neither Raise Dead nor Resurrect can be cast on a horse ghost—those rituals only target player ghosts. 
+Important Mechanics & Who Can Help
+Horse ghosts cannot be raised: In Discworld MUD, Raise Dead and Resurrect apply strictly to player ghosts. Once a horse dies, it becomes a ghost briefly before Death collects it, and you must buy or rent a replacement mount from Prinscilla at the King's Down stable.
+If you need a player ghost raised instead: If Barleyfold (or another player) is actually the ghost needing a raise at the King's Down stable, reach out to Reikon (Gufnork) or any of the online Sek priests (Bubachko, Mormo, or subiox) for Raise Dead (learned at 40 levels of faith.rituals.curing.target).
+Using a rod: Juppie (Gapp, RES 600) can only perform a resurrection if they are holding a charged rod of resurrection (imbuing/using a rod at ~600 bonus achieves max results), as Gapp priests do not natively get Resurrect or Raise Dead. 
+If you are trying to replace your horse or raise a player ghost, let me know:
+Whether Barleyfold is the player ghost or the mount's owner
+If you need directions or tips for buying a new mount from Prinscilla
+I can give you the exact commands to get sorted.
+AI responses may include mistakes. Learn more
++1
+Discworld MUD Wiki
+Resurrect - Discworld MUD Wiki
+20 Aug 2026 — Resurrect is a priest ritual that brings a dead player back to life, This ritual costs 270 GP, and is performed on the ghost of a ...
+Discworld MUD Wiki
+Raise Dead
+8 Jul 2022 — Raises a player from the dead. Experience from before death is lost.
+Discworld MUD Wiki
+Mounts - Discworld MUD Wiki
+3 Jan 2026 — Horses can be purchased & rented from Prinscilla at the stable on King's Down (northern Ankh-Morpork). * You can only own one hors...
+Show all
+Skip to previous prompt
+AI Mode response is ready

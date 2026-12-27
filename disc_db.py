@@ -94,6 +94,15 @@ def ensure() -> None:
                 seen_count int NOT NULL DEFAULT 1,
                 PRIMARY KEY (from_place_id, direction, to_place_id)
             );
+            IF OBJECT_ID('dbo.sale_price') IS NULL
+            CREATE TABLE dbo.sale_price (
+                sale_price_id int IDENTITY PRIMARY KEY,
+                item_name nvarchar(200) NOT NULL,
+                item_count int NOT NULL,
+                total_pence int NULL,
+                price_text nvarchar(300) NOT NULL,
+                sold_at datetime2 NOT NULL DEFAULT sysdatetime()
+            );
             IF OBJECT_ID('dbo.room_map') IS NULL
             CREATE TABLE dbo.room_map (
                 room_map_id int IDENTITY PRIMARY KEY,
@@ -105,6 +114,38 @@ def ensure() -> None:
                 seen_count int NOT NULL DEFAULT 1,
                 updated_at datetime2 NOT NULL DEFAULT sysdatetime()
             );
+            IF OBJECT_ID('dbo.location_map') IS NULL
+            CREATE TABLE dbo.location_map (
+                location_id int NOT NULL PRIMARY KEY REFERENCES dbo.location(location_id),
+                map_name nvarchar(40) NOT NULL,
+                x int NULL,
+                y int NULL,
+                kind nvarchar(20) NULL,
+                source_url nvarchar(200) NOT NULL,
+                image_url nvarchar(200) NOT NULL,
+                updated_at datetime2 NOT NULL DEFAULT sysdatetime()
+            );
+            IF OBJECT_ID('dbo.daftjunk_room') IS NULL
+            CREATE TABLE dbo.daftjunk_room (
+                map_name nvarchar(40) NOT NULL,
+                x int NOT NULL,
+                y int NOT NULL,
+                kind nvarchar(20) NOT NULL,
+                name nvarchar(200) NULL,
+                shop_id int NULL,
+                PRIMARY KEY (map_name, x, y)
+            );
+            """
+        )
+        con.commit()
+        cur.execute(
+            """
+            IF COL_LENGTH('dbo.place', 'is_street') IS NULL
+                ALTER TABLE dbo.place ADD is_street bit NOT NULL
+                    CONSTRAINT DF_place_is_street DEFAULT 0;
+            IF COL_LENGTH('dbo.room_map', 'is_street') IS NULL
+                ALTER TABLE dbo.room_map ADD is_street bit NOT NULL
+                    CONSTRAINT DF_room_map_is_street DEFAULT 0;
             """
         )
         con.commit()
@@ -198,6 +239,28 @@ def add_shop_refuse(item_name: str, shop_kind: str = "general store", notes: str
             name,
             shop_kind,
             notes or None,
+        )
+        con.commit()
+
+
+def save_sale_price(item_name: str, item_count: int, total_pence: int | None, price_text: str) -> None:
+    """Keep one loot-sale price. Each sale is a new row."""
+    name = " ".join((item_name or "").lower().split())
+    text = " ".join((price_text or "").split())
+    if not name or not text:
+        return
+    ensure()
+    with connect() as con:
+        cur = con.cursor()
+        cur.execute(
+            """
+            INSERT INTO dbo.sale_price (item_name, item_count, total_pence, price_text)
+            VALUES (?, ?, ?, ?)
+            """,
+            name,
+            int(item_count),
+            total_pence,
+            text[:300],
         )
         con.commit()
 

@@ -1,0 +1,110 @@
+LONG Ankh steps=656 start=603
+MAP Ankh-Morpork:816:466
+604 south ok
+MAP Ankh-Morpork:816:480
+605 south ok
+MAP Ankh-Morpork:816:494
+606 south ok
+MAP Ankh-Morpork:816:508
+607 southeast ok
+MAP Ankh-Morpork:830:522
+608 east ok
+MAP Ankh-Morpork:844:522
+609 southeast ok
+MAP Ankh-Morpork:858:536
+610 south ok
+MAP Ankh-Morpork:858:550
+611 south ok
+MAP Ankh-Morpork:858:564
+612 south ok
+MAP Ankh-Morpork:858:578
+613 southeast ok
+MAP Ankh-Morpork:872:592
+614 south ok
+MAP Ankh-Morpork:872:606
+615 southeast ok
+MAP Ankh-Morpork:886:620
+616 south ok
+MAP Ankh-Morpork:886:631
+617 north ok
+MAP Ankh-Morpork:886:620
+618 west ok
+MAP Ankh-Morpork:872:620
+619 west ok
+MAP Ankh-Morpork:858:620
+620 south ok
+MAP Ankh-Morpork:858:634
+621 south ok
+MAP Ankh-Morpork:858:648
+622 south ok
+MAP Ankh-Morpork:858:662
+623 south ok
+MAP Ankh-Morpork:858:676
+624 south ok
+MAP Ankh-Morpork:858:690
+625 south ok
+MAP Ankh-Morpork:858:704
+626 south ok
+MAP Ankh-Morpork:858:718
+627 south ok
+MAP Ankh-Morpork:858:732
+628 southwest ok
+MAP Ankh-Morpork:844:746
+629 south ok
+MAP Ankh-Morpork:844:760
+630 southwest ok
+MAP Ankh-Morpork:830:774
+631 southwest ok
+MAP Ankh-Morpork:816:788
+632 west ok
+MAP Ankh-Morpork:802:788
+633 southwest ok
+MAP Ankh-Morpork:788:802
+634 west ok
+MAP Ankh-Morpork:774:802
+635 west ok
+MAP Ankh-Morpork:760:802
+636 south ok
+MAP Ankh-Morpork:760:813
+SOLD
+637 north store
+MAP Ankh-Morpork:760:802
+638 east ok
+MAP Ankh-Morpork:774:802
+639 east ok
+MAP Ankh-Morpork:788:802
+640 northeast ok
+MAP Ankh-Morpork:802:788
+641 east ok
+MAP Ankh-Morpork:816:788
+642 northeast ok
+MAP Ankh-Morpork:830:774
+643 northeast ok
+MAP Ankh-Morpork:844:760
+644 east ok
+MAP Ankh-Morpork:858:760
+645 east ok
+MAP Ankh-Morpork:872:760
+646 east ok
+MAP Ankh-Morpork:886:760
+647 southeast ok
+MAP Ankh-Morpork:900:774
+648 southeast ok
+MAP Ankh-Morpork:914:788
+649 southeast ok
+MAP Ankh-Morpork:928:802
+650 southeast ok
+MAP Ankh-Morpork:942:816
+651 southeast ok
+MAP Ankh-Morpork:956:830
+652 south ok
+MAP Ankh-Morpork:956:844
+653 southwest ok
+MAP Ankh-Morpork:942:858
+654 southwest ok
+MAP Ankh-Morpork:928:872
+655 northwest ok
+MAP Ankh-Morpork:914:858
+656 southwest ok
+MAP AM Warriors:135:105
+CIRCUIT DONE

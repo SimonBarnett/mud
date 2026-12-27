@@ -1,0 +1,80 @@
+look in backpack
+pack soft leather shoes, brass necklace, dagger, grey worsted skirt, leather shoes, knobbly maces, leather breeches, bronze ring, wooden cosh, patched tweed trousers, old brown coat, silver medallion, hobnailed boots, black wool socks, torn trousers, grey worsted trousers, copper ring, tattered white dress, lightable torch, large transparent pink bottle, medium sized mustard yellow bottle
+get soft leather shoes from backpack
+sell soft leather shoes
+sold soft leather shoes
+get soft leather shoes from backpack
+sell soft leather shoes
+sold soft leather shoes
+get soft leather shoes from backpack
+sell soft leather shoes
+drop soft leather shoes
+drop soft leather shoes
+get brass necklace from backpack
+sell brass necklace
+drop brass necklace
+drop brass necklace
+get dagger from backpack
+sell dagger
+sold dagger
+get dagger from backpack
+get grey worsted skirt from backpack
+sell grey worsted skirt
+sold grey worsted skirt
+get grey worsted skirt from backpack
+get leather shoes from backpack
+sell leather shoes
+drop leather shoes
+drop leather shoes
+keep knobbly maces
+get leather breeches from backpack
+sell leather breeches
+sold leather breeches
+get leather breeches from backpack
+get bronze ring from backpack
+sell bronze ring
+sold bronze ring
+get bronze ring from backpack
+get wooden cosh from backpack
+sell wooden cosh
+drop wooden cosh
+drop wooden cosh
+get patched tweed trousers from backpack
+sell patched tweed trousers
+sold patched tweed trousers
+get patched tweed trousers from backpack
+get old brown coat from backpack
+sell old brown coat
+sold old brown coat
+get old brown coat from backpack
+get silver medallion from backpack
+sell silver medallion
+sold silver medallion
+get silver medallion from backpack
+get hobnailed boots from backpack
+sell hobnailed boots
+sold hobnailed boots
+get hobnailed boots from backpack
+get black wool socks from backpack
+sell black wool socks
+drop black wool socks
+drop black wool socks
+get torn trousers from backpack
+sell torn trousers
+sold torn trousers
+get torn trousers from backpack
+get grey worsted trousers from backpack
+sell grey worsted trousers
+sold grey worsted trousers
+get grey worsted trousers from backpack
+get copper ring from backpack
+sell copper ring
+sold copper ring
+get copper ring from backpack
+get tattered white dress from backpack
+sell tattered white dress
+sold tattered white dress
+get tattered white dress from backpack
+keep lightable torch
+keep large transparent pink bottle
+keep medium sized mustard yellow bottle

@@ -1,0 +1,26 @@
+query: Discworld MUD which skill stops a horse kicking when stashing or retrieving from saddlebags
+
+context:
+Barleyfold adventuring.movement.riding.horse is level 63 bonus 194. Dobin docility assessed about 80. Failed retrieve or stash prints: You try to access the blood bay horse's saddlebag and promptly get kicked for your trouble. Need the skill that prevents those kicks, and whether horse docility also matters.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Discworld MUD which skill stops a horse kicking when stashing or retrieving from saddlebags Barleyfold adventuring.movement.riding.horse is level 63 bonus 194. Dobin docility assessed about 80. Failed retrieve or stash prints: You try to access the blood bay horse's saddlebag and promptly get kicked for your trouble. Need the skill that prevents those kicks, and whether horse docility also matters.
+Discworld MUD which skill stops a horse kicking when stashing or retrieving from saddlebags
+
+Barleyfold adventuring.movement.riding.horse is level 63 bonus 194. Dobin docility assessed about 80. Failed retrieve or stash prints: You try to access the blood bay horse's saddlebag and promptly get kicked for your trouble. Need the skill that prevents those kicks, and whether horse docility also matters.
+AI Mode reply for Discworld MUD which skill stops a horse kicking when stashing or retrieving from saddlebags Barleyfold adventuring.movement.riding.horse is level 63 bonus 194. Dobin docility assessed about 80. Failed retrieve or stash prints: You try to access the blood bay horse's saddlebag and promptly get kicked for your trouble. Need the skill that prevents those kicks, and whether horse docility also matters.
+In Discworld MUD, the skill that governs stashing and retrieving from saddlebags without getting kicked is adventuring.movement.riding.horse (ad.mo.ri.ho), and a horse's docility directly affects the difficulty of that skill check. 
+Discworld MUD which skill stops a horse kicking when stashing or retrieving from saddlebags
+
+Barleyfold adventuring.movement.riding.horse is level 63 bonus 194. Dobin docility assessed about 80. Failed retrieve or stash prints: You try to access the blood bay horse's saddlebag and promptly get kicked for your trouble. Need the skill that prevents those kicks, and whether horse docility also matters.
+AI Mode reply for Discworld MUD which skill stops a horse kicking when stashing or retrieving from saddlebags Barleyfold adventuring.movement.riding.horse is level 63 bonus 194. Dobin docility assessed about 80. Failed retrieve or stash prints: You try to access the blood bay horse's saddlebag and promptly get kicked for your trouble. Need the skill that prevents those kicks, and whether horse docility also matters.
+Skip to previous prompt
+AI Mode is thinking about your query 

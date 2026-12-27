@@ -1,0 +1,50 @@
+query: Discworld MUD horse saddlebags: syntax to open, look inside, and close saddlebags worn by a horse
+
+context:
+Barleyfold has a blood bay horse dobin wearing a pack saddle and brown leather saddlebags. lbp is open bp;l bp;close bp. Need the matching open, look, and close commands for the horse saddlebags.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Discworld MUD horse saddlebags: syntax to open, look inside, and close saddlebags worn by a horse Barleyfold has a blood bay horse dobin wearing a pack saddle and brown leather saddlebags. lbp is open bp;l bp;close bp. Need the matching open, look, and close commands for the horse saddlebags.
+Discworld MUD horse saddlebags: syntax to open, look inside, and close saddlebags worn by a horse
+
+Barleyfold has a blood bay horse dobin wearing a pack saddle and brown leather saddlebags. lbp is open bp;l bp;close bp. Need the matching open, look, and close commands for the horse saddlebags.
+AI Mode reply for Discworld MUD horse saddlebags: syntax to open, look inside, and close saddlebags worn by a horse Barleyfold has a blood bay horse dobin wearing a pack saddle and brown leather saddlebags. lbp is open bp;l bp;close bp. Need the matching open, look, and close commands for the horse saddlebags.
+In Discworld MUD, you do not open, look inside, or close saddlebags worn by a horse—instead, you use dedicated mount-carrying commands (check, stash, and retrieve) directly on the mount. 
+Discworld MUD horse saddlebags: syntax to open, look inside, and close saddlebags worn by a horse
+
+Barleyfold has a blood bay horse dobin wearing a pack saddle and brown leather saddlebags. lbp is open bp;l bp;close bp. Need the matching open, look, and close commands for the horse saddlebags.
+AI Mode reply for Discworld MUD horse saddlebags: syntax to open, look inside, and close saddlebags worn by a horse Barleyfold has a blood bay horse dobin wearing a pack saddle and brown leather saddlebags. lbp is open bp;l bp;close bp. Need the matching open, look, and close commands for the horse saddlebags.
+In Discworld MUD, saddlebags worn by a mount do not use standard open, look in, or close container commands; instead, they use mount-specific commands (stash, retrieve, and check) that handle opening and closing automatically. 
+Saddlebag Commands (for dobin)
+Look inside: check dobin saddlebags (or check contents of dobin saddlebags)
+Put items in: stash <item> in dobin saddlebags
+Take items out: retrieve <item> from dobin saddlebags 
+(Note: Because dobin is wearing a pack saddle, you can also use ask dobin to take <item> or give <item> to dobin to have the horse carry up to 10 items directly in its own inventory.)⁠
+Discworld Mud
+ 
++1
+Suggested Alias
+Since you don't need separate open and close steps, your matching alias only needs the single check command: 
+alias lsb check dobin saddlebags
+For more details on mount storage limits and commands, see the Discworld MUD Mount Carrying Documentation or the Discworld MUD Wiki Mounts Guide. 
+Would you like the commands for interacting with individual pockets (left/right) or managing pack saddle cargo?
+AI responses may include mistakes. Learn more
+discworld.atuin.net
+Discworld MUD - /doc/object/mount_carrying
+mount - a bearer of burdens. Syntax. stash [saddlebags] retrieve from [saddlebags] check [contents of] [saddlebags] ask to return ...
+Discworld MUD Wiki
+Mounts
+3 Jan 2026 — pack saddle Rather than a padded seat for a rider, this saddle is a wooden frame and assemblage of straps used for strapping cargo...
+Discworld Mud
+Developer Blogs - Discworld Mud
+13 Feb 2022 — Fixed a bug allowing horses to temporarily carry infinite amounts of weight. Fixed a bug that was making the item limit on pack sa...
+Skip to previous prompt
+AI Mode response is ready

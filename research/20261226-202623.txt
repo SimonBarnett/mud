@@ -1,0 +1,56 @@
+query: What adventuring.movement.riding.horse level or bonus is needed to reliably lead a high-docility horse in Discworld MUD? Does Mythical Lanfear teach adventuring.movement.riding.horse?
+
+context:
+Barleyfold horse riding is level 25 bonus 127. Lead dobin keeps failing: You try to convince the blood bay horse to follow you, but he is having none of it. Assess dobin traits: Docility High, Speed Very low, Intuition Low, Strength Very low, Vitality Moderate. Needs: Fibre Low, Calories Full, Stamina Full, Cleanliness Moderate, Burden Empty. Lanfear previously taught 25 levels of adventuring.movement.riding.horse for 102352 xp. Current experience was 109118. Guild Palace Guard level 87.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: What adventuring.movement.riding.horse level or bonus is needed to reliably lead a high-docility horse in Discworld MUD? Does Mythical Lanfear teach adventuring.movement.riding.horse? Barleyfold horse riding is level 25 bonus 127. Lead dobin keeps failing: You try to convince the blood bay horse to follow you, but he is having none of it. Assess dobin traits: Docility High, Speed Very low, Intuition Low, Strength Very low, Vitality Moderate. Needs: Fibre Low, Calories Full, Stamina Full, Cleanliness Moderate, Burden Empty. Lanfear previously taught 25 levels of adventuring.movement.riding.horse for 102352 xp. Current experience was 109118. Guild Palace Guard level 87.
+What adventuring.movement.riding.horse level or bonus is needed to reliably lead a high-docility horse in Discworld MUD? Does Mythical Lanfear teach adventuring.movement.riding.horse?
+
+Barleyfold horse riding is level 25 bonus 127. Lead dobin keeps failing: You try to convince the blood bay horse to follow you, but he is having none of it. Assess dobin traits: Docility High, Speed Very low, Intuition Low, Strength Very low, Vitality Moderate. Needs: Fibre Low, Calories Full, Stamina Full, Cleanliness Moderate, Burden Empty. Lanfear previously taught 25 levels of adventuring.movement.riding.horse for 102352 xp. Current experience was 109118. Guild Palace Guard level 87.
+AI Mode reply for What adventuring.movement.riding.horse level or bonus is needed to reliably lead a high-docility horse in Discworld MUD? Does Mythical Lanfear teach adventuring.movement.riding.horse? Barleyfold horse riding is level 25 bonus 127. Lead dobin keeps failing: You try to convince the blood bay horse to follow you, but he is having none of it. Assess dobin traits: Docility High, Speed Very low, Intuition Low, Strength Very low, Vitality Moderate. Needs: Fibre Low, Calories Full, Stamina Full, Cleanliness Moderate, Burden Empty. Lanfear previously taught 25 levels of adventuring.movement.riding.horse for 102352 xp. Current experience was 109118. Guild Palace Guard level 87.
+Yes, Lanfear teaches adventuring.movement.riding.horse (up to level 800, with an effective teaching bonus of 620), and a bonus around 180–200+ is typically needed to reliably lead a high-docility horse. 
+Why lead dobin is Failing
+Bonus vs. Docility Check: Even though Dobin has High docility (above 60), a bonus of 127 at level 25 sits right on the low edge of horse-handling skillchecks.
+What adventuring.movement.riding.horse level or bonus is needed to reliably lead a high-docility horse in Discworld MUD? Does Mythical Lanfear teach adventuring.movement.riding.horse?
+
+Barleyfold horse riding is level 25 bonus 127. Lead dobin keeps failing: You try to convince the blood bay horse to follow you, but he is having none of it. Assess dobin traits: Docility High, Speed Very low, Intuition Low, Strength Very low, Vitality Moderate. Needs: Fibre Low, Calories Full, Stamina Full, Cleanliness Moderate, Burden Empty. Lanfear previously taught 25 levels of adventuring.movement.riding.horse for 102352 xp. Current experience was 109118. Guild Palace Guard level 87.
+AI Mode reply for What adventuring.movement.riding.horse level or bonus is needed to reliably lead a high-docility horse in Discworld MUD? Does Mythical Lanfear teach adventuring.movement.riding.horse? Barleyfold horse riding is level 25 bonus 127. Lead dobin keeps failing: You try to convince the blood bay horse to follow you, but he is having none of it. Assess dobin traits: Docility High, Speed Very low, Intuition Low, Strength Very low, Vitality Moderate. Needs: Fibre Low, Calories Full, Stamina Full, Cleanliness Moderate, Burden Empty. Lanfear previously taught 25 levels of adventuring.movement.riding.horse for 102352 xp. Current experience was 109118. Guild Palace Guard level 87.
+[Highlight start]
+You need a bonus of at least 190 in adventuring.movement.riding.horse to reliably lead a high-docility horse
+[Highlight end]
+, and yes, Lanfear teaches this skill up to an effective teaching bonus (ETB) of 620. 
+Because Discworld MUD checks skill bonus rather than skill level, your current bonus of 127 (at level 25) is well below the recommended threshold, explaining why lead dobin repeatedly fails.⁠
+Discworld Mud
+ 
++1
+Recommended Riding Bonus
+Minimum Target Bonus: Aim for a bonus of 190 in adventuring.movement.riding.horse, which is the baseline recommended on the Discworld MUD Wiki to reliably lead and assess even a very high-docility horse.
+Level Equivalent: Because your stats (Constitution, Dexterity, and Strength) heavily influence your bonus, you will likely need roughly 45 to 55 levels in the skill to push your bonus from 127 up to 190+.
+Supporting Skills: To keep Dobin healthy and properly maintained once you can lead him, you will also want a 150 bonus in both crafts.husbandry.animal.grooming (to check needs) and crafts.medicine.diagnosis (to catch diseases early). 
+Learning from Lanfear
+Teaching Capability: According to Discworld Skills, Lanfear has adventuring.movement.riding.horse at level 800 (bonus 587) with an effective teaching bonus (ETB) of 620, making Lanfear one of the best teachers available for the skill. 
+XP Efficiency & Next Steps: Because adventuring.movement.riding.horse is not a primary skill for the Palace Guard specialization, learning it from a high-ETB teacher like Lanfear saves significant XP compared to self-teaching. With 109,118 XP currently banked, you have enough experience to train several more levels immediately once you find Lanfear online (using teach me max adventuring.movement.riding.horse from lanfear). 
+If you'd like, share your character's Constitution, Dexterity, and Strength stats so I can calculate the exact adventuring.movement.riding.horse level you need to reach a 190 bonus.
+AI responses may include mistakes. Learn more
++3
+Discworld MUD Wiki
+Adventuring.movement.riding.horse
+8 Apr 2025 — horse is a skill used to determine a player's ability to mount and ride a horse. Bonus | Action taken, burden
+Discworld MUD Wiki
+Mounts
+3 Jan 2026 — at least a bonus of 190 (for very high docility horse), used to assess traits and to reliably lead your horse. crafts. husbandry. ...
+Discworld Skills
+Lanfear - Discworld Skills
+Lanfear the Army of One of the Klatchian Foreign Legion. Skill | Category | Level | Bonus | ETB |. Adventuring | 800 | 587 | 620 |
+Show all
+Skip to previous prompt
+AI Mode response is ready

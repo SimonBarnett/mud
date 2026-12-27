@@ -1,0 +1,13 @@
+19:30:35 deploy start
+19:30:42 keepers before {'play_session.py': [9016], 'spectator.py': [12336], '_mapgo.py': []}
+19:30:42 disc before [15032] agents [7476]
+19:30:42 stop disc
+19:30:43 copied disc.exe 232960 19:30:15
+19:30:43 copied disc.dll 145920 19:30:14
+19:30:43 copied disc.pdb 24444 19:30:14
+19:30:44 start disc
+19:30:44 disc started [13840]
+19:30:51 agent auto-started pid 1200 "C:\Users\Administrator\.grok\bin\grok.exe" -r 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+19:30:55 keepers after {'play_session.py': [9016], 'spectator.py': [12336], '_mapgo.py': []}
+19:30:55 WARN keeper missing _mapgo.py
+19:30:56 deploy ready agent 1200

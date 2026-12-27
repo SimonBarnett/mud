@@ -1,0 +1,1396 @@
+==== Ankh 656 ====
+001 northeast  You open the northeast door
+002 southeast  * This is the northwestern extreme of Upper Broadway, where it / divides into Turnwise Broadway and Widdershin
+003 southwest  & This is the southeast end of Widdershins Broadway, which runs west \ /| from here around the grounds of the 
+004 west       \ / This is the southeast part of Widdershins Broadway which continues $ west of here and continues as Turnwis
+005 west       * This is Widdershins Broadway
+006 west       * At this point Widdershins Broadway bends
+007 northwest  | This is Widdershins Broadway
+008 northwest  +* Widdershins Broadway curves northwest to the north and runs \ straight to the southeast
+009 north      | This is the junction of Widdershins Broadway and God Street
+010 west       \ This is the eastern end of God Street, just west of its junction @-$ with Widdershins Broadway
+011 southwest  $- This is just west of the junction of God Street and Widdershins | / Broadway
+012 west       $- This is God Street, a fair way west of a major intersection
+013 southwest  | This is God Street, south of the Bakers' Guild and the large red *- brick building containing the Young Men'
+014 west       | Like most areas of God Street, this part of the street is *- absolutely filthy
+015 southwest  & This is the intersection of God Street and Baker Street
+016 west       $- This section of God Street lies just west of its junction with | |/| Baker Street and east of Short Street
+017 west       | |/ This section of God Street is quiet and dim
+018 west       & This is a junction where Short Street is cut in two by Heroes | Street, which heads west and southeast from 
+019 west       * This is a complex junction where Heroes Street, coming in from the \ northwest, and God Street, from the wes
+020 northwest  * This is Heroes Street
+021 northwest  & This is Heroes Street, outside the impressive and awe-inspiring \ gateway which leads northeast into the bui
+022 northwest  | This is Heroes Street, home to some of Ankh-Morpork's more $ Barbarian residents
+023 northwest  -$ *- This is Heroes Street, the last remaining testament to the days of \ / brave, noble heroes with gallantr
+024 north      | At this very spot Cheapside joins with Welcome Soap, which curves -$ *- in from the northwest, and Heroes St
+025 northwest  Tneduts leaves west
+026 west       -$ Welcome Soap calmly ambles northwest and east, the modest wooden \ housing not as cramped here as in other 
+027 northwest  & This is the middle of Welcome Soap, just east of where it \ intersects with Mincing Street
+028 west       -$ Mincing Street intersects Welcome Soap here, heading off to the \ west before curving southwesterly
+029 northwest  / This is the west half of Welcome Soap, between its end to the & northwest and the Mincing Street intersectio
+030 west       / Welcome Soap ends here, continuing as Cable Street after the -$ bustling intersection with Easy Street to th
+031 northwest  * This is the eastern part of a very busy four-way junction
+032 west       & This is the western part of a very busy four-way junction
+033 northwest  & This is the southeastern end of Cable Street, where it meets with \ / Easy Street, passing Old Cobblers on t
+034 northwest  *- This is Gleam Street where it intersects with Cable Street
+035 northwest  / The strange thing about Cable Street is that all of the buildings & seem to have been built (or have been ad
+036 west       & This section of Cable Street would appear to be the location of |\ / Gimlet's Hole Food Delicatessen, a brea
+037 northwest  / This is the end of Cable Street that leads into a junction with $ Treacle Mine Road
+038 northwest  | This is where Treacle Mine Road meets the considerably dwarfier * Cable Street
+039 northeast  & Treacle Mine Road has a rather charred look just here
+040 north      &- This is an undistinguished part of Treacle Mine Road
+041 north      * This is Treacle Mine Road, just north of where it leads off to / Whalebone Lane
+042 north      | This is where Treacle Mine Road meets Sheer Street, which leads off * to the east
+043 northeast  & This is Treacle Mine Road
+044 north      | This is Treacle Mine Road
+045 northeast  * This is Treacle Mine Road
+046 north      * Treacle Mine Road runs south alongside the Shades from here, \ towards Cheap Street and central Morpork
+047 northwest  mBm This is the northern end of Treacle Mine Road, where it joins onto mmBmD the docks of the southern bank of
+048 north      & This is the south end of Misbegot Bridge, a dilapidated, decrepit | construction which creaks ominously when
+049 south      mBm This is the northern end of Treacle Mine Road, where it joins onto mmBmD the docks of the southern bank of
+050 west       mmB Running along the edge of the river, this road is full of the DmmBm noises and smells of the docks
+051 west       mmm Running along the edge of the river this road is full of the noises +DmmB and smells of the docks
+052 northwest  ~mm Running along the edge of the river, this road is full of the DDmmm noises and smells of the docks
+053 northwest  ~~~ Running along the edge of the river, this road is full of the ~~~mm noises and smells of the docks
+054 west       ~~~ Running along the edge of the river, this road is full of the ~~~~m noises and smells of the docks
+055 east       ~~~ Running along the edge of the river, this road is full of the ~~~mm noises and smells of the docks
+056 southeast  ~mm Running along the edge of the river, this road is full of the DDmmm noises and smells of the docks
+057 southeast  mmm Running along the edge of the river this road is full of the noises +@mmB and smells of the docks
+058 northwest  ~mm Running along the edge of the river, this road is full of the DDmmm noises and smells of the docks
+059 northwest  ~~~ Running along the edge of the river, this road is full of the ~~~mm noises and smells of the docks
+060 west       ~~~ Running along the edge of the river, this road is full of the ~~~~m noises and smells of the docks
+061 southwest  ~~~ Running along the edge of the river this road is full of the noises ~~~DD and smells of the docks
+062 southwest  ~~~ Running along the edge of the river this road is full of the noises ~@~D+ and smells of the docks
+063 west       ~~~39;49m Running along the edge of the river, this road is full of the ~~@~D noises and smells of the docks
+064 southwest  ~~D This is the part of the docks where most of Ankh-Morpork's ~~~DD fishermen hang out if they're not out on 
+065 west       ~~~ This is the part of the docks where most of Ankh-Morpork's B~~~@ fishermen hang out if they're not out on 
+066 southwest  Trixie and a bad mime artist arrive from the east
+067 west       ~B~ Here Fish Dock meets up with Ankh Bridge which leads to the ~~B~D northern docks and to Ankh, Morpork's mo
+068 north      The pertinent smell of the Ankh River hits you as you enter the bridge, and it takes a second for you to get u
+069 north      | The bridge bends slightly here; you can move on to the northwest or $- to the south
+070 northwest  & This is halfway along the Ankh Bridge, which crosses the Ankh | river, connecting the ancient city of Ankh t
+071 north      -&- Ankh Bridge firmly spans the Ankh River, connecting the ancient | city of Ankh to its evil twin called Mor
+072 north      & This is the north end of Ankh Bridge, just south of the | intersection of Mollymog Street and Dock Road
+073 north      & & Mollymog Street continues to the north, while Ankh Bridge lies just39;49m |/ to the south
+074 north      * $- Mollymog Street continues to the north and to the south
+075 northeast  $- Just off to the southwest is the corner of Mollymog Street and /+ Nonesuch Street
+076 northeast  -$- Nonesuch Street curves northeast to the east and continues to the / southwest
+077 east       -$- Nonesuch Street curves east to the northeast and curves southwest / to the west
+078 northeast  $- This is a fork in Nonesuch Street where it splits into two |/ directions
+079 west       |/ Nonesuch Street continues to the west and continues to the east, &-*-@-$-* and Hide Park lies to the north,
+080 west       | Nonesuch Street continues to the west and to the east
+081 west       | Just to the west is the junction of Mollymog Street and Nonesuch $-@-*-$- Street
+082 west       &- This is a large square in the middle of Mollymog Street which | continues north and south, and T-junctions 
+083 north      & Mollymog Street continues to the north and continues to the south
+084 north      & Mollymog Street continues to the north and to the south
+085 north      * Just off to the north is the corner of The Soake and Mollymog / Street
+086 north      * The Soake runs straight to the northeast and runs straight to the |/ southwest
+087 southwest  * The Soake runs straight to the northeast and runs straight to the / southwest
+088 southwest  & The Soake runs straight to the northeast and runs straight to the /| southwest
+089 southwest  & The Soake runs straight to the northeast and runs straight to the / southwest
+090 northeast  & The Soake runs straight to the northeast and runs straight to the |/ southwest
+091 northeast  * This is the intersection of The Soake, which runs alongside Hide + \ / \ Park, and Dimwell Street, which set
+092 northeast  The Soake t-junction with Mollymog Street
+093 northeast  The Soake northeast of Mollymog Street
+094 northeast  The Soake, Dimwell Street in the distance
+095 northeast  Intersection of The Soake and Dimwell Street
+096 west       & This section of Dimwell Street presents people with a difficult \+ \ / choice between the genuine Morporkian
+097 northwest  * This is the southeastern half of Dimwell Street, right outside Mrs
+098 northwest  -* Dimwell Street ambles on casually, featuring a lumberyard to the |\ northwest and what looks to be some sor
+099 northwest  & Dimwell Street widens here, its large flat cobbles obscured in part +\ by a layer of sawdust
+100 west       & Dimwell Street shuffles to the side a little as it politely \ circumvents a noisy building which slouches al
+101 northwest  &- This is Dimwell Street, a street not quite so far from Morpork as \ it likes to pretend
+102 northwest  -$- This section of Dimwell Street is fairly non-descript, running / \ northwest and southeast
+103 northwest  & Right in the middle of Dimwell Street, this intersection sees \ / Grunefair stretch off to the east and Ankh
+104 southwest  -$- This is Ankh Street, curving southwest from a junction with Dimwell / \ Street and Grunefair and rolling o
+105 west       -$- Ankh Street curves southwest to the west and curves northeast to / \ the east
+106 west       / Ankh Street continues to the east and curves west to the southwest
+107 southwest  *- Ankh Street curves east to the northeast and curves southwest to / the west
+108 west       *- Ankh Street curves northeast to the east and curves west to the / southwest
+109 southwest  *- This is somewhere near the middle of Ankh Street
+110 west       *- Ankh Street curves southwest to the west and curves northeast to / the east
+111 west       / Ankh Street continues to the east and curves west to the southwest
+112 southwest  The skinny priestess recites a prayer
+113 west       Ankh Street, doorway to the north
+114 southwest  Ankh Street continuing southwest
+115 southwest  Just west of the Endless Street junction
+116 west       Ankh Street junction with Endless Street
+117 southwest  Endless Street south of Ankh Street
+118 south      * Endless Street curves northeast to the north and continues to the / south
+119 south      * Endless Street continues to the north and curves southwest to the | south
+120 south      * Endless Street continues to the north and curves south to the | southwest
+121 southwest  | Endless Street curves north to the northeast and continues to the $ south
+122 south      & Endless Street ends abruptly at this point as it meets the Ankh / river
+123 south      Endless Street continuing south
+124 south      Endless Street curving southwest
+125 southwest  Endless Street continuing south
+126 south      Endless Street at the Ankh river
+127 east       Pulled by a slaty troll, a heavy cart moves north out of the docks area
+128 east       | This is part of a loading area on Endless Dock
+129 east       *-$-@-$ This part of Endless Dock is reserved for the ferry service
+130 east       DD~ Running along the edges of the docks and the canals leading up to ++DB@ them, this road is filled with the
+131 north      D~~ Running along the edges of the docks and the canals leading up to +DD~@ them, this road is filled with the
+132 east       ~~~ This is a bridge over one of the canals in the docks area
+133 east       ~~~ Running along the edges of the docks and the canals leading up to D~@DD them, this road is filled with the
+134 north      ~~~ Running along the edges of the docks and the canals leading up to ~~~~~ them, this road is filled with the
+135 east       ~~~ Running along the edges of the docks and the canals leading up to ~~~~~ them, this road is filled with the
+136 east       ~~~ This road, which leads around and between the docks and canals of ~~~~D Ankh, is full with the noises and 
+137 east       ~~B Running along the edges of the docks and the canals leading up to ~~~DD them, this road is filled with the
+138 east       ~B~ Running along the edges of the docks and the canals leading up to ~~DDD them, this road is filled with the
+139 north      DDD Running along the edges of the docks and the canals leading up to ~~B~~ them, this road is filled with the
+140 north      +++ This is a bridge over one of the canals in the docks area
+141 south      DDD Running along the edges of the docks and the canals leading up to ~~@~~ them, this road is filled with the
+142 east       DDD Running along the edges of the docks and the canals leading up to ~@~~~ them, this road is filled with the
+143 east       DDD Running along the edges of the docks and the canals leading up to @~~~~ them, this road is filled with the
+144 east       DDD Running along the edges of the docks and the canals leading up to ~~~~~ them, this road is filled with the
+145 east       DDD This road, which leads around and between the docks and canals of ~~~~D Ankh, is full with the noises and 
+146 east       DDD Running along the edges of the docks and the canals leading up to ~~~D+ them, this road is filled with the
+147 east       D + Running along the edges of the docks and the canals leading up to ~~D++ them, this road is filled with the
+148 north      + + Running along the edges of the docks and the canals leading up to DDD++ them, this road is filled with the
+149 north      Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the noi
+150 west       Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the noi
+151 west       Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the noi
+152 west       Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the noi
+153 west       Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the noi
+154 west       Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the noi
+155 west       Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the noi
+156 west       + This road, which leads around and between the docks and canals of D++++ Ankh, is full with the noises and th
+157 west       D Running along the edges of the docks and the canals leading up to ~D+++ them, this road is filled with the n
+158 west       @ + Running along the edges of the docks and the canals leading up to ~~D++ them, this road is filled with the
+159 west       DD@ Running along the edges of the docks and the canals leading up to @~~D+ them, this road is filled with the
+160 west       DDD This is a bridge over one of the canals in the docks area
+161 west       +DD Running along the edges of the docks and the canals leading up to ++@~~ them, this road is filled with the
+162 north      + + Running along the edges of the docks and the canals leading up to +DDD them, this road is filled with the 
+163 north      Running along the edges of the docks and the canals leading up to ++++ them, this road is filled with the nois
+164 east       Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the noi
+165 east       Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the noi
+166 east       Running along the edges of the docks and the canals leading up to ++++ them, this road is filled with the nois
+167 south      + + Running along the edges of the docks and the canals leading up to DDD+ them, this road is filled with the 
+168 south      D + Running along the edges of the docks and the canals leading up to ~~D++ them, this road is filled with the
+169 west       DDD Running along the edges of the docks and the canals leading up to D~~D+ them, this road is filled with the
+170 west       DDD This is a bridge over one of the canals in the docks area
+171 west       +D@ Running along the edges of the docks and the canals leading up to ++@~~ them, this road is filled with the
+172 west       D Running along the edges of the docks and the canals leading up to ++@~ them, this road is filled with the no
+173 south      + @ Running along the edges of the docks and the canals leading up to +DD@ them, this road is filled with the 
+174 south      +DD This road, which leads around and between the docks and canals of +D~~ Ankh, is full with the noises and t
+175 down       You descend the stairs
+176 north      + u This damp area underneath this jetty lies in semi-darkness
+177 north      u This damp area underneath this jetty lies in semi-darkness
+178 east       + u This damp area underneath this jetty lies in semi-darkness
+179 north      + + This damp area underneath this jetty lies in semi-darkness
+180 north      This damp area underneath this jetty lies in semi-darkness
+181 east       This damp area underneath this jetty lies in semi-darkness
+182 east       This damp area underneath this jetty lies in semi-darkness
+183 east       This damp area underneath this jetty lies in semi-darkness
+184 south      + + This damp area underneath this jetty lies in semi-darkness
+185 south      u + This damp area underneath this jetty lies in semi-darkness
+186 east       u This damp area underneath this jetty lies in semi-darkness
+187 east       + This gloomy area underneath the jetty is known as the underdocks
+188 east       This damp area underneath this jetty lies in semi-darkness
+189 east       This damp area underneath this jetty lies in semi-darkness
+190 east       This damp area underneath this jetty lies in semi-darkness
+191 east       This damp area underneath this jetty lies in semi-darkness
+192 east       This damp area underneath this jetty lies in semi-darkness
+193 east       This damp area underneath this jetty lies in semi-darkness
+194 east       This damp area underneath this jetty lies in semi-darkness
+195 south      + + This damp area underneath this jetty lies in semi-darkness
+196 south      u + This damp area underneath this jetty lies in semi-darkness
+197 west       uuu This damp area underneath this jetty lies in semi-darkness
+198 west       uuu This gloomy area underneath the jetty is known as the underdocks
+199 west       @uu This damp area underneath this jetty lies in semi-darkness
+200 west       u@u This damp area underneath this jetty lies in semi-darkness
+201 west       uu@ This damp area underneath this jetty lies in semi-darkness
+202 west       u u This damp area underneath this jetty lies in semi-darkness
+203 south      ~ ~ This damp area underneath this jetty lies in semi-darkness
+204 west       ~~B This damp area underneath this jetty lies in semi-darkness
+205 west       ~~~ This gloomy area underneath the jetty is known as the underdocks
+206 west       ~~~ This damp area underneath this jetty lies in semi-darkness
+207 west       ~~~ This damp area underneath this jetty lies in semi-darkness
+208 south      ~ ~ This damp area underneath this jetty lies in semi-darkness
+209 south      ~ u Here, in the damp gloom of the underdocks, a whole civilisation of uBu++ people has evolved
+210 east       u u Here, in the damp gloom of the underdocks, a whole civilisation of Bu+++ people has evolved
+211 east       u u Here, in the damp gloom of the underdocks, a whole civilisation of u++++ people has evolved
+212 east       u u A worn wooden ladder leads out of the gloom and up to the actual +++++ docks here
+213 up         You clamber up the ladder
+214 east       D + Running along the edge of the river, this road is full of the +++++ noises and smells of the docks
+215 east       D + Running along the edge of the river, this road is full of the +++++ noises and smells of the docks
+216 east       + + Running along the edge of the river, this road is full of the +++++ noises and smells of the docks
+217 east       + + Running along the edge of the river, this road is full of the +++++ noises and smells of the docks
+218 east       * This is the end of The Soake
+219 northeast  * The Soake runs straight to the northeast and continues to the / southwest
+220 northeast  * The Soake runs straight to the northeast and runs straight to the / southwest
+221 southeast  You open the southeast door
+222 northwest  You open the northwest door
+223 southwest  * The Soake runs straight to the northeast and continues to the / southwest
+224 southwest  & This is the end of The Soake
+225 south      + + Running along the edge of the river, this road is full of the @@D+@ noises and smells of the docks
+226 east       + @ Running along the edge of the river, this road is full of the @D+@~ noises and smells of the docks
+227 east       +@D Running along the edge of the river, this road is full of the D+@~~ noises and smells of the docks
+228 north      + + Running along the edges of the docks and the canals leading up to ++@DD them, this road is filled with the
+229 north      D + Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the
+230 east       @ + Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the
+231 east       + + Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the
+232 east       + Running along the edges of the docks and the canals leading up to ++++ them, this road is filled with the no
+233 south      + + Running along the edges of the docks and the canals leading up to DDD+ 39;49m them, this road is filled wi
+234 north      + Running along the edges of the docks and the canals leading up to ++++ them, this road is filled with the no
+235 west       + + Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the
+236 west       @ + Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the
+237 west       D + Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the
+238 east       @ + Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the
+239 east       + + Running along the edges of the docks and the canals leading up to +++++ them, this road is filled with the
+240 east       + Running along the edges of the docks and the canals leading up to ++++ them, this road is filled with the no
+241 south      + + Running along the edges of the docks and the canals leading up to DDD+ them, this road is filled with the 
+242 south      The stealthy thief says: Hello
+243 east       D 39;49m Running along the edge of the river, this road is full of the ~@+++ noises and smells of the docks
+244 east       & * Mollymog Street continues to the north, while Ankh Bridge lies just |/ to the south
+245 east       Running along the edge of the river, this road is full of the +++++ noises and smells of the docks
+246 east       + Running along the edge of the river, this road is full of the ++++D noises and smells of the docks
+247 east       + Running along the edge of the river, this road is full of the +++DD noises and smells of the docks
+248 northeast  Running along the edge of the river, this road is full of the ++++ noises and smells of the docks
+249 east       + Running along the edge of the river, this road is full of the ++++D noises and smells of the docks
+250 east       + Running along the edge of the river, this road is full of the +++D@ noises and smells of the docks
+251 northeast  Running along the edge of the river this road is full of the noises ++++ and smells of the docks
+252 east       Running along the edge of the river, this road is full of the ++++ noises and smells of the docks
+253 east       * Myrtle Street runs straight to the northeast and runs straight to |/ the southeast
+254 northeast  * Myrtle Street runs straight to the northeast and continues to the / southwest
+255 northeast  * Myrtle Street runs straight to the northeast and runs straight to /| the southwest
+256 northeast  & Myrtle Street runs straight to the northeast and runs straight to / the southwest
+257 northeast  -* Myrtle Street continues to the northeast and runs straight to the / southwest
+258 south      & This is the northern end of Wharfinger Street, just south of where / it reaches a junction with Myrtle Stree
+259 south      * Wharfinger Street continues to the north and south
+260 south      * This is the middle of Wharfinger Street
+261 south      & This is the middle of Wharfinger Street
+262 south      & Wharfinger Street continues to the north and reaches its busiest | section just south of here
+263 south      * This is the major intersection on the southern end of Wharfinger | Street
+264 east       \ / This is Prouts, where it meets the great river Ankh, to which no * other river on the Disc can compare: it
+265 east       & Traffic along Prouts is quite bad at most hours of the day, but \ / with some distance from the intersection
+266 northeast  *+ Prouts runs straight to the northeast and curves west to the / southwest
+267 northeast  $- Prouts looks much like your typical Ankh-Morporkian thoroughfare
+268 northeast  $- At the entrance to the Apothecary Gardens, some effort was made / into keeping the place attractive to visi
+269 northeast  \ / Prouts makes another bend here and vehicles make many minor *- collisions with each other as they try to n
+270 east       *- Prouts runs past the Apothecary Gardens, and not altogether \ / unexpectedly an apothecary has set up shop 
+271 northeast  | This is the four-way junction of Prouts, which curves east to the * *- northeast and west to the southwest, 
+272 northeast  *39;49m- Prouts curves northeast to the east and runs straight to the / southwest
+273 southwest  | This is the four-way junction of Prouts, which curves east to the * *- northeast and west to the southwest, 
+274 northwest  * Just southeast of here is the junction of Park Lane with Prouts and \ Salis Street
+275 north      | Park Lane curves north to the northwest and continues to the south
+276 northwest  * Park Lane curves northwest to the north and curves south to the / \ southeast
+277 north      * Park Lane runs straight to the northwest and curves southeast to \ / the south
+278 northwest  | Park Lane runs northwest and southeast from here, while Nonesuch * $- Street heads southwest and Speedwell S
+279 northwest  * Park Lane curves northwest to the north and runs straight to the \ southeast
+280 north      &+ Park Lane runs straight to the northwest and curves southeast to \ the south
+281 northwest  | Park Lane curves north to the northwest and curves south to the -*+ southeast
+282 northwest  -* Park Lane curves northwest to the north and runs straight to the \+ southeast
+283 north      | Park Lane continues to the northwest and curves southeast to the -* south
+284 northwest  * Just off to the north is the corner of Hidden Corner and Park Lane
+285 west       This is a small gravel path winding through Hide Park
+286 east       * Just off to the north is the corner of Hidden Corner and Park Lane
+287 north      -&- Hidden Corner continues to the north and continues to the west
+288 west       | | Hidden Corner curves north to the west and curves north to the &-*-@-$ east
+289 west       &- Hidden Corner continues to the north and continues to the east
+290 north      & Hidden Corner curves east to the north and curves east to the | south
+291 north      & Hidden Corner continues to the east and continues to the south
+292 east       | + Hidden Corner curves south to the west and curves south to the $-@-$-*- east
+293 east       | + Hidden Corner continues to the west and continues to the south
+294 west       | + Hidden Corner curves south to the west and curves south to the $-@-$-*- east
+295 west       & Hidden Corner continues to the east and continues to the south
+296 north      | This wide highway is known as Edgeway Road
+297 northwest  * *+ This is the southern half of one of the busiest crossroads in the \ / city
+298 north      * & This is the northern half of one of the most chaotic crossroads in \ / / the city
+299 northwest  | Amid the lowing of cattle and the neighing of horses, Edgeway Road +* has almost come to a standstill here
+300 northwest  +& The traffic here is very, very bad
+301 north      | This point of Edgeway Road is the scene of massive transit yet +$ traffic both ways is slowed to a crawl
+302 northwest  & Edgeway Road is nearly choked with traffic at this time of the day
+303 north      | At this point of Edgeway Road, the most important thing there is to $ notice is the noise of the traffic
+304 northwest  & Nearly halfway down Edgeway Road, the traffic is barely beginning \ to get into its stride
+305 north      | Traffic bustles eagerly down Edgeway Road, past majestic houses $ with well-kept gardens
+306 northwest  * Edgeway Road is a wide, well-used highway that leads from the \ Rimward Gate to the north towards the centre
+307 north      &- Edgeway Road stretches southwards towards Hidden Corner and Park \ Lane, while the Rimward Gate leads out o
+308 northwest  & This is the northwest extreme of Edgeway Road, a rather large \ thoroughfare that runs southeast towards Hid
+309 northwest  -$ Endless Street continues to the east and runs straight to the \ southwest
+310 southwest  \ Endless Street curves east to the northeast and runs straight to $- the southwest
+311 southwest  &- Endless Street runs straight to the northeast and curves west to 39;49m/ \ the southwest
+312 southwest  * Endless Street runs straight to the northeast and curves southwest / to the west
+313 west       / Endless Street curves northeast to the east and curves west to the * southwest
+314 southwest  *- Endless Street curves east to the northeast and curves southwest to / the west
+315 west       *- Endless Street curves northeast to the east and runs straight to / the southwest
+316 southwest  *- Endless Street curves east to the northeast and runs straight to / the southwest
+317 southeast  You open the southeast door
+318 northwest  You open the northwest door
+319 southwest  *- Endless Street runs straight to the northeast and curves west to / the southwest
+320 southwest  * Endless Street runs straight to the northeast and curves southwest / + to the west
+321 west       / Endless Street curves northeast to the east and runs straight to * the southwest
+322 southwest  $- Endless Street curves east to the northeast and runs straight to / the southwest
+323 southwest  $- Endless Street runs straight to the northeast and runs straight to / the southwest
+324 southwest  & Endless Street runs straight to the northeast and runs straight to / the southwest
+325 southwest  * Endless Street runs straight to the northeast and runs straight to / the southwest
+326 southwest  * Endless Street runs straight to the northeast and runs straight to / the southwest
+327 southeast  & One large house takes up the majority of this part of Dimwell \ / Street
+328 east       / This is the downmarket section of Dimwell Street - the houses * mostly only have two stories, and the butler
+329 west       & One large house takes up the majority of this part of Dimwell \ / Street
+330 northwest  * Endless Street runs straight to the northeast and runs straight to / the southwest
+331 northeast  * Endless Street runs straight to the northeast and runs straight to / the southwest
+332 northeast  & Endless Street runs straight to the northeast and runs straight to / the southwest
+333 northeast  $- Endless Street runs straight to the northeast and runs straight to / the southwest
+334 southwest  & Endless Street runs straight to the northeast and runs straight to / the southwest
+335 northeast  $- Endless Street runs straight to the northeast and runs straight to / the southwest
+336 northeast  $- Endless Street curves east to the northeast and runs straight to / the southwest
+337 southwest  $- Endless Street runs straight to the northeast and runs straight to / the southwest
+338 southwest  & Endless Street runs straight to the northeast and runs straight to / the southwest
+339 southwest  * Endless Street runs straight to the northeast and runs straight to / the southwest
+340 southwest  * Endless Street runs straight to the northeast and runs straight to / the southwest
+341 southeast  & One large house takes up the majority of this part of Dimwell \ / Street
+342 east       / This is the downmarket section of Dimwell Street - the houses * mostly only have two stories, and the butler
+343 southeast  / Like the rest of Dimwell Street, this area is filled with the -$ trappings of high society
+344 southeast  & Deep in the well-to-do section of Ankh-Morpork, this part of \ Dimwell Street has cobbles that look like som
+345 southeast  & The houses here in Dimwell Street are decidedly bigger and fancier \ than most, even in Ankh
+346 east       * Right in the middle of Dimwell Street, this intersection sees \ / Grunefair stretch off to the east and Ankh
+347 east       | Grunefair curves southwest to the west, and curves northeast to the $- east
+348 east       | Grunefair curves east to the northeast and continues to the west
+349 northeast  | Grunefair continues to the east and curves west to the southwest
+350 east       | / Grunefair curves southwest to the west and continues to the east
+351 east       *- Grunefair continues to the west and curves northeast to the east
+352 east       *- Grunefair curves east to the northeast and continues to the west
+353 northeast  + / Grunefair continues to the east and curves west to the southwest
+354 east       $- Even the most gay, glittering, and glitzy of shopping streets must + / have its less interesting parts, and
+355 east       $- Grunefair curves east to the northeast and continues to the west
+356 northeast  Grunefair curves east to the northeast and continues to the west
+357 east       + The land is lit up by the eerie light of the waning gibbous moon
+358 east       + The land is lit up by the eerie light of the waning gibbous moon
+359 east       + / The land is lit up by the eerie light of the waning gibbous moon
+360 east       | The land is lit up by the eerie light of the waning gibbous moon
+361 east       | The land is lit up by the eerie light of the waning gibbous moon
+362 northeast  & *+ The land is lit up by the eerie light of the waning gibbous moon
+363 north      * & The land is lit up by the eerie light of the waning gibbous moon
+364 northeast  & The land is lit up by the eerie light of the waning gibbous moon
+365 northeast  * The land is lit up by the eerie light of the waning gibbous moon
+366 northeast  Fast Lane continues to the northeast and southwest
+367 northeast  Fast Lane continues to the northeast and southwest
+368 northeast  Fast Lane continues to the northeast and southwest
+369 north      &+ The land is lit up by the eerie light of the waning gibbous moon
+370 north      | The land is lit up by the eerie light of the waning gibbous moon
+371 northeast  & The land is lit up by the eerie light of the waning gibbous moon
+372 north      & The land is lit up by the eerie light of the waning gibbous moon
+373 north      &+ The land is lit up by the eerie light of the waning gibbous moon
+374 north      | The land is lit up by the eerie light of the waning gibbous moon
+375 northeast  -$- The land is lit up by the eerie light of the waning gibbous moon
+376 north      &-$-@-*-$ The land is lit up by the eerie light of the waning gibbous moon
+377 east       &-$-@-$ The land is lit up by the eerie light of the waning gibbous moon
+378 east       &-*-@ The land is lit up by the eerie light of the waning gibbous moon
+379 southeast  -$ The land is lit up by the eerie light of the waning gibbous moon
+380 east       & The land is lit up by the eerie light of the waning gibbous moon
+381 east       *-*-@-*-$- The land is lit up by the eerie light of the waning gibbous moon
+382 east       *-*-@-$-$- The land is lit up by the eerie light of the waning gibbous moon
+383 east       *-*-@-$-$- The land is lit up by the eerie light of the waning gibbous moon
+384 east       *-$-@-$-*- The land is lit up by the eerie light of the waning gibbous moon
+385 east       &-$-@-*-*- The land is lit up by the eerie light of the waning gibbous moon
+386 east       &-$-@-*-$- The land is lit up by the eerie light of the waning gibbous moon
+387 east       &-*-@-$-$- The land is lit up by the eerie light of the waning gibbous moon
+388 east       | The land is lit up by the eerie light of the waning gibbous moon
+389 east       | The land is lit up by the eerie light of the waning gibbous moon
+390 east       * The land is lit up by the eerie light of the waning gibbous moon
+391 east       | The land is lit up by the eerie light of the waning gibbous moon
+392 east       | The land is lit up by the eerie light of the waning gibbous moon
+393 southeast  -* The land is lit up by the eerie light of the waning gibbous moon
+394 east       * The land is lit up by the eerie light of the waning gibbous moon
+395 east       *-*-@-* The land is lit up by the eerie light of the waning gibbous moon
+396 east       *-*-@ The land is lit up by the eerie light of the waning gibbous moon
+397 southeast  -* The land is lit up by the eerie light of the waning gibbous moon
+398 east       * The land is lit up by the eerie light of the waning gibbous moon
+399 southeast  -*- The land is lit up by the eerie light of the waning gibbous moon
+400 southeast  *- The land is lit up by the eerie light of the waning gibbous moon
+401 south      & The land is lit up by the eerie light of the waning gibbous moon
+402 south      * The land is lit up by the eerie light of the waning gibbous moon
+403 south      & The land is lit up by the eerie light of the waning gibbous moon
+404 south      +* The land is lit up by the eerie light of the waning gibbous moon
+405 south      +& The land is lit up by the eerie light of the waning gibbous moon
+406 south      * The land is lit up by the eerie light of the waning gibbous moon
+407 south      * The land is lit up by the eerie light of the waning gibbous moon
+408 south      & The land is lit up by the eerie light of the waning gibbous moon
+409 south      * The land is lit up by the eerie light of the waning gibbous moon
+410 southwest  | The land is lit up by the eerie light of the waning gibbous moon
+411 south      & The land is lit up by the eerie light of the waning gibbous moon
+412 south      -* The land is lit up by the eerie light of the waning gibbous moon
+413 southwest  | The land is lit up by the eerie light of the waning gibbous moon
+414 south      & The land is lit up by the eerie light of the waning gibbous moon
+415 south      & The land is lit up by the eerie light of the waning gibbous moon
+416 south      * The land is lit up by the eerie light of the waning gibbous moon
+417 south      * The land is lit up by the eerie light of the waning gibbous moon
+418 east       | The land is lit up by the eerie light of the waning gibbous moon
+419 east       | The land is lit up by the eerie light of the waning gibbous moon
+420 east       + The land is lit up by the eerie light of the waning gibbous moon
+421 southeast  + The land is lit up by the eerie light of the waning gibbous moon
+422 east       + The land is lit up by the eerie light of the waning gibbous moon
+423 east       *-$-@ The land is lit up by the eerie light of the waning gibbous moon
+424 southeast  -$ The land is lit up by the eerie light of the waning gibbous moon
+425 east       & The land is lit up by the eerie light of the waning gibbous moon
+426 southeast  -* The land is lit up by the eerie light of the waning gibbous moon
+427 southeast  * The land is lit up by the eerie light of the waning gibbous moon
+428 southeast  & The land is lit up by the eerie light of the waning gibbous moon
+429 east       & The land is lit up by the eerie light of the waning gibbous moon
+430 east       | The land is lit up by the eerie light of the waning gibbous moon
+431 east       | The land is lit up by the eerie light of the waning gibbous moon
+432 northeast  * The land is lit up by the eerie light of the waning gibbous moon
+433 east       | + The land is lit up by the eerie light of the waning gibbous moon
+434 east       / The land is lit up by the eerie light of the waning gibbous moon
+435 east       & * The land is lit up by the eerie light of the waning gibbous moon
+436 east       & * The land is lit up by the eerie light of the waning gibbous moon
+437 east       & $- The land is lit up by the eerie light of the waning gibbous moon
+438 northeast  \ The land is lit up by the eerie light of the waning gibbous moon
+439 east       \ The land is lit up by the eerie light of the waning gibbous moon
+440 northeast  + The land is lit up by the eerie light of the waning gibbous moon
+441 east       + The land is lit up by the eerie light of the waning gibbous moon
+442 northeast  / The land is lit up by the eerie light of the waning gibbous moon
+443 east       \ / The land is lit up by the eerie light of the waning gibbous moon
+444 south      You open the south door
+445 north      You open the north door
+446 west       / The land is lit up by the eerie light of the waning gibbous moon
+447 southwest  + The land is lit up by the eerie light of the waning gibbous moon
+448 west       + The land is lit up by the eerie light of the waning gibbous moon
+449 northwest  & The land is lit up by the eerie light of the waning gibbous moon
+450 west       -$ The land is lit up by the eerie light of the waning gibbous moon
+451 northwest  & The land is lit up by the eerie light of the waning gibbous moon
+452 west       -$ The land is lit up by the eerie light of the waning gibbous moon
+453 south      -$ Full to bursting with brightly coloured cloth, this small shop is \ very intimate
+454 north      -$ The land is lit up by the eerie light of the waning gibbous moon
+455 east       & The land is lit up by the eerie light of the waning gibbous moon
+456 south      -* The land is lit up by the eerie light of the waning gibbous moon
+457 south      -$ The land is lit up by the eerie light of the waning gibbous moon
+458 southwest  | The land is lit up by the eerie light of the waning gibbous moon
+459 south      * * The land is lit up by the eerie light of the waning gibbous moon
+460 south      & * The land is lit up by the eerie light of the waning gibbous moon
+461 southwest  | The land is lit up by the eerie light of the waning gibbous moon
+462 south      & The land is lit up by the eerie light of the waning gibbous moon
+463 southwest  | The land is lit up by the eerie light of the waning gibbous moon
+464 south      & The land is lit up by the eerie light of the waning gibbous moon
+465 west       The land is lit up by the eerie light of the waning gibbous moon
+466 west       The land is lit up by the eerie light of the waning gibbous moon
+467 west       The land is lit up by the eerie light of the waning gibbous moon
+468 west       The land is lit up by the eerie light of the waning gibbous moon
+469 west       The land is lit up by the eerie light of the waning gibbous moon
+470 west       The land is lit up by the eerie light of the waning gibbous moon
+471 southwest  The land is lit up by the eerie light of the waning gibbous moon
+472 south      The land is lit up by the eerie light of the waning gibbous moon
+473 southwest  The land is lit up by the eerie light of the waning gibbous moon
+474 northeast  The land is lit up by the eerie light of the waning gibbous moon
+475 north      The land is lit up by the eerie light of the waning gibbous moon
+476 northeast  The land is lit up by the eerie light of the waning gibbous moon
+477 east       The land is lit up by the eerie light of the waning gibbous moon
+478 east       The land is lit up by the eerie light of the waning gibbous moon
+479 east       The land is lit up by the eerie light of the waning gibbous moon
+480 east       The land is lit up by the eerie light of the waning gibbous moon
+481 east       The land is lit up by the eerie light of the waning gibbous moon
+482 east       & The land is lit up by the eerie light of the waning gibbous moon
+483 north      | The land is lit up by the eerie light of the waning gibbous moon
+484 north      @ This is Olson Shinbiter's Iron Shop
+485 south      In the distance to the southwest, Old Tom, the tongueless and magical octiron bell of Unseen University, tolls
+486 northeast  & The land is lit up by the eerie light of the waning gibbous moon
+487 north      | The land is lit up by the eerie light of the waning gibbous moon
+488 northeast  & * The land is lit up by the eerie light of the waning gibbous moon
+489 north      & * The land is lit up by the eerie light of the waning gibbous moon
+490 northwest  | The land is lit up by the eerie light of the waning gibbous moon
+491 northwest  & The land is lit up by the eerie light of the waning gibbous moon
+492 north      *- The land is lit up by the eerie light of the waning gibbous moon
+493 north      -$- The land is lit up by the eerie light of the waning gibbous moon
+494 north      -$- The land is lit up by the eerie light of the waning gibbous moon
+495 northwest  *-$-@-* The land is lit up by the eerie light of the waning gibbous moon
+496 west       *-*-@-$-* The land is lit up by the eerie light of the waning gibbous moon
+497 west       &-*-@-$-$- The land is lit up by the eerie light of the waning gibbous moon
+498 west       * The land is lit up by the eerie light of the waning gibbous moon
+499 west       * The land is lit up by the eerie light of the waning gibbous moon
+500 northwest  -* The land is lit up by the eerie light of the waning gibbous moon
+501 northwest  *-*-@ The land is lit up by the eerie light of the waning gibbous moon
+502 west       * The land is lit up by the eerie light of the waning gibbous moon
+503 west       -* The land is lit up by the eerie light of the waning gibbous moon
+504 northwest  *-*-@ The land is lit up by the eerie light of the waning gibbous moon
+505 west       * The land is lit up by the eerie light of the waning gibbous moon
+506 west       -* The land is lit up by the eerie light of the waning gibbous moon
+507 northwest  + The land is lit up by the eerie light of the waning gibbous moon
+508 west       | + The land is lit up by the eerie light of the waning gibbous moon
+509 west       | + The land is lit up by the eerie light of the waning gibbous moon
+510 west       & The land is lit up by the eerie light of the waning gibbous moon
+511 north      | The land is lit up by the eerie light of the waning gibbous moon
+512 west       | The land is lit up by the eerie light of the waning gibbous moon
+513 west       | / The land is lit up by the eerie light of the waning gibbous moon
+514 west       / The land is lit up by the eerie light of the waning gibbous moon
+515 north      + / The land is lit up by the eerie light of the waning gibbous moon
+516 northeast  * The owner of this office must have plenty of money to spare, as a / lot has been spent on the furnishings of
+517 southwest  + / The land is lit up by the eerie light of the waning gibbous moon
+518 west       + / The land is lit up by the eerie light of the waning gibbous moon
+519 west       + / The land is lit up by the eerie light of the waning gibbous moon
+520 west       + The land is lit up by the eerie light of the waning gibbous moon
+521 west       + The land is lit up by the eerie light of the waning gibbous moon
+522 west       | The land is lit up by the eerie light of the waning gibbous moon
+523 west       | The land is lit up by the eerie light of the waning gibbous moon
+524 west       & The land is lit up by the eerie light of the waning gibbous moon
+525 south      & The land is lit up by the eerie light of the waning gibbous moon
+526 south      -*- The land is lit up by the eerie light of the waning gibbous moon
+527 south      +* The land is lit up by the eerie light of the waning gibbous moon
+528 south      & The land is lit up by the eerie light of the waning gibbous moon
+529 southwest  | The land is lit up by the eerie light of the waning gibbous moon
+530 south      * The land is lit up by the eerie light of the waning gibbous moon
+531 south      * The land is lit up by the eerie light of the waning gibbous moon
+532 south      & The land is lit up by the eerie light of the waning gibbous moon
+533 east       $- The land is lit up by the eerie light of the waning gibbous moon
+534 northeast  @-*-*- The land is lit up by the eerie light of the waning gibbous moon
+535 east       $-@-*-*- The land is lit up by the eerie light of the waning gibbous moon
+536 east       &-*-@-*-*- The land is lit up by the eerie light of the waning gibbous moon
+537 east       *-*-@-*-*- The land is lit up by the eerie light of the waning gibbous moon
+538 east       *-*-@-*-$- The land is lit up by the eerie light of the waning gibbous moon
+539 east       *-*-@-$-$ The land is lit up by the eerie light of the waning gibbous moon
+540 east       *-*-@-$ The land is lit up by the eerie light of the waning gibbous moon
+541 east       *-*-@ The land is lit up by the eerie light of the waning gibbous moon
+542 southeast  * The land is lit up by the eerie light of the waning gibbous moon
+543 northeast  @ This shop sells a diverse selection of cuddly, stuffed animals
+544 southwest  & The land is lit up by the eerie light of the waning gibbous moon
+545 southwest  \|/ The land is lit up by the eerie light of the waning gibbous moon
+546 south      &- The land is lit up by the eerie light of the waning gibbous moon
+547 south      * The land is lit up by the eerie light of the waning gibbous moon
+548 south      * The land is lit up by the eerie light of the waning gibbous moon
+549 southwest  | The land is lit up by the eerie light of the waning gibbous moon
+550 south      * The land is lit up by the eerie light of the waning gibbous moon
+551 south      & The land is lit up by the eerie light of the waning gibbous moon
+552 south      -* The land is lit up by the eerie light of the waning gibbous moon
+553 southwest  | The land is lit up by the eerie light of the waning gibbous moon
+554 south      * The land is lit up by the eerie light of the waning gibbous moon
+555 west       + | The land is lit up by the eerie light of the waning gibbous moon
+556 west       | + | The land is lit up by the eerie light of the waning gibbous moon
+557 west       | + The land is lit up by the eerie light of the waning gibbous moon
+558 west       | The land is lit up by the eerie light of the waning gibbous moon
+559 southwest  | The land is lit up by the eerie light of the waning gibbous moon
+560 south      *- The land is lit up by the eerie light of the waning gibbous moon
+561 southwest  | The land is lit up by the eerie light of the waning gibbous moon
+562 west       \ / | The land is lit up by the eerie light of the waning gibbous moon
+563 west       & The land is lit up by the eerie light of the waning gibbous moon
+564 west       A man in evening dress and swinging a pair of opera glasses in his hand whistles a snappy tune as he heads dow
+565 west       ++ | | The land is lit up by the eerie light of the waning gibbous moon
+566 west       | ++ | The land is lit up by the eerie light of the waning gibbous moon
+567 west       | ++ The land is lit up by the eerie light of the waning gibbous moon
+568 southeast  & The land is lit up by the eerie light of the waning gibbous moon
+569 northwest  | The land is lit up by the eerie light of the waning gibbous moon
+570 northwest  &- The land is lit up by the eerie light of the waning gibbous moon
+571 north      * The land is lit up by the eerie light of the waning gibbous moon
+572 northwest  | The land is lit up by the eerie light of the waning gibbous moon
+573 northeast  *- The land is lit up by the eerie light of the waning gibbous moon
+574 east       *- The land is lit up by the eerie light of the waning gibbous moon
+575 northeast  @-$-$- The land is lit up by the eerie light of the waning gibbous moon
+576 east       *-@-$-$- The land is lit up by the eerie light of the waning gibbous moon
+577 east       + The land is lit up by the eerie light of the waning gibbous moon
+578 east       + The land is lit up by the eerie light of the waning gibbous moon
+579 east       + | The land is lit up by the eerie light of the waning gibbous moon
+580 east       + | The land is lit up by the eerie light of the waning gibbous moon
+581 east       & The land is lit up by the eerie light of the waning gibbous moon
+582 east       | The land is lit up by the eerie light of the waning gibbous moon
+583 east       | The land is lit up by the eerie light of the waning gibbous moon
+584 south      You open the south door
+585 north      You open the north door
+586 west       | Scoone Avenue runs east towards Hen & Chickens Field
+587 west       & King's Way continues to the north and continues to the south
+588 south      & King's Way continues to the north and continues to the south
+589 south      The dirty servant peers
+590 south      & King's Way continues to the north and southwest
+591 southwest  | King's Way continues to the northeast and south
+592 south      & King's Way continues to the north and continues to the south
+593 south      & Just off to the south is the corner of Phedre Road and King's Way
+594 south      & The King's Bridge leads south from Phedre Road here, crossing the | Cut to the Isle of Gods and eventually h
+595 east       \ / | Just to the west is Phedre Road's junction with King's Way and the & * bridge over the Cut
+596 east       | Shops of all kinds do brisk business on Phedre Road, sucking up * customers from the cobblestoned street and
+597 northeast  *- Phedre Road trails off into the bank of the Ankh east and west
+598 north      | This is Phedre Road as it curves fitfully in an attempt to follow *- the northern bank of the River Ankh
+599 northeast  | This part of Phedre Road is home to a very colourful shop which @-*-*- lies to the north
+600 east       | + Phedre Road curves southwest to the west and continues to the east
+601 east       | + | Phedre Road continues to the west and continues to the east
+602 east       In the distance to the southwest, the town crier shouts: Come to the Ankh-Morpork real estate agency today - c
+603 east       * This intersection, though fairly typical at first glance, seems to / delineate the boundaries of various sec
+604 south      +&- The wide surface of Maudlin Bridge rises slightly to the south as | the bridge arches over the Ankh
+605 south      -&- Maudlin Bridge rises slightly to the north as it does its bit to | bridge the gap between the two halves o
+606 south      -* Pleaders Row curves southwest to the west
+607 southeast  | Just off to the northwest is the corner of Pleaders Row and The -* Willows
+608 east       | The Willows continues to the west and curves south to the * southeast
+609 southeast  -* The Willows curves west to the northwest and continues to the \ south
+610 south      -* The Willows curves northwest to the north and continues to the \ south
+611 south      * Just off to the south is the corner of Holofernes and The Willows
+612 south      * Holofernes Street continues to the west
+613 southeast  | Just off to the northwest is the corner of Holofernes and The -* Willows
+614 south      -* The Willows continues to the north and curves east to the \ southeast
+615 southeast  | The Willows curves north to the northwest
+616 south      & Lots of tables of various kinds fill the medium sized room to the \ brim
+617 north      | The Willows curves north to the northwest
+618 west       \ Memorial Street meets with Street of Alchemists to the west, while &-$-@-*-$- to the east it intersects with
+619 west       \ This is the end of the Street of Alchemists, where it meets with &-$-@-*-*- Memorial Street
+620 south      -*- The Street of Alchemists runs north and south from here
+621 south      -*- This is the Street of Alchemists, which fearfully heads south to | the entrance of its namesake guild, and
+622 south      * This is the Street of Alchemists outside its explosive namesake | guild to the west
+623 south      * This is the Street of Alchemists, which tries hard to head north to | the entrance of its namesake, and prov
+624 south      -* This is the Street of Alchemists, which continues north to the | Guild of its namesake and south towards th
+625 south      The pugnacious dwarf warrior eats the corpse of a rat
+626 south      & The Street of Alchemists heads off north towards the Alchemists' | Guild, and winds south towards Turnwise B
+627 south      * The Street of Alchemists, a rather narrow but busy alley due to all | the guilds on it, runs to the southwes
+628 southwest  | The Street of Alchemists extends to the northeast and enters * Peasant Parade to the south
+629 south      * The north end of Peasant Parade abuts a wall of the Thieves' Guild, / which can be reached by going north al
+630 southwest  You cross the uneven cobbles to another part of Peasant Parade
+631 southwest  A wise wizard moves southwest into the southwest corner of Peasant Parade
+632 west       The noise of Peasant Parade falls behind you as you leave the area
+633 southwest  *- Filigree Street takes a turn here and widens as it nears Peasant | /| Parade and the Patrician's Palace
+634 west       *- Filigree Street continues about its business, heading determinedly | /| east and west
+635 west       In the distance to the northeast, Old Tom, the tongueless and magical octiron bell of Unseen University, tolls
+636 south      * This quaint store on Filigree Street makes a brisk trade in all | manner of items
+637 north      | | / Filigree Street is so crowded here that it feels like it is &-$-@-*-* physically forcing its way between
+638 east       *- Filigree Street continues about its business, heading determinedly | /| east and west
+639 east       *- Filigree Street takes a turn here and widens as it nears Peasant | /| Parade and the Patrician's Palace
+640 northeast  \ / Here at its eastern end, Filigree Street enters Peasant Parade
+641 east       *- This is the northwest corner of Peasant Parade, a busy open area \ /|/ outside the front of the Patrician's
+642 northeast  One of the troll bodyguards peers around suspiciously
+643 northeast  You cross the uneven cobbles to another part of Peasant Parade
+644 east       You cross the uneven cobbles to another part of Peasant Parade
+645 east       The noise of Peasant Parade falls behind you as you leave the area
+646 east       | This is Turnwise Broadway
+647 southeast  -$- Turnwise Broadway curves west to the northwest and runs straight to \ the southeast
+648 southeast  &- Turnwise Broadway curves west to the northwest and runs straight to \ the southeast
+649 southeast  * *- This is Turnwise Broadway where the Maul leads northeast towards \ /|/ the Plaza of Broken Moons
+650 southeast  & *-* This is the southeast corner of Turnwise Broadway and the Maul
+651 southeast  *- This is Turnwise Broadway which extends northwest towards The Maul \| and south from here
+652 south      & $ This is Turnwise Broadway which extends north and southwest from \ / \ here
+653 southwest  | This is Turnwise Broadway with the Upper Broadway Fork just to the * southwest; the road also continues nort
+654 southwest  * This is the northwestern extreme of Upper Broadway, where it / divides into Turnwise Broadway and Widdershin
+655 northwest  @ The gate to the Patrician's Palace looms massively over you looking + \ / for all the world like a huge lump
+656 southwest  You open the southwest door
+==== Morpork 738 ====
+001 northeast  Patrician's Palace gate. Headquarters is southwest.
+002 southeast  Northwestern extreme of Upper Broadway.
+003 northeast  Turnwise Broadway at the Upper Broadway fork.
+004 northeast  Turnwise Broadway by the east wall.
+005 north      Turnwise Broadway at the Barbican arch.
+006 northwest  Southeast corner of Turnwise Broadway and the Maul.
+007 northwest  * &- The land is lit up by the eerie light of the first quarter moon
+008 east       * &- The land is lit up by the eerie light of the first quarter moon
+009 north      &- The land is lit up by the eerie light of the first quarter moon
+010 east       In the middle of the Maul, the paperboy loudly exclaims: The Green Slab! The two hundred and second edition, o
+011 north      In the middle of the Maul, the paperboy loudly exclaims: The Green Slab! The two hundred and second edition, o
+012 east       -*-*- The land is lit up by the eerie light of the first quarter moon
+013 northeast  -*-*- The land is lit up by the eerie light of the first quarter moon
+014 west       -*-*- The land is lit up by the eerie light of the first quarter moon
+015 northeast  You move onto the Plaza of Broken Moons
+016 northeast  You move onto the Plaza of Broken Moons
+017 northeast  You move onto the Plaza of Broken Moons
+018 south      A yellow glow spreads out from your middle to envelop you
+019 southwest  &-* The land is lit up by the eerie light of the first quarter moon
+020 southwest  &-* The land is lit up by the eerie light of the first quarter moon
+021 east       &-* The land is lit up by the eerie light of the first quarter moon
+022 northeast  &-* The land is lit up by the eerie light of the first quarter moon
+023 north      &-* The land is lit up by the eerie light of the first quarter moon
+024 east       &-* The land is lit up by the eerie light of the first quarter moon
+025 south      &-* The land is lit up by the eerie light of the first quarter moon
+026 south      *-*-&-*- The land is lit up by the eerie light of the first quarter moon
+027 southeast  *-*-&-*- The land is lit up by the eerie light of the first quarter moon
+028 north      *-*-&-*- The land is lit up by the eerie light of the first quarter moon
+029 north      &-* The land is lit up by the eerie light of the first quarter moon
+030 north      &- The land is lit up by the eerie light of the first quarter moon
+031 northwest  &-& The land is lit up by the eerie light of the first quarter moon
+032 north      &-& The land is lit up by the eerie light of the first quarter moon
+033 north      *-*-&+ The land is lit up by the eerie light of the first quarter moon
+034 north      *-*-&+ The land is lit up by the eerie light of the first quarter moon
+035 northeast  On the northwest portion of The Cham, the fat woman says: My eldest daughter keeps talking about getting marri
+036 west       You sheathe the cutlass in the cutlass scabbard
+037 north      You sheathe the cutlass in the cutlass scabbard
+038 east       You sheathe the cutlass in the cutlass scabbard
+039 east       You move across the uneven cobbles to another part of Sator Square
+040 east       You move across the uneven cobbles to another part of Sator Square
+041 north      You move across the uneven cobbles to another part of Sator Square
+042 northeast  You sheathe the cutlass in the cutlass scabbard
+043 east       You sheathe the cutlass in the cutlass scabbard
+044 east       You sheathe the cutlass in the cutlass scabbard
+045 east       You sheathe the cutlass in the cutlass scabbard
+046 east       You sheathe the cutlass in the cutlass scabbard
+047 east       You sheathe the cutlass in the cutlass scabbard
+048 northeast  You sheathe the cutlass in the cutlass scabbard
+049 east       -*- The land is lit up by the eerie light of the first quarter moon
+050 north      -*- The land is lit up by the eerie light of the first quarter moon
+051 east       -*- The land is lit up by the eerie light of the first quarter moon
+052 east       -*- The land is lit up by the eerie light of the first quarter moon
+053 east       \+ | The land is lit up by the eerie light of the first quarter moon
+054 east       \+ | The land is lit up by the eerie light of the first quarter moon
+055 south      \+ | The land is lit up by the eerie light of the first quarter moon
+056 south      \+ | The land is lit up by the eerie light of the first quarter moon
+057 south      \+ | The land is lit up by the eerie light of the first quarter moon
+058 west       \+ | The land is lit up by the eerie light of the first quarter moon
+059 west       *-*-*-*-* The land is lit up by the eerie light of the first quarter moon
+060 northwest  *-*-*-*-* The land is lit up by the eerie light of the first quarter moon
+061 east       *-*-*-*-* The land is lit up by the eerie light of the first quarter moon
+062 east       *-*-*-*-* The land is lit up by the eerie light of the first quarter moon
+063 north      *-*-*-*-* The land is lit up by the eerie light of the first quarter moon
+064 west       *-*-*-*-* The land is lit up by the eerie light of the first quarter moon
+065 west       *-*-*-*-* The land is lit up by the eerie light of the first quarter moon
+066 northwest  @-*-$- The land is lit up by the eerie light of the first quarter moon
+067 east       @-*-$- The land is lit up by the eerie light of the first quarter moon
+068 south      \+ The land is lit up by the eerie light of the first quarter moon
+069 east       \+ The land is lit up by the eerie light of the first quarter moon
+070 east       The rotund wizard is weaker than you
+071 east       You sheathe the cutlass in the cutlass scabbard
+072 north      You sheathe the cutlass in the cutlass scabbard
+073 west       You sheathe the cutlass in the cutlass scabbard
+074 west       You sheathe the cutlass in the cutlass scabbard
+075 west       You sheathe the cutlass in the cutlass scabbard
+076 west       You sheathe the cutlass in the cutlass scabbard
+077 south      You sheathe the cutlass in the cutlass scabbard
+078 west       You sheathe the cutlass in the cutlass scabbard
+079 southwest  You sheathe the cutlass in the cutlass scabbard
+080 west       You sheathe the cutlass in the cutlass scabbard
+081 west       You draw a Klatchian steel club from a belt loop into your right hand
+082 west       You draw a Klatchian steel club from a belt loop into your right hand
+083 west       You draw a Klatchian steel club from a belt loop into your right hand
+084 west       You draw a Klatchian steel club from a belt loop into your right hand
+085 southwest  You draw a Klatchian steel club from a belt loop into your right hand
+086 south      You draw a Klatchian steel club from a belt loop into your right hand
+087 north      You draw a Klatchian steel club from a belt loop into your right hand
+088 west       You draw a Klatchian steel club from a belt loop into your right hand
+089 west       You draw a Klatchian steel club from a belt loop into your right hand
+090 west       You sheathe the cutlass in the cutlass scabbard
+091 west       You sheathe the cutlass in the cutlass scabbard
+092 south      You sheathe the cutlass in the cutlass scabbard
+093 east       You move across the uneven cobbles to another part of Sator Square
+094 east       You move across the uneven cobbles to another part of Sator Square
+095 east       You move across the uneven cobbles to another part of Sator Square
+096 southwest  You move across the uneven cobbles to another part of Sator Square
+097 west       You move across the uneven cobbles to another part of Sator Square
+098 south      The noise of Sator market falls behind you as you leave the square
+099 south      *-*-*+ The land is lit up by the eerie light of the first quarter moon
+100 south      &-& The land is lit up by the eerie light of the first quarter moon
+101 south      The tall woman exclaims: Well, do hear tell that Pinkfish said 'Chickens look good under ultra violet light
+102 south      &-& The land is lit up by the eerie light of the first quarter moon
+103 south      &-& The land is lit up by the eerie light of the first quarter moon
+104 south      &-&-&-*- The land is lit up by the eerie light of the first quarter moon
+105 south      You sheathe the cutlass in the cutlass scabbard
+106 east       &-*-&- The land is lit up by the eerie light of the first quarter moon
+107 north      &-*-&- The land is lit up by the eerie light of the first quarter moon
+108 north      &-& The land is lit up by the eerie light of the first quarter moon
+109 east       &-& The land is lit up by the eerie light of the first quarter moon
+110 east       &-& The land is lit up by the eerie light of the first quarter moon
+111 northeast  &-& The land is lit up by the eerie light of the first quarter moon
+112 east       &-& The land is lit up by the eerie light of the first quarter moon
+113 northeast  &-& The land is lit up by the eerie light of the first quarter moon
+114 northeast  &-& The land is lit up by the eerie light of the first quarter moon
+115 east       &-& The land is lit up by the eerie light of the first quarter moon
+116 east       &-& The land is lit up by the eerie light of the first quarter moon
+117 east       &-& The land is lit up by the eerie light of the first quarter moon
+118 northeast  &-& The land is lit up by the eerie light of the first quarter moon
+119 east       &-& The land is lit up by the eerie light of the first quarter moon
+120 east       &-& The land is lit up by the eerie light of the first quarter moon
+121 south      &-& The land is lit up by the eerie light of the first quarter moon
+122 west       &-& The land is lit up by the eerie light of the first quarter moon
+123 southwest  &-& The land is lit up by the eerie light of the first quarter moon
+124 south      &-& The land is lit up by the eerie light of the first quarter moon
+125 southwest  &-& The land is lit up by the eerie light of the first quarter moon
+126 south      &-& The land is lit up by the eerie light of the first quarter moon
+127 southwest  &-& The land is lit up by the eerie light of the first quarter moon
+128 southwest  &-& The land is lit up by the eerie light of the first quarter moon
+129 southwest  &-& The land is lit up by the eerie light of the first quarter moon
+130 southeast  &-& The land is lit up by the eerie light of the first quarter moon
+131 northeast  &-& The land is lit up by the eerie light of the first quarter moon
+132 east       &-& The land is lit up by the eerie light of the first quarter moon
+133 northeast  &-& The land is lit up by the eerie light of the first quarter moon
+134 north      &-& The land is lit up by the eerie light of the first quarter moon
+135 south      | + / The land is lit up by the eerie light of the first quarter moon
+136 east       | + / The land is lit up by the eerie light of the first quarter moon
+137 east       | + / The land is lit up by the eerie light of the first quarter moon
+138 northeast  | + / The land is lit up by the eerie light of the first quarter moon
+139 east       | + / The land is lit up by the eerie light of the first quarter moon
+140 south      | + / The land is lit up by the eerie light of the first quarter moon
+141 south      | + / The land is lit up by the eerie light of the first quarter moon
+142 south      | + / The land is lit up by the eerie light of the first quarter moon
+143 south      | + / The land is lit up by the eerie light of the first quarter moon
+144 south      | + / The land is lit up by the eerie light of the first quarter moon
+145 south      | + / The land is lit up by the eerie light of the first quarter moon
+146 south      | + / The land is lit up by the eerie light of the first quarter moon
+147 south      | + / The land is lit up by the eerie light of the first quarter moon
+148 south      | + / The land is lit up by the eerie light of the first quarter moon
+149 south      | + / The land is lit up by the eerie light of the first quarter moon
+150 south      | + / The land is lit up by the eerie light of the first quarter moon
+151 south      | + / The land is lit up by the eerie light of the first quarter moon
+152 south      | + / The land is lit up by the eerie light of the first quarter moon
+153 south      | + / The land is lit up by the eerie light of the first quarter moon
+154 northeast  | + / The land is lit up by the eerie light of the first quarter moon
+155 north      | + / The land is lit up by the eerie light of the first quarter moon
+156 northeast  | + / The land is lit up by the eerie light of the first quarter moon
+157 north      | + / The land is lit up by the eerie light of the first quarter moon
+158 northeast  | + / The land is lit up by the eerie light of the first quarter moon
+159 north      | + / The land is lit up by the eerie light of the first quarter moon
+160 north      | + / The land is lit up by the eerie light of the first quarter moon
+161 northeast  | + / The land is lit up by the eerie light of the first quarter moon
+162 north      | + / The land is lit up by the eerie light of the first quarter moon
+163 northeast  | + / The land is lit up by the eerie light of the first quarter moon
+164 north      | + / The land is lit up by the eerie light of the first quarter moon
+165 northeast  | + / The land is lit up by the eerie light of the first quarter moon
+166 north      | + / The land is lit up by the eerie light of the first quarter moon
+167 north      | + / The land is lit up by the eerie light of the first quarter moon
+168 northeast  | + / The land is lit up by the eerie light of the first quarter moon
+169 north      | + / The land is lit up by the eerie light of the first quarter moon
+170 north      | + / The land is lit up by the eerie light of the first quarter moon
+171 north      | + / The land is lit up by the eerie light of the first quarter moon
+172 north      | + / The land is lit up by the eerie light of the first quarter moon
+173 northeast  | + / The land is lit up by the eerie light of the first quarter moon
+174 north      | + / The land is lit up by the eerie light of the first quarter moon
+175 north      | + / The land is lit up by the eerie light of the first quarter moon
+176 north      | + / The land is lit up by the eerie light of the first quarter moon
+177 west       | + / The land is lit up by the eerie light of the first quarter moon
+178 west       | + / The land is lit up by the eerie light of the first quarter moon
+179 west       | + / The land is lit up by the eerie light of the first quarter moon
+180 west       | + / The land is lit up by the eerie light of the first quarter moon
+181 west       | + / The land is lit up by the eerie light of the first quarter moon
+182 southwest  The sun rises above the turnwise horizon and greets you for a new day
+183 south      The sun rises above the turnwise horizon and greets you for a new day
+184 southwest  The sun rises above the turnwise horizon and greets you for a new day
+185 west       The sun rises above the turnwise horizon and greets you for a new day
+186 west       The sun rises above the turnwise horizon and greets you for a new day
+187 west       The sun rises above the turnwise horizon and greets you for a new day
+188 south      The sun rises above the turnwise horizon and greets you for a new day
+189 south      -*- Euphrasy Street continues to the north and continues to the south
+190 south      -*- Euphrasy Street continues to the north and continues to the south
+191 south      You draw a Klatchian steel club from a belt loop into your right hand
+192 south      You draw a Klatchian steel club from a belt loop into your right hand
+193 south      You draw a Klatchian steel club from a belt loop into your right hand
+194 east       You draw a Klatchian steel club from a belt loop into your right hand
+195 southwest  You draw a Klatchian steel club from a belt loop into your right hand
+196 west       You draw a Klatchian steel club from a belt loop into your right hand
+197 west       You draw a Klatchian steel club from a belt loop into your right hand
+198 north      You draw a Klatchian steel club from a belt loop into your right hand
+199 south      You get a foil from a pocket in a large backpack
+200 southwest  You get a foil from a pocket in a large backpack
+201 west       You get a foil from a pocket in a large backpack
+202 southwest  You get a foil from a pocket in a large backpack
+203 northwest  You get a foil from a pocket in a large backpack
+204 southwest  You get a foil from a pocket in a large backpack
+205 west       You get a foil from a pocket in a large backpack
+206 southwest  You get a foil from a pocket in a large backpack
+207 south      You get a foil from a pocket in a large backpack
+208 south      You get a foil from a pocket in a large backpack
+209 south      * Esoteric Street continues to the north and continues to the south
+210 south      * Esoteric Street continues to the north and continues to the south
+211 southwest  * Esoteric Street continues to the north and continues to the south
+212 west       * Esoteric Street continues to the north and continues to the south
+213 west       * Esoteric Street continues to the north and continues to the south
+214 northwest  You sheathe the cutlass in the cutlass scabbard
+215 west       You sheathe the cutlass in the cutlass scabbard
+216 northwest  You sheathe the cutlass in the cutlass scabbard
+217 northwest  You sheathe the cutlass in the cutlass scabbard
+218 southwest  & The Street of Small Gods is one of the busier thoroughfares through / Morpork, crossing through Upper Broadw
+219 south      & The Street of Small Gods is one of the busier thoroughfares through / Morpork, crossing through Upper Broadw
+220 southwest  & The Street of Small Gods is one of the busier thoroughfares through / Morpork, crossing through Upper Broadw
+221 southwest  & This is the Street of Small Gods just southwest of its junction \ / with Upper Broadway
+222 west       & This is the Street of Small Gods just southwest of its junction \ / with Upper Broadway
+223 west       \ / This is the Street of Small Gods which continues to the east and @-$-* the southwest
+224 southwest  Cut-Me-Own-Throat Dibbler leaves southwest
+225 west       You sheathe the cutlass in the cutlass scabbard
+226 west       You sheathe the cutlass in the cutlass scabbard
+227 southwest  You sheathe the cutlass in the cutlass scabbard
+228 west       *- This part of the Street of Small Gods leads between two temples: a + |/ large, friendly one to the north, a
+229 west       *- This part of the Street of Small Gods leads between two temples: a + |/ large, friendly one to the north, a
+230 west       | | + This is a part of the Street of Small Gods which continues to the &-$-@-$-*- east and west
+231 west       | | + This is a part of the Street of Small Gods which continues to the &-$-@-*-*- east and west
+232 west       | | + This is a part of the Street of Small Gods which continues to the &-$-@-*-*- east and west
+233 south      & The Street of Bookkeepers is the traditional home of Ankh-Morpork's | thriving business and banking communit
+234 south      & The Street of Bookkeepers is the traditional home of Ankh-Morpork's | thriving business and banking communit
+235 southwest  You sheathe the cutlass in the cutlass scabbard
+236 southwest  You sheathe the cutlass in the cutlass scabbard
+237 south      -*- This section of the Street of Bookkeepers is dominated by the / marble facade of the Guild of Bankers, Acc
+238 southwest  | This is the southernmost point on the Street of Bookkeepers, -* directly north of where it joins the Street 
+239 south      You draw a Klatchian steel club from a belt loop into your right hand
+240 east       You draw a Klatchian steel club from a belt loop into your right hand
+241 east       You draw a Klatchian steel club from a belt loop into your right hand
+242 east       You get a gold ring from The Street of Cunning Artificers
+243 east       You get a gold ring from The Street of Cunning Artificers
+244 east       You get a gold ring from The Street of Cunning Artificers
+245 northeast  You get a gold ring from The Street of Cunning Artificers
+246 east       You get a gold ring from The Street of Cunning Artificers
+247 east       You get a gold ring from The Street of Cunning Artificers
+248 northeast  You draw a Klatchian steel club from a belt loop into your right hand
+249 east       You draw a Klatchian steel club from a belt loop into your right hand
+250 northeast  You sheathe the cutlass in the cutlass scabbard
+251 east       You sheathe the cutlass in the cutlass scabbard
+252 northeast  You sheathe the cutlass in the cutlass scabbard
+253 east       You sheathe the cutlass in the cutlass scabbard
+254 northeast  You sheathe the cutlass in the cutlass scabbard
+255 northeast  You sheathe the cutlass in the cutlass scabbard
+256 east       You sheathe the cutlass in the cutlass scabbard
+257 northeast  You sheathe the cutlass in the cutlass scabbard
+258 southeast  You sheathe the cutlass in the cutlass scabbard
+259 northeast  You sheathe the cutlass in the cutlass scabbard
+260 northeast  You sheathe the cutlass in the cutlass scabbard
+261 southeast  You sheathe the cutlass in the cutlass scabbard
+262 southeast  You sheathe the cutlass in the cutlass scabbard
+263 southeast  You sheathe the cutlass in the cutlass scabbard
+264 south      You sheathe the cutlass in the cutlass scabbard
+265 south      You sheathe the cutlass in the cutlass scabbard
+266 east       You sheathe the cutlass in the cutlass scabbard
+267 northeast  You sheathe the cutlass in the cutlass scabbard
+268 north      You sheathe the cutlass in the cutlass scabbard
+269 northwest  You sheathe the cutlass in the cutlass scabbard
+270 northwest  You sheathe the cutlass in the cutlass scabbard
+271 south      You draw a Klatchian steel club from a belt loop into your right hand
+272 north      You are unburdened (29%) by: Wearing : a pair of leather gloves, a sturdy brown rain cloak, a metal helm and a
+273 northeast  You are unburdened (29%) by: Wearing : a pair of leather gloves, a sturdy brown rain cloak, a metal helm and a
+274 east       You are unburdened (29%) by: Wearing : a pair of leather gloves, a sturdy brown rain cloak, a metal helm and a
+275 east       You are unburdened (29%) by: Wearing : a pair of leather gloves, a sturdy brown rain cloak, a metal helm and a
+276 north      + | This is the northwest corner of Dolly Sisters, which spreads out to @-*- the south and east, allowing full
+277 east       The boring troll child says: In the woods there is a singing lemon
+278 south      & The southeastern side of Dolly Sisters allows you access to the + | rest of this busy and exciting area to t
+279 southeast  &- Lobbin Clout continues to the south and crosses over Dolly Sisters |\| to the northwest
+280 south      &- Lobbin Clout continues to the south and crosses over Dolly Sisters |\| to the northwest
+281 south      &- Lobbin Clout continues to the south and crosses over Dolly Sisters |\| to the northwest
+282 south      &- Lobbin Clout continues to the south and crosses over Dolly Sisters |\| to the northwest
+283 south      Cannot find any living thing matching "beggar"
+284 southeast  Cannot find any living thing matching "beggar"
+285 southeast  Cannot find any living thing matching "beggar"
+286 south      Cannot find any living thing matching "beggar"
+287 southwest  Cannot find any living thing matching "beggar"
+288 southwest  Cannot find any living thing matching "beggar"
+289 southwest  Cannot find any living thing matching "beggar"
+290 southwest  Cannot find any living thing matching "beggar"
+291 southwest  Cannot find any living thing matching "beggar"
+292 southwest  Cannot find any living thing matching "beggar"
+293 west       Cannot find any living thing matching "beggar"
+294 southwest  Cannot find any living thing matching "beggar"
+295 southwest  Cannot find any living thing matching "beggar"
+296 southwest  Cannot find any living thing matching "beggar"
+297 west       Cannot find any living thing matching "beggar"
+298 southwest  Cannot find any living thing matching "beggar"
+299 west       Cannot find any living thing matching "beggar"
+300 southwest  Cannot find any living thing matching "beggar"
+301 west       Cannot find any living thing matching "beggar"
+302 west       Cannot find any living thing matching "beggar"
+303 southwest  Cannot find any living thing matching "beggar"
+304 west       Cannot find any living thing matching "beggar"
+305 west       Cannot find any living thing matching "beggar"
+306 west       Cannot find any living thing matching "beggar"
+307 west       Cannot find any living thing matching "beggar"
+308 southwest  Cannot find any living thing matching "beggar"
+309 west       *- Endless Street continues to the west and curves northeast to the / /+ east
+310 west       You put the pair of high quality leather boots in a pocket in the large backpack
+311 west       You put the pair of high quality leather boots in a pocket in the large backpack
+312 west       You draw a Klatchian steel club from a belt loop into your right hand
+313 west       You draw a Klatchian steel club from a belt loop into your right hand
+314 southwest  You draw a Klatchian steel club from a belt loop into your right hand
+315 west       You draw a Klatchian steel club from a belt loop into your right hand
+316 west       You draw a Klatchian steel club from a belt loop into your right hand
+317 west       You draw a Klatchian steel club from a belt loop into your right hand
+318 west       You draw a Klatchian steel club from a belt loop into your right hand
+319 west       You draw a Klatchian steel club from a belt loop into your right hand
+320 north      You draw a Klatchian steel club from a belt loop into your right hand
+321 north      You draw a Klatchian steel club from a belt loop into your right hand
+322 north      You draw a Klatchian steel club from a belt loop into your right hand
+323 north      You draw a Klatchian steel club from a belt loop into your right hand
+324 north      &- This is Short Street, not very far from where it reaches its south | end at Endless Street and the Widdersh
+325 north      &- This is Short Street, not very far from where it reaches its south | end at Endless Street and the Widdersh
+326 north      Cannot find any living thing matching "beggar"
+327 north      & Just north of here, busy Short Street meets Ettercap Street going | westwards and Merchants Street to the ea
+328 north      & Just north of here, busy Short Street meets Ettercap Street going | westwards and Merchants Street to the ea
+329 west       | This is the end of Ettercap Street, because just to the east it &-*-@-$-*- junctions into Short Street
+330 west       | This is the end of Ettercap Street, because just to the east it &-*-@-$-*- junctions into Short Street
+331 west       | This is the end of Ettercap Street, because just to the east it &-*-@-$-*- junctions into Short Street
+332 west       You draw a Klatchian steel club from a belt loop into your right hand
+333 northwest  You draw a Klatchian steel club from a belt loop into your right hand
+334 northwest  You draw a Klatchian steel club from a belt loop into your right hand
+335 northwest  The basement door is locked
+336 northwest  The basement door is locked
+337 northwest  The basement door is locked
+338 northwest  You sheathe the cutlass in the cutlass scabbard
+339 west       You sheathe the cutlass in the cutlass scabbard
+340 northwest  You sheathe the cutlass in the cutlass scabbard
+341 west       You sheathe the cutlass in the cutlass scabbard
+342 north      You sheathe the cutlass in the cutlass scabbard
+343 west       -* This is the northwest corner of a small busy market known as the \ | Goose Gate that opens up to the south 
+344 south      -* This is the northwest corner of a small busy market known as the \ | Goose Gate that opens up to the south 
+345 south      &-&- Just off to the north is the corner of Goose Gate and Kicklebury |x| Street
+346 southwest  &-&- Just off to the north is the corner of Goose Gate and Kicklebury |x| Street
+347 south      &-&- Just off to the north is the corner of Goose Gate and Kicklebury |x| Street
+348 southwest  &-&- Just off to the north is the corner of Goose Gate and Kicklebury |x| Street
+349 southwest  &-&- Just off to the north is the corner of Goose Gate and Kicklebury |x| Street
+350 south      &-&- Just off to the north is the corner of Goose Gate and Kicklebury |x| Street
+351 southwest  &-&- Just off to the north is the corner of Goose Gate and Kicklebury |x| Street
+352 south      Cannot find any living thing matching "brat"
+353 southwest  Cannot find any living thing matching "brat"
+354 west       The north door is locked
+355 west       The north door is locked
+356 northwest  The north door is locked
+357 northwest  The north door is locked
+358 west       The north door is locked
+359 northwest  * Tenth Egg Street runs straight to the northwest and curves east to \ the southeast
+360 northwest  * Tenth Egg Street runs straight to the northwest and curves east to \ the southeast
+361 northwest  * Tenth Egg Street runs straight to the northwest and curves east to \ the southeast
+362 northwest  * Tenth Egg Street runs straight to the northwest and curves east to \ the southeast
+363 northwest  * Tenth Egg Street runs straight to the northwest and curves east to \ the southeast
+364 west       * Tenth Egg Street runs straight to the northwest and curves east to \ the southeast
+365 northeast  * Tenth Egg Street runs straight to the northwest and curves east to \ the southeast
+366 west       Cannot find any living thing matching "papergirl"
+367 east       Cannot find any living thing matching "papergirl"
+368 northeast  Cannot find any living thing matching "papergirl"
+369 east       Cannot find any living thing matching "papergirl"
+370 east       You put the pair of worn cotton trousers in a pocket in the large backpack
+371 east       You draw a Klatchian steel club from a belt loop into your right hand
+372 northeast  You draw a Klatchian steel club from a belt loop into your right hand
+373 northeast  You sheathe the cutlass in the cutlass scabbard
+374 east       You sheathe the cutlass in the cutlass scabbard
+375 northeast  You sheathe the cutlass in the cutlass scabbard
+376 north      You sheathe the cutlass in the cutlass scabbard
+377 northeast  You sheathe the cutlass in the cutlass scabbard
+378 northwest  You sheathe the cutlass in the cutlass scabbard
+379 northwest  You sheathe the cutlass in the cutlass scabbard
+380 northwest  You sheathe the cutlass in the cutlass scabbard
+381 northwest  You sheathe the cutlass in the cutlass scabbard
+382 northwest  You sheathe the cutlass in the cutlass scabbard
+383 north      You sheathe the cutlass in the cutlass scabbard
+384 northwest  You sheathe the cutlass in the cutlass scabbard
+385 northwest  You sheathe the cutlass in the cutlass scabbard
+386 northwest  You sheathe the cutlass in the cutlass scabbard
+387 west       +/ This part of Elm Street is approximately halfway between Sticken *-$-@-$-* Place and Treacle Mine Road
+388 west       +/ This part of Elm Street is approximately halfway between Sticken *-$-@-$-* Place and Treacle Mine Road
+389 west       You draw a Klatchian steel club from a belt loop into your right hand
+390 west       You draw a Klatchian steel club from a belt loop into your right hand
+391 west       You draw a Klatchian steel club from a belt loop into your right hand
+392 west       You draw a Klatchian steel club from a belt loop into your right hand
+393 west       You kick yourself beggar
+394 north      You kick yourself beggar
+395 south      You kick yourself beggar
+396 west       The paperboy loudly exclaims: The Green Slab! More gossip than the AM Daily! /| | + Elm Street continues here
+397 west       The paperboy loudly exclaims: The Green Slab! More gossip than the AM Daily! /| | + Elm Street continues here
+398 west       The paperboy loudly exclaims: The Green Slab! More gossip than the AM Daily! /| | + Elm Street continues here
+399 west       & The facade, if you'd want to flatter the front of the Cattle Market \ by calling it that, of the immense bui
+400 south      & The facade, if you'd want to flatter the front of the Cattle Market \ by calling it that, of the immense bui
+401 east       * You are at the southeast part of Sticken Place, an extremely busy |/ / intersection, where traders of all ki
+402 southeast  &- Quarry Lane is home to a large part of Ankh-Morpork's troll |\| population
+403 southeast  &- Quarry Lane is home to a large part of Ankh-Morpork's troll |\| population
+404 southeast  &- Quarry Lane is home to a large part of Ankh-Morpork's troll |\| population
+405 southeast  &- Quarry Lane is home to a large part of Ankh-Morpork's troll |\| population
+406 southeast  &- Quarry Lane is home to a large part of Ankh-Morpork's troll |\| population
+407 east       &- Quarry Lane is home to a large part of Ankh-Morpork's troll |\| population
+408 southeast  &- Quarry Lane is home to a large part of Ankh-Morpork's troll |\| population
+409 east       &- Quarry Lane is home to a large part of Ankh-Morpork's troll |\| population
+410 east       &- Quarry Lane is home to a large part of Ankh-Morpork's troll |\| population
+411 southeast  &- Quarry Lane is home to a large part of Ankh-Morpork's troll |\| population
+412 east       You sheathe the cutlass in the cutlass scabbard
+413 east       You sheathe the cutlass in the cutlass scabbard
+414 east       / This is a somewhat busy section of Quarry Lane
+415 east       / This is a somewhat busy section of Quarry Lane
+416 east       / This is a somewhat busy section of Quarry Lane
+417 southeast  / This is a somewhat busy section of Quarry Lane
+418 east       / This is a somewhat busy section of Quarry Lane
+419 southeast  Quarry Lane bends southeast, then east, then east into Five Ways
+420 east       Quarry Lane bends southeast, then east, then east into Five Ways
+421 east       Quarry Lane bends southeast, then east, then east into Five Ways
+422 southwest  / This is a somewhat busy section of Quarry Lane
+423 west       / This is a somewhat busy section of Quarry Lane
+424 west       / This is a somewhat busy section of Quarry Lane
+425 southwest  / This is a somewhat busy section of Quarry Lane
+426 west       *- The Hippo curves northeast to the east and runs straight to the / southwest
+427 southwest  You sheathe the cutlass in the cutlass scabbard
+428 southwest  You sheathe the cutlass in the cutlass scabbard
+429 south      * Losing Street curves southwest to the west
+430 west       * Losing Street curves southwest to the west
+431 southwest  * *- The northeast corner of Parsnip Place is pretty quiet
+432 west       -* *- Parsnip Place is a relatively safe oasis in Morpork
+433 northwest  / Whopping Street curves northwest to the west
+434 west       / Whopping Street curves northwest to the west
+435 northwest  / Whopping Street curves northwest to the west
+436 northwest  / Whopping Street curves northwest to the west
+437 northwest  / Whopping Street curves northwest to the west
+438 west       You draw a Klatchian steel club from a belt loop into your right hand
+439 northwest  You draw a Klatchian steel club from a belt loop into your right hand
+440 northwest  You draw a Klatchian steel club from a belt loop into your right hand
+441 north      Cannot find any living thing matching "dog"
+442 northwest  Cannot find any living thing matching "dog"
+443 northwest  Cannot find any living thing matching "dog"
+444 northwest  You sheathe the cutlass in the cutlass scabbard
+445 north      You sheathe the cutlass in the cutlass scabbard
+446 northwest  You sheathe the cutlass in the cutlass scabbard
+447 northwest  You sheathe the cutlass in the cutlass scabbard
+448 northwest  You sheathe the cutlass in the cutlass scabbard
+449 north      & From here, three streets head off in different directions
+450 southwest  | Being the main route from outside the city to the Cattle Market, it -$- quickly becomes apparent how Pigsty 
+451 southwest  | Being the main route from outside the city to the Cattle Market, it -$- quickly becomes apparent how Pigsty 
+452 southwest  * All the action is definitely happening to the northeast of here
+453 east       You draw a Klatchian steel club from a belt loop into your right hand
+454 west       * All the action is definitely happening to the northeast of here
+455 northeast  * All the action is definitely happening to the northeast of here
+456 southeast  * All the action is definitely happening to the northeast of here
+457 south      You sheathe the cutlass in the cutlass scabbard
+458 southeast  You sheathe the cutlass in the cutlass scabbard
+459 east       | + Northside of Cheesemongers Yard
+460 southwest  | + Northside of Cheesemongers Yard
+461 east       | + Northside of Cheesemongers Yard
+462 east       | | + | The eastern side of Cheesemongers Yard
+463 south      &-& ^ & The southeastern side of Cheesemongers Yard
+464 west       &-& ^ & The southeastern side of Cheesemongers Yard
+465 south      -&-&-& The south side of Cheesemongers Yard
+466 south      -&-&-& The south side of Cheesemongers Yard
+467 northwest  -&-&-& The south side of Cheesemongers Yard
+468 north      -&-&-& The south side of Cheesemongers Yard
+469 northeast  * ^ This is the centre of Cheesemongers Yard
+470 east       | | + | The eastern side of Cheesemongers Yard
+471 northeast  | | + | The eastern side of Cheesemongers Yard
+472 southwest  | | + | The eastern side of Cheesemongers Yard
+473 south      | | + | The eastern side of Cheesemongers Yard
+474 west       &-& ^ & The Centre of Cheesemongers Yard
+475 south      -&-&-& The south side of Cheesemongers Yard
+476 south      -&-&-&- The far south of Cheesemongers Yard
+477 southwest  \| Alguinna Alley is a tight, dingy little alley, widening into $-^+ Cheesemongers Yard to the northeast and c
+478 south      \| Alguinna Alley is a tight, dingy little alley, widening into $-^+ Cheesemongers Yard to the northeast and c
+479 southwest  \| Alguinna Alley is a tight, dingy little alley, widening into $-^+ Cheesemongers Yard to the northeast and c
+480 southeast  \| Alguinna Alley is a tight, dingy little alley, widening into $-^+ Cheesemongers Yard to the northeast and c
+481 southeast  Cannot find any living thing matching "dog"
+482 southeast  Cannot find any living thing matching "dog"
+483 southeast  Cannot find any living thing matching "dog"
+484 southeast  You draw a Klatchian steel club from a belt loop into your right hand
+485 southeast  You draw a Klatchian steel club from a belt loop into your right hand
+486 east       You draw a Klatchian steel club from a belt loop into your right hand
+487 southeast  You draw a Klatchian steel club from a belt loop into your right hand
+488 southeast  You draw a Klatchian steel club from a belt loop into your right hand
+489 southeast  & This seems to be a parking area for many of the city's night-soil +\ / carts
+490 east       & This seems to be a parking area for many of the city's night-soil +\ / carts
+491 southeast  & This seems to be a parking area for many of the city's night-soil +\ / carts
+492 east       You draw a Klatchian steel club from a belt loop into your right hand
+493 southeast  You draw a Klatchian steel club from a belt loop into your right hand
+494 east       You draw a Klatchian steel club from a belt loop into your right hand
+495 southeast  You sheathe the cutlass in the cutlass scabbard
+496 east       You sheathe the cutlass in the cutlass scabbard
+497 east       You sheathe the cutlass in the cutlass scabbard
+498 southeast  You draw a Klatchian steel club from a belt loop into your right hand
+499 east       You draw a Klatchian steel club from a belt loop into your right hand
+500 southeast  -* This is the heart of the Ankh-Morpork brickmaking district
+501 east       -* This is the heart of the Ankh-Morpork brickmaking district
+502 east       -* This is the heart of the Ankh-Morpork brickmaking district
+503 southeast  -* This is the heart of the Ankh-Morpork brickmaking district
+504 north      You sheathe the cutlass in the cutlass scabbard
+505 northeast  You sheathe the cutlass in the cutlass scabbard
+506 northeast  You sheathe the cutlass in the cutlass scabbard
+507 north      You draw a Klatchian steel club from a belt loop into your right hand
+508 northeast  You draw a Klatchian steel club from a belt loop into your right hand
+509 north      You draw a Klatchian steel club from a belt loop into your right hand
+510 northeast  You draw a Klatchian steel club from a belt loop into your right hand
+511 north      You draw a Klatchian steel club from a belt loop into your right hand
+512 northeast  You draw a Klatchian steel club from a belt loop into your right hand
+513 northeast  You draw a Klatchian steel club from a belt loop into your right hand
+514 north      You draw a Klatchian steel club from a belt loop into your right hand
+515 northeast  You draw a Klatchian steel club from a belt loop into your right hand
+516 north      You draw a Klatchian steel club from a belt loop into your right hand
+517 north      -* This is the northwest corner of a small busy market known as the \ | Goose Gate that opens up to the south 
+518 southeast  You sheathe the cutlass in the cutlass scabbard
+519 north      Cannot find any living thing matching "crier"
+520 north      | Just off to the south is the corner of Goose Gate and Kicklebury $ Street
+521 northeast  | Just off to the south is the corner of Goose Gate and Kicklebury $ Street
+522 north      You sheathe the cutlass in the cutlass scabbard
+523 northeast  You sheathe the cutlass in the cutlass scabbard
+524 north      You sheathe the cutlass in the cutlass scabbard
+525 northwest  You sheathe the cutlass in the cutlass scabbard
+526 west       You draw a Klatchian steel club from a belt loop into your right hand
+527 west       You draw a Klatchian steel club from a belt loop into your right hand
+528 northwest  You draw a Klatchian steel club from a belt loop into your right hand
+529 northeast  You sheathe the cutlass in the cutlass scabbard
+530 east       You draw a Klatchian steel club from a belt loop into your right hand
+531 northeast  You draw a Klatchian steel club from a belt loop into your right hand
+532 north      You draw a Klatchian steel club from a belt loop into your right hand
+533 northwest  You draw a Klatchian steel club from a belt loop into your right hand
+534 west       |/ / You are outside Keeble's Job Shop on Cheap Street
+535 west       |/ / You are outside Keeble's Job Shop on Cheap Street
+536 north      @ Ankh-Morpork is full of opportunists; J
+537 south      @ Ankh-Morpork is full of opportunists; J
+538 northeast  You draw a Klatchian steel club from a belt loop into your right hand
+539 east       You draw a Klatchian steel club from a belt loop into your right hand
+540 northeast  You draw a Klatchian steel club from a belt loop into your right hand
+541 northeast  You draw a Klatchian steel club from a belt loop into your right hand
+542 northeast  *- Mincing Street continues to the northeast and runs straight to the / southwest
+543 east       *- Mincing Street continues to the northeast and runs straight to the / southwest
+544 northwest  *- Mincing Street continues to the northeast and runs straight to the / southwest
+545 west       You draw a Klatchian steel club from a belt loop into your right hand
+546 northwest  You draw a Klatchian steel club from a belt loop into your right hand
+547 west       You draw a Klatchian steel club from a belt loop into your right hand
+548 northwest  You draw a Klatchian steel club from a belt loop into your right hand
+549 northwest  You draw a Klatchian steel club from a belt loop into your right hand
+550 northwest  / The strange thing about Cable Street is that all of the buildings & seem to have been built (or have been ad
+551 west       / The strange thing about Cable Street is that all of the buildings & seem to have been built (or have been ad
+552 northwest  & This section of Cable Street would appear to be the location of |\ / Gimlet's Hole Food Delicatessen, a brea
+553 northwest  A loaf of ballistic dwarf bread whirs past and embeds itself in a wall
+554 northeast  A loaf of ballistic dwarf bread whirs past and embeds itself in a wall
+555 north      &- This is an undistinguished part of Treacle Mine Road
+556 north      & This is Treacle Mine Road, just north of where it leads off to / Whalebone Lane
+557 north      & This is Treacle Mine Road, just north of where it leads off to / Whalebone Lane
+558 east       & This is Treacle Mine Road, just north of where it leads off to / Whalebone Lane
+559 east       & This is Treacle Mine Road, just north of where it leads off to / Whalebone Lane
+560 east       You draw a Klatchian steel club from a belt loop into your right hand
+561 east       You draw a Klatchian steel club from a belt loop into your right hand
+562 northeast  You draw a Klatchian steel club from a belt loop into your right hand
+563 east       You sheathe the cutlass in the cutlass scabbard
+564 east       You sheathe the cutlass in the cutlass scabbard
+565 northeast  You sheathe the cutlass in the cutlass scabbard
+566 east       You sheathe the cutlass in the cutlass scabbard
+567 east       You sheathe the cutlass in the cutlass scabbard
+568 east       You sheathe the cutlass in the cutlass scabbard
+569 east       You sheathe the cutlass in the cutlass scabbard
+570 east       You sheathe the cutlass in the cutlass scabbard
+571 east       You sheathe the cutlass in the cutlass scabbard
+572 east       You sheathe the cutlass in the cutlass scabbard
+573 southeast  You sheathe the cutlass in the cutlass scabbard
+574 southwest  You sheathe the cutlass in the cutlass scabbard
+575 southwest  You sheathe the cutlass in the cutlass scabbard
+576 southwest  You sheathe the cutlass in the cutlass scabbard
+577 southwest  You sheathe the cutlass in the cutlass scabbard
+578 south      * Towering trees hug this part of Gods' Collar
+579 northwest  You draw a Klatchian steel club from a belt loop into your right hand
+580 north      You draw a Klatchian steel club from a belt loop into your right hand
+581 north      You draw a Klatchian steel club from a belt loop into your right hand
+582 northwest  You draw a Klatchian steel club from a belt loop into your right hand
+583 north      You sheathe the cutlass in the cutlass scabbard
+584 north      You sheathe the cutlass in the cutlass scabbard
+585 north      You sheathe the cutlass in the cutlass scabbard
+586 north      You sheathe the cutlass in the cutlass scabbard
+587 north      You draw a Klatchian steel club from a belt loop into your right hand
+588 north      You draw a Klatchian steel club from a belt loop into your right hand
+589 north      You draw a Klatchian steel club from a belt loop into your right hand
+590 east       You draw a Klatchian steel club from a belt loop into your right hand
+591 east       You draw a Klatchian steel club from a belt loop into your right hand
+592 east       You draw a Klatchian steel club from a belt loop into your right hand
+593 east       You draw a Klatchian steel club from a belt loop into your right hand
+594 south      You draw a Klatchian steel club from a belt loop into your right hand
+595 southeast  You draw a Klatchian steel club from a belt loop into your right hand
+596 southeast  You draw a Klatchian steel club from a belt loop into your right hand
+597 north      You draw a Klatchian steel club from a belt loop into your right hand
+598 north      You draw a Klatchian steel club from a belt loop into your right hand
+599 north      You draw a Klatchian steel club from a belt loop into your right hand
+600 east       You draw a Klatchian steel club from a belt loop into your right hand
+601 east       You draw a Klatchian steel club from a belt loop into your right hand
+602 south      You draw a Klatchian steel club from a belt loop into your right hand
+603 southeast  | Body Street is a short passage running from northwest to southeast $ which has found a place with shopkeeper
+604 southeast  | Body Street is a short passage running from northwest to southeast $ which has found a place with shopkeeper
+605 south      | Body Street is a short passage running from northwest to southeast $ which has found a place with shopkeeper
+606 west       | Here Holofernes Street meets Pseudopolis Yard with a visible clash &- *- of styles
+607 west       | The eastern side of Pseudopolis Yard operates at a busy pace during -$- daylight hours
+608 south      | The eastern side of Pseudopolis Yard operates at a busy pace during -$- daylight hours
+609 southwest  | The eastern side of Pseudopolis Yard operates at a busy pace during -$- daylight hours
+610 south      | The eastern side of Pseudopolis Yard operates at a busy pace during -$- daylight hours
+611 southeast  | The eastern side of Pseudopolis Yard operates at a busy pace during -$- daylight hours
+612 southeast  | The eastern side of Pseudopolis Yard operates at a busy pace during -$- daylight hours
+613 southeast  | The eastern side of Pseudopolis Yard operates at a busy pace during -$- daylight hours
+614 southeast  | The eastern side of Pseudopolis Yard operates at a busy pace during -$- daylight hours
+615 southeast  | The eastern side of Pseudopolis Yard operates at a busy pace during -$- daylight hours
+616 southwest  & Gods' Collar starts here and continues to the southwest
+617 southwest  & Gods' Collar starts here and continues to the southwest
+618 west       & Gods' Collar starts here and continues to the southwest
+619 west       & Gods' Collar starts here and continues to the southwest
+620 west       & Gods' Collar starts here and continues to the southwest
+621 west       & Gods' Collar starts here and continues to the southwest
+622 north      -* This is the south end of Squeezebelly Alley, near the river
+623 north      -* This is the south end of Squeezebelly Alley, near the river
+624 north      -* This is the south end of Squeezebelly Alley, near the river
+625 west       -* This is the south end of Squeezebelly Alley, near the river
+626 northeast  -* This is the south end of Squeezebelly Alley, near the river
+627 northeast  -* This is the south end of Squeezebelly Alley, near the river
+628 northeast  -* This is the south end of Squeezebelly Alley, near the river
+629 southeast  & Lower Broadway continues to the northwest and runs straight to the \ \ southeast
+630 southeast  & Lower Broadway continues to the northwest and runs straight to the \ \ southeast
+631 southeast  & Lower Broadway continues to the northwest and runs straight to the \ \ southeast
+632 southeast  & Lower Broadway continues to the northwest and runs straight to the \ \ southeast
+633 southeast  & This is the northern part of the Brass Bridge, which allows Lower \ / Broadway to leave the Isle of Gods (to
+634 south      & This is the northern part of the Brass Bridge, which allows Lower \ / Broadway to leave the Isle of Gods (to
+635 southeast  & This is the northern part of the Brass Bridge, which allows Lower \ / Broadway to leave the Isle of Gods (to
+636 southeast  & Lower Broadway runs straight to the northwest and continues to the \ / southeast to a large area known as Pe
+637 southeast  & Lower Broadway runs straight to the northwest and continues to the \ / southeast to a large area known as Pe
+638 south      You cross the uneven cobbles to another part of Peasant Parade
+639 southwest  You cross the uneven cobbles to another part of Peasant Parade
+640 northeast  You cross the uneven cobbles to another part of Peasant Parade
+641 north      You cross the uneven cobbles to another part of Peasant Parade
+642 east       You cross the uneven cobbles to another part of Peasant Parade
+643 north      You cross the uneven cobbles to another part of Peasant Parade
+644 north      The noise of Peasant Parade falls behind you as you leave the area
+645 northeast  What? * The Street of Alchemists, a rather narrow but busy alley due to all | the guilds on it, runs to the so
+646 north      What? * The Street of Alchemists, a rather narrow but busy alley due to all | the guilds on it, runs to the so
+647 north      What? * The Street of Alchemists, a rather narrow but busy alley due to all | the guilds on it, runs to the so
+648 north      What? * The Street of Alchemists, a rather narrow but busy alley due to all | the guilds on it, runs to the so
+649 north      What? * The Street of Alchemists, a rather narrow but busy alley due to all | the guilds on it, runs to the so
+650 north      What? * The Street of Alchemists, a rather narrow but busy alley due to all | the guilds on it, runs to the so
+651 north      What? * The Street of Alchemists, a rather narrow but busy alley due to all | the guilds on it, runs to the so
+652 north      What? * The Street of Alchemists, a rather narrow but busy alley due to all | the guilds on it, runs to the so
+653 north      What? * The Street of Alchemists, a rather narrow but busy alley due to all | the guilds on it, runs to the so
+654 east       What? * The Street of Alchemists, a rather narrow but busy alley due to all | the guilds on it, runs to the so
+655 east       What? * The Street of Alchemists, a rather narrow but busy alley due to all | the guilds on it, runs to the so
+656 east       What? * The Street of Alchemists, a rather narrow but busy alley due to all | the guilds on it, runs to the so
+657 south      -$- This is the north end of Peach Pie Street
+658 south      -$- This is the north end of Peach Pie Street
+659 south      -$- This is the north end of Peach Pie Street
+660 south      -$- This is the north end of Peach Pie Street
+661 south      -$- This is the north end of Peach Pie Street
+662 south      -$- This is the north end of Peach Pie Street
+663 southwest  -$- This is the north end of Peach Pie Street
+664 south      -$- This is the north end of Peach Pie Street
+665 southwest  -$- This is the north end of Peach Pie Street
+666 south      -$- This is the north end of Peach Pie Street
+667 east       -$- This is the north end of Peach Pie Street
+668 west       -$- This is the north end of Peach Pie Street
+669 west       -$- This is the north end of Peach Pie Street
+670 west       -$- This is the north end of Peach Pie Street
+671 southwest  -$- This is the north end of Peach Pie Street
+672 northwest  -$- This is the north end of Peach Pie Street
+673 northwest  -$- This is the north end of Peach Pie Street
+674 northeast  *- This is where people go to get away from Morpork, since a few steps | / over Brass Bridge to the northwest 
+675 northeast  * Pleaders Row leads southwest towards a large intersection and | follows the edge of this little peninsula no
+676 north      * Pleaders Row leads southwest towards a large intersection and | follows the edge of this little peninsula no
+677 north      * Pleaders Row leads southwest towards a large intersection and | follows the edge of this little peninsula no
+678 north      * Pleaders Row leads southwest towards a large intersection and | follows the edge of this little peninsula no
+679 north      * Pleaders Row leads southwest towards a large intersection and | follows the edge of this little peninsula no
+680 north      * Pleaders Row leads southwest towards a large intersection and | follows the edge of this little peninsula no
+681 north      * Pleaders Row leads southwest towards a large intersection and | follows the edge of this little peninsula no
+682 north      * Pleaders Row leads southwest towards a large intersection and | follows the edge of this little peninsula no
+683 northwest  * Pleaders Row leads southwest towards a large intersection and | follows the edge of this little peninsula no
+684 northwest  * Pleaders Row leads southwest towards a large intersection and | follows the edge of this little peninsula no
+685 north      * Pleaders Row leads southwest towards a large intersection and | follows the edge of this little peninsula no
+686 west       * Pleaders Row leads southwest towards a large intersection and | follows the edge of this little peninsula no
+687 west       * Pleaders Row leads southwest towards a large intersection and | follows the edge of this little peninsula no
+688 west       * Pleaders Row leads southwest towards a large intersection and | follows the edge of this little peninsula no
+689 southwest  * Pleaders Row leads southwest towards a large intersection and | follows the edge of this little peninsula no
+690 south      -* $- This part of Gods' Collar is given a touch of class by the elegant |/ Coffee Shop located just to the we
+691 southeast  -* $- This part of Gods' Collar is given a touch of class by the elegant |/ Coffee Shop located just to the we
+692 southeast  -* $- This part of Gods' Collar is given a touch of class by the elegant |/ Coffee Shop located just to the we
+693 south      You sheathe the cutlass in the cutlass scabbard
+694 southeast  You sheathe the cutlass in the cutlass scabbard
+695 south      & The southern boundary of the market begins here, as is evident by \ the stall which has been pitched by its 
+696 south      & This is a long, busy street stretching from Lower Broadway just | southwest of here up towards Body Street
+697 southwest  & This is a long, busy street stretching from Lower Broadway just | southwest of here up towards Body Street
+698 southwest  & This is a long, busy street stretching from Lower Broadway just | southwest of here up towards Body Street
+699 southwest  & This is a long, busy street stretching from Lower Broadway just | southwest of here up towards Body Street
+700 west       + / Gods' Collar runs east and west here, encircling the Isle of Gods $ like, well, like a collar
+701 west       + / Gods' Collar runs east and west here, encircling the Isle of Gods $ like, well, like a collar
+702 west       + / Gods' Collar runs east and west here, encircling the Isle of Gods $ like, well, like a collar
+703 west       + / Gods' Collar runs east and west here, encircling the Isle of Gods $ like, well, like a collar
+704 west       + / Gods' Collar runs east and west here, encircling the Isle of Gods $ like, well, like a collar
+705 west       A coin falls from someone's pocket as he's jostled
+706 south      A coin falls from someone's pocket as he's jostled
+707 south      A coin falls from someone's pocket as he's jostled
+708 south      A coin falls from someone's pocket as he's jostled
+709 south      * This is the end of Cheapside
+710 south      * This is the end of Cheapside
+711 east       | | This is the western end of Filigree Street, right at its junction *-@-$-$- with Cheapside
+712 east       | | This is the western end of Filigree Street, right at its junction *-@-$-$- with Cheapside
+713 east       You draw a Klatchian steel club from a belt loop into your right hand
+714 east       | | | This is the street just outside the infamous Mended Drum pub, *-$-@-$-*- described in "Wellcome to Ankh-
+715 east       | | | This is the street just outside the infamous Mended Drum pub, *-$-@-$-*- described in "Wellcome to Ankh-
+716 east       You wave to Juppie
+717 east       You wave to Juppie
+718 south      You wave to Juppie
+719 north      Out of the Filigree Street general store.
+720 east       Filigree Street.
+721 east       Filigree Street toward Peasant Parade.
+722 northeast  Filigree Street enters Peasant Parade.
+723 east       Northwest corner of Peasant Parade.
+724 northeast  Peasant Parade.
+725 northeast  Lower Broadway enters Peasant Parade.
+726 east       Peasant Parade.
+727 east       Peach Pie.
+728 east       Bearhugger's Turnwise Broadway.
+729 southeast  Turnwise Broadway.
+730 southeast  Turnwise Broadway.
+731 southeast  Turnwise Broadway.
+732 southeast  Turnwise Broadway.
+733 southeast  Turnwise Broadway at the Maul.
+734 south      Turnwise Broadway at the Barbican arch.
+735 southwest  Turnwise Broadway by the east wall.
+736 southwest  Turnwise Broadway at the Upper Broadway fork.
+737 northwest  Patrician's Palace gate. Headquarters is southwest.
+738 southwest  Palace Guard headquarters entrance. Robert Hatchett.

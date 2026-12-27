@@ -1,0 +1,71 @@
+query: In Discworld MUD, which horse foods restore Calories and which restore Fibre? Do oats or apples restore calories? Does hay restore only fibre? What happens if a horse is overfed?
+
+context:
+Live assess dobin: Burden 20%, Fibre 56%, Calories 74%, Cleanliness 77%, Stamina 100%. Each hay handful previously raised Fibre by about 20 points: 0 to 20, 20 to 40, 40 to 60. Official help mount says mounts need fibre over time and calories when they have been using stamina, and some foods restore fibre while others restore calories. Do not overfeed. Saddlebag check shows two burlap sacks, a grooming kit, and a huge brown towel.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: In Discworld MUD, which horse foods restore Calories and which restore Fibre? Do oats or apples restore calories? Does hay restore only fibre? What happens if a horse is overfed? Live assess dobin: Burden 20%, Fibre 56%, Calories 74%, Cleanliness 77%, Stamina 100%. Each hay handful previously raised Fibre by about 20 points: 0 to 20, 20 to 40, 40 to 60. Official help mount says mounts need fibre over time and calories when they have been using stamina, and some foods restore fibre while others restore calories. Do not overfeed. Saddlebag check shows two burlap sacks, a grooming kit, and a huge brown towel.
+In Discworld MUD, which horse foods restore Calories and which restore Fibre? Do oats or apples restore calories? Does hay restore only fibre? What happens if a horse is overfed?
+
+Live assess dobin: Burden 20%, Fibre 56%, Calories 74%, Cleanliness 77%, Stamina 100%. Each hay handful previously raised Fibre by about 20 points: 0 to 20, 20 to 40, 40 to 60. Official help mount says mounts need fibre over time and calories when they have been using stamina, and some foods restore fibre while others restore calories. Do not overfeed. Saddlebag check shows two burlap sacks, a grooming kit, and a huge brown towel.
+AI Mode reply for In Discworld MUD, which horse foods restore Calories and which restore Fibre? Do oats or apples restore calories? Does hay restore only fibre? What happens if a horse is overfed? Live assess dobin: Burden 20%, Fibre 56%, Calories 74%, Cleanliness 77%, Stamina 100%. Each hay handful previously raised Fibre by about 20 points: 0 to 20, 20 to 40, 40 to 60. Official help mount says mounts need fibre over time and calories when they have been using stamina, and some foods restore fibre while others restore calories. Do not overfeed. Saddlebag check shows two burlap sacks, a grooming kit, and a huge brown towel.
+In Discworld MUD, oats, sugar lumps, apples, turnips, and carrots restore Calories, while hay, oats, apples, turnips, and carrots restore Fibre. 
+[Highlight start]
+Both oats and apples restore Calories, hay restores only Fibre, and overfeeding Calories makes a horse overweight
+[Highlight end]
+. 
+Horse Food Breakdown
+According to the Discworld MUD Wiki, common horse foods affect your mount's stats as follows:
+Food Item	Fibre Restored	Calories Restored	Side Effects
+Hay (1 handful)	+20%	0%	None reported above 100%
+Oats (1 handful)	+5%	+20%	Causes Overweight if Calories exceed 100%
+Apple (1)	+12%	+3%	Inflicts 1%–2% Toothache; +5 docility for ~500 seconds
+Turnip (1)	+10%	+5%	None listed
+Carrot (1)	+2%	+1%	None listed
+Sugar Lumps (20)	0%	~10%	Causes Toothache after around 40 lumps
+Do oats or apples restore calories? Yes—a handful of oats adds +20% Calories (and +5% Fibre), while an apple adds +3% Calories (and +12% Fibre).
+Does hay restore only fibre? Yes—one handful of hay adds +20% Fibre and provides no Calories. 
+In Discworld MUD, which horse foods restore Calories and which restore Fibre? Do oats or apples restore calories? Does hay restore only fibre? What happens if a horse is overfed?
+
+Live assess dobin: Burden 20%, Fibre 56%, Calories 74%, Cleanliness 77%, Stamina 100%. Each hay handful previously raised Fibre by about 20 points: 0 to 20, 20 to 40, 40 to 60. Official help mount says mounts need fibre over time and calories when they have been using stamina, and some foods restore fibre while others restore calories. Do not overfeed. Saddlebag check shows two burlap sacks, a grooming kit, and a huge brown towel.
+AI Mode reply for In Discworld MUD, which horse foods restore Calories and which restore Fibre? Do oats or apples restore calories? Does hay restore only fibre? What happens if a horse is overfed? Live assess dobin: Burden 20%, Fibre 56%, Calories 74%, Cleanliness 77%, Stamina 100%. Each hay handful previously raised Fibre by about 20 points: 0 to 20, 20 to 40, 40 to 60. Official help mount says mounts need fibre over time and calories when they have been using stamina, and some foods restore fibre while others restore calories. Do not overfeed. Saddlebag check shows two burlap sacks, a grooming kit, and a huge brown towel.
+In Discworld MUD, 
+[Highlight start]
+oats and sugar lumps primarily restore Calories, while hay primarily restores Fibre, and apples restore a mix of both
+[Highlight end]
+. 
+Food Breakdown
+Hay. Restores +20% Fibre and 0% Calories per handful.
+Oats. Restores +20% Calories and +5% Fibre per handful.
+Apples. Restores +12% Fibre and +3% Calories per apple (note that green billet apples cannot be fed to horses).
+Sugar lumps (cubes). Restores roughly +10% Calories per 20 lumps. 
+Overfeeding & Side Effects
+Overfeeding Calories (Oats). Pushing a horse's Calories above 100% inflicts the Overweight illness, which lowers the mount's traits and docility until cured via the treat command, the Horsepital doctor at King's Down in Ankh-Morpork, or letting Calories drop back down to 50%.
+Overfeeding Fibre (Hay). According to the Discworld MUD Wiki, pushing Fibre above 100% with hay does not appear to cause any negative effects.
+Side Effects of Apples & Sugar. Each apple inflicts 1% to 2% Toothache (while granting +5 docility for about 500 seconds), and feeding around 40 sugar lumps triggers full Toothache. 
+Your Horse (Dobin)
+Current Status. With Dobin at 56% Fibre and 74% Calories, you can safely feed 2 handfuls of hay (bringing Fibre to roughly 96%) and 1 handful of oats (bringing Calories to roughly 94% and Fibre to 100%) without risking the Overweight condition.
+Saddlebag Contents. Your burlap sacks likely hold your bulk hay and oats (retrieve them with get <item> from <sack> or retrieve from your mount), while the grooming kit and huge brown towel are used with groom dobin to raise Cleanliness from 77%. 
+Would you like help with training Dobin's traits, finding stable locations, or treating mount illnesses?
+AI responses may include mistakes. Learn more
++1
+Discworld MUD Wiki
+Mounts - Discworld MUD Wiki
+3 Jan 2026 — Feeding oats raises +20% calories and +5% Feeding sugar lumps (cubes) raise calories, about 10% for 20 lumps, but it inflicts the ...
+discworld.atuin.net
+Discworld MUD
+groom assess mount [needs] assess mount health assess mount traits
+Discworld MUD Wiki
+Apple
+16 Sept 2026 — Apples are a kind of fruit used especially for witch-related business. Apples can be used as follows: To feed fruitbats and horses...
+Show all
+Skip to previous prompt
+AI Mode response is ready

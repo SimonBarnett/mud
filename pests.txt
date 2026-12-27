@@ -1,0 +1,10 @@
+kitten
+kittens
+mongrel
+mongrels
+starling
+starlings
+terrier
+terriers
+thrush
+thrushs

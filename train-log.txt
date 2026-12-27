@@ -1,0 +1,59 @@
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+advance fighting.special.weapon
+stop fighting.special.weapon after 49
+advance fighting.special.tactics
+stop fighting.special.tactics after 0
+advance fighting.defence.parrying
+stop fighting.defence.parrying after 0
+advance fighting.melee.sword
+stop fighting.melee.sword after 0
+score
+skills

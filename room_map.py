@@ -90,7 +90,6 @@ def street_name(brief: str) -> str:
         for phrase in (
             "watch house",
             "watch's training",
-            "cellar",
             "stout iron bars",
             "candelabra",
         )
@@ -99,6 +98,139 @@ def street_name(brief: str) -> str:
     if hits:
         return hits[0][:120]
     return ""
+
+
+WAY = re.compile(
+    r"\b(street|road|lane|avenue|alley|bridge|walk|way|row|yard|place|"
+    r"plaza|square|broadway|parade|gate|hill|terrace|circus|close|"
+    r"collar|path|junction|maul|cham|soake|prouts|ridings|willows)\b",
+    re.I,
+)
+INTERIOR = (
+    "rather blue store",
+    "there is a bed here",
+    "a crib",
+    "bedroom",
+    "inside the stall",
+    "you are inside",
+    "iron-lined vault",
+    "iron-lined room",
+    "shop counter",
+    "tellers",
+    "this bank is the only",
+    "main bar of",
+    "mended drum",
+    "high altar",
+    "rows of pews",
+    "entrance hall of the magical",
+    "ground floor hallway",
+    "first floor landing",
+    "main desk",
+    "corridor",
+    "cellar",
+    "candelabra",
+    "prison cell",
+    "training ground",
+    "guild library",
+    "smithy",
+    "renovated warehouse",
+    "tables of various kinds",
+    "grave's hope",
+    "bones and rotting flesh",
+    "commercial property",
+    "general store",
+    "general shop",
+    "second-hand shop",
+    "second hand shop",
+    "weapon and armour shop",
+    "this shop",
+    "this is a shop",
+    "friendly-looking shop",
+    "run-down old shop",
+    "toga shop",
+    "linear tools shop",
+    "home, and shop",
+    "obviously the shop",
+    "martial aids shop",
+    "auriental exotica section",
+    "polished wooden counter",
+    "shiny counter",
+    "shop catering",
+    "displayed on racks",
+    "this shop has seen",
+    "clean, airy room",
+    "high counter",
+    "overlooking the street",
+    "centre of the room",
+    "shops on this floor",
+    "spiral staircase",
+    "pour down the slide",
+)
+SHOP_INTERIOR = tuple(
+    mark
+    for mark in INTERIOR
+    if "shop" in mark or "store" in mark or "counter" in mark
+)
+
+
+def _market_room(low: str, named: str) -> bool:
+    """True in a market. A street that only mentions a market stays a street."""
+    if named.endswith(" market"):
+        return not re.search(r"\b(street|road|lane|avenue|walk|row)\b", low)
+    if re.search(r"\b(?:royal|job|harbour|sator) market\b", low):
+        return not re.search(r"\b(street|road|lane|avenue|walk|row)\b", low)
+    return False
+
+
+def _interior_room(low: str) -> bool:
+    if not low:
+        return False
+    outside_shop = bool(
+        re.search(r"\boutside (?:of )?(?:a |the |an )", low) or "you are outside" in low
+    )
+    if outside_shop and not any(
+        mark in low
+        for mark in (
+            "there is a bed here",
+            "bedroom",
+            "iron-lined vault",
+            "mended drum",
+            "corridor",
+            "cellar",
+        )
+    ):
+        return any(mark in low for mark in INTERIOR if mark not in SHOP_INTERIOR)
+    return any(mark in low for mark in INTERIOR)
+
+
+def is_street_room(brief: str, exits: str = "", street: str = "", store: bool = False) -> bool:
+    """True when the room itself is a street or other public way."""
+    if store:
+        return False
+    text = " ".join((brief or "").split())
+    low = text.lower()
+    named = (street or "").strip().lower()
+    exit_text = " ".join((exits or "").lower().split())
+    if exit_text == "backward":
+        return False
+    if "watch house" in named:
+        return False
+    if _interior_room(low) or _market_room(low, named):
+        return False
+    if not low:
+        return bool(named and WAY.search(named) and not named.endswith(" market"))
+    import hunt_loop
+
+    sample = text + "\nThere are obvious exits: " + (exits or "out") + "."
+    if hunt_loop.on_street(sample):
+        return True
+    if WAY.search(low):
+        return True
+    if named and WAY.search(named) and not named.endswith(" market"):
+        return True
+    if re.search(r"\bthis road\b", low):
+        return True
+    return False
 
 
 def fingerprint(street: str, minimap: str, exits: str) -> str:
@@ -144,6 +276,18 @@ def room_from_block(block: str) -> dict | None:
     # but keep the opening description.
     brief = brief.split("One or two people")[0].split("It is a ")[0].strip()
     exits_line = " ".join(lines[exit_at].split())
+    follow = exit_at + 1
+    while "." not in exits_line and follow < len(lines):
+        nxt = lines[follow].strip()
+        if not nxt or nxt.startswith(">>") or nxt.startswith(">"):
+            break
+        start = desc_start(lines[follow])
+        piece = lines[follow][start:].strip() if start is not None else nxt
+        if not piece:
+            break
+        exits_line = exits_line + " " + piece
+        follow += 1
+    exits_line = " ".join(exits_line.split())
     exits = exits_line.split(":", 1)[-1].strip().rstrip(".")
     street = street_name(brief)
     minimap = "\n".join(prefixes)
@@ -203,11 +347,13 @@ def save_rooms(rooms: list[dict]) -> tuple[int, int]:
                     UPDATE dbo.room_map
                     SET updated_at = sysdatetime(),
                         street_name = COALESCE(NULLIF(street_name, ''), ?),
-                        brief = COALESCE(NULLIF(brief, ''), ?)
+                        brief = COALESCE(NULLIF(brief, ''), ?),
+                        is_street = ?
                     WHERE room_map_id = ?
                     """,
                     room["street_name"] or None,
                     room["brief"] or None,
+                    1 if is_street_room(room.get("brief") or "", room.get("exits") or "", room.get("street_name") or "") else 0,
                     row[0],
                 )
                 updated += 1
@@ -215,14 +361,15 @@ def save_rooms(rooms: list[dict]) -> tuple[int, int]:
                 cur.execute(
                     """
                     INSERT INTO dbo.room_map
-                        (fingerprint, street_name, minimap, exits, brief)
-                    VALUES (?, ?, ?, ?, ?)
+                        (fingerprint, street_name, minimap, exits, brief, is_street)
+                    VALUES (?, ?, ?, ?, ?, ?)
                     """,
                     room["fingerprint"],
                     room["street_name"] or None,
                     room["minimap"],
                     room["exits"] or None,
                     room["brief"] or None,
+                    1 if is_street_room(room.get("brief") or "", room.get("exits") or "", room.get("street_name") or "") else 0,
                 )
                 inserted += 1
         con.commit()
@@ -250,19 +397,31 @@ def insert_rooms(rooms: list[dict]) -> int:
                 "SELECT room_map_id FROM dbo.room_map WHERE fingerprint = ?",
                 room["fingerprint"],
             )
-            if cur.fetchone():
+            row = cur.fetchone()
+            flag = 1 if is_street_room(
+                room.get("brief") or "",
+                room.get("exits") or "",
+                room.get("street_name") or "",
+            ) else 0
+            if row:
+                cur.execute(
+                    "UPDATE dbo.room_map SET is_street = ? WHERE room_map_id = ?",
+                    flag,
+                    row[0],
+                )
                 continue
             cur.execute(
                 """
                 INSERT INTO dbo.room_map
-                    (fingerprint, street_name, minimap, exits, brief)
-                VALUES (?, ?, ?, ?, ?)
+                    (fingerprint, street_name, minimap, exits, brief, is_street)
+                VALUES (?, ?, ?, ?, ?, ?)
                 """,
                 room["fingerprint"],
                 room["street_name"] or None,
                 room["minimap"],
                 room["exits"] or None,
                 room["brief"] or None,
+                flag,
             )
             inserted += 1
         con.commit()
@@ -279,16 +438,20 @@ class HarvestState:
         self.seen = known_fingerprints()
 
     def poll(self, path: Path = CONSOLE) -> tuple[int, int]:
-        text = path.read_text(encoding="utf-8", errors="replace")
-        if len(text) < self.consumed:
+        size = path.stat().st_size if path.exists() else 0
+        if size < self.consumed:
             self.consumed = 0
             self.carry = ""
             self.street = ""
-        chunk = text[self.consumed :]
+        if size == self.consumed:
+            return 0, 0
+        with path.open("rb") as handle:
+            handle.seek(self.consumed)
+            chunk = handle.read().decode("utf-8", errors="replace")
+        self.consumed = size
         buf = self.carry + chunk
         parts = re.split(r"(?m)^>> ", buf)
         self.carry = parts[-1]
-        self.consumed = len(text)
         ready = list(parts[:-1])
         if "obvious exit" in self.carry.lower():
             ready.append(self.carry)

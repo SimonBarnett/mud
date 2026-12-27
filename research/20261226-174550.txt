@@ -1,0 +1,48 @@
+query: How do I buy an extra life at Pishe's pool in Ankh-Morpork with Ankh-Morpork royals? What is the toss command, and do I need to restore constitution afterward?
+
+context:
+Barleyfold is a level 87 Ankh-Morpork Palace Guard. Score: died 7 times, can die 4 times, HP 2155/2155. User asked to buy one life using royals already in the shoulder pouch.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: How do I buy an extra life at Pishe's pool in Ankh-Morpork with Ankh-Morpork royals? What is the toss command, and do I need to restore constitution afterward? Barleyfold is a level 87 Ankh-Morpork Palace Guard. Score: died 7 times, can die 4 times, HP 2155/2155. User asked to buy one life using royals already in the shoulder pouch.
+How do I buy an extra life at Pishe's pool in Ankh-Morpork with Ankh-Morpork royals? What is the toss command, and do I need to restore constitution afterward?
+
+Barleyfold is a level 87 Ankh-Morpork Palace Guard. Score: died 7 times, can die 4 times, HP 2155/2155. User asked to buy one life using royals already in the shoulder pouch.
+AI Mode reply for How do I buy an extra life at Pishe's pool in Ankh-Morpork with Ankh-Morpork royals? What is the toss command, and do I need to restore constitution afterward? Barleyfold is a level 87 Ankh-Morpork Palace Guard. Score: died 7 times, can die 4 times, HP 2155/2155. User asked to buy one life using royals already in the shoulder pouch.
+To buy an extra life in Discworld MUD, use the command toss a royal into pool (or toss [number] royals into pool) in the natural rock pool at the Temple of Pishe, and yes, you will need to restore your constitution afterward. 
+1. Reaching Pishe's Pool
+Travel to the Temple of Pishe (Pishe Waterpark) in the Apothecary Gardens in Ankh-Morpork.
+Pay the temple entrance fee, which costs 1p per guild level (87p for a level 87 Palace Guard).
+Move northwest from the temple entrance into the natural rock pool room. 
+2. Buying the Extra Life
+Ensure your coins are accessible from your shoulder pouch (get royals from pouch if the parser does not pull directly from containers).
+Confirm you are at full strength—your current HP of 2155/2155 meets the requirement to be at full strength before purchasing.
+Enter toss a royal into pool repeatedly until you receive the confirmation message: "You feel like you have more life."
+Note that the exact royal cost scales dynamically based on factors such as your previous deaths (7 deaths), alignment relative to Pishe, age, and time since your last death. 
+3. Restoring Your Constitution
+Constitution Drain. Buying a life drops your constitution by several levels, which lowers your maximum HP and prevents you from buying another life immediately.
+Self-Service Restoration. Move southeast and up from the life pool to reach the Slide of Restoration.
+Using the Slide. Have at least A$20 on hand, enter pay respects to Pishe, and then enter slide down slide sitting (or headfirst) to trigger the restorative water and recover your constitution.
+Alternative Restoration. Ask a Pishe priest to cast the restore ritual on you, or wait for your constitution to regenerate naturally over time. 
+More details on the mechanics and directions are available on the Discworld MUD Wiki Buying Lives guide.
+If you'd like, let me know:
+Your starting location in Ankh-Morpork (such as The Mended Drum)
+Your current alignment (score align)
+I can provide exact step-by-step speedwalk directions to the pool or help estimate how many royals your purchase might take.
+AI responses may include mistakes. Learn more
+Discworld MUD Wiki
+Buying lives - Discworld MUD Wiki
+3 Jan 2025 — Your constitution stat has dropped several levels. It will come back up … buy another life straight away. You consider tossing one...
+WordPress.com
+The Pool of Pishe - The Adventurers' Guide to the Discworld MUD
+To purchase extra lifetimes, proceed directly to Apothecary Gardens in Salis Street, within which may be found the Temple of Pishe...
+Skip to previous prompt
+AI Mode response is ready

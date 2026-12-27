@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html><head><meta charset='utf-8'><style>
+  body { margin: 0; background: #12140f; color: #d7d2c4; font: 15px/1.45 Consolas, monospace; }
+  header { position: sticky; top: 0; display: flex; justify-content: space-between; gap: 16px; padding: 12px 16px; background: #1c2118; border-bottom: 1px solid #3a4230; }
+  h1 { margin: 0; font-size: 16px; color: #e6d39a; }
+  p { margin: 4px 0 0; color: #8d927f; }
+  .side { display: flex; flex-direction: row; align-items: center; gap: 6px; }
+  #map { position: relative; width: 126px; height: 117px; box-sizing: border-box; background: #12140f; border: 1px solid #5a4030; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  #map pre { margin: 0; font: 9.75px/9.75px Consolas, monospace; letter-spacing: 0; white-space: pre; }
+  #huntstep { display: none; position: absolute; top: 2px; right: 4px; color: #e6d39a; background: #12140f; font: 9px/9px Consolas, monospace; padding: 0 2px; }
+  .hovers { display: flex; flex-direction: column; gap: 6px; }
+  .hover { position: relative; width: 24px; height: 24px; padding: 0; background: #2a3324; color: #e6d39a; border: 1px solid #5a6848; font-size: 11.25px; display: flex; align-items: center; justify-content: center; }
+  .tip { display: none; position: absolute; right: calc(100% + 4px); top: 0; width: max-content; min-width: 460px; max-width: calc(100vw - 48px); max-height: 320px; overflow: auto; z-index: 6; padding: 4px 8px 8px; text-align: left; background: #1c2118; color: #d7d2c4; border: 1px solid #3a4230; font: 13px/1.4 Consolas, monospace; }
+  .tipbar { position: sticky; top: 0; display: flex; justify-content: flex-end; gap: 4px; padding: 0 10px 4px 0; background: #1c2118; }
+  .tiptext { display: block; white-space: pre; }
+  .skilltree { display: block; margin-top: 8px; }
+  .tipbar + .skilltree { margin-top: 0; }
+  .treebar { position: sticky; top: 26px; justify-content: space-between; align-items: center; padding: 2px 0 4px; }
+  .treelabel { color: #e6d39a; }
+  .copytip, .closetip { width: 22px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; background: #2a3324; color: #ffffff; border: 1px solid #5a6848; cursor: pointer; }
+  .copytip.copied { color: #9be08a; border-color: #9be08a; }
+  .hover.open .tip { display: block; }
+  #fight { margin: 8px 0 0; font-size: 15px; }
+  #fight.ok { color: #9be08a; }
+  #fight.warn { color: #ffe08a; }
+  #fight.bad { color: #ff8b7a; }
+  #plan { margin: 8px 0 0; color: #c9c3b0; }
+  #log { padding: 16px 16px 220px; white-space: pre-wrap; }
+  .cmd { color: #f0d060; background: #2a2614; display: block; margin: 10px 0 4px; padding: 2px 6px; }
+  #cmdbar { position: sticky; bottom: 0; z-index: 4; display: flex; gap: 8px; align-items: center; padding: 10px 16px; background: #1c2118; border-top: 1px solid #3a4230; }
+  #cmd { flex: 1; background: #12140f; color: #e8e2d6; border: 1px solid #5a6848; font: 15px Consolas, monospace; padding: 6px 8px; }
+  #cmdbar button { background: #2a3324; color: #e6d39a; border: 1px solid #5a6848; font: 15px Consolas, monospace; padding: 6px 12px; }
+  #cmdbar button:disabled { opacity: 0.35; color: #8d927f; background: #1c2118; border-color: #3a4230; cursor: default; }
+  #peoplebox { position: relative; width: 280px; height: 32px; flex: 0 0 280px; }
+  #people { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; min-height: 32px; max-height: 180px; overflow: auto; box-sizing: border-box; background: #12140f; border: 1px solid #5a6848; padding: 4px 8px; color: #d7d2c4; font: 13px/1.35 Consolas, monospace; }
+  #people .empty { color: #8d927f; }
+  #people div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #people .person { cursor: pointer; }
+  #people .person.selected { background: #2a3324; color: #e6d39a; }
+  #fightbtn, #considerbtn { width: 36px; min-width: 36px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center; color: #ffffff; }
+  #fightbtn:disabled, #considerbtn:disabled { opacity: 0.55; color: #ffffff; background: #1c2118; border-color: #3a4230; cursor: default; }
+  #fightbtn svg, #considerbtn svg { width: 30px; height: 30px; stroke: #ffffff; fill: none; }
+</style>
+<style>
+.hover.open .tip { display: block; }
+</style>
+</head><body>
+<header>
+<div>
+  <h1>Discworld spectator — Barleyfold</h1>
+  <p>Layout check</p>
+</div>
+<aside class="side">
+  <div id="map" aria-label="Room map"><pre>map</pre></div>
+  <div class="hovers">
+    <button type="button" class="hover open" id="btn-skills" aria-label="skills">S<span class="tip" id="tip-skills"><span class="tipbar"><span class="closetip">X</span></span><span class='skilltree' data-tree='adventuring'><span class='tipbar treebar'><span class='treelabel'>Adventuring</span><span class='copytip'>C</span></span><span class='tiptext'>=======SKILLS=======Level/Bonus================================================
+adventuring.........    -    -         | | | evade.........    0    0
+| movement..........    -    -         | acrobatics........    -    -
+| | swimming........    0    0         | | tumbling........    0    0
+| | riding..........    -    -         | | vaulting........    0    0
+| | | horse.........    0    0         | | balancing.......    0    0
+| | | camel.........    0    0         | evaluating........    -    -
+| | climbing........    -    -         | | weapons.........    5   23
+| | | tree..........    0    0         | | armour..........    5   23
+| | | rock..........    0    0         | perception........    0    0
+| | | rope..........    0    0         | direction.........    0    0
+| | sailing.........    0    0         | health............   33  146
+| | following.......    -    -         | points............    0    0
+| | | pursuit.......    0    0</span></span><span class='skilltree' data-tree='fighting'><span class='tipbar treebar'><span class='treelabel'>Fighting</span><span class='copytip'>C</span></span><span class='tiptext'>=======SKILLS=======Level/Bonus================================================
+fighting............   65  197         | unarmed...........    7   38
+| melee.............   44  177         | | striking........    7   35
+| | dagger..........   15   87         | | grappling.......    7   38
+| | sword...........  141  244         | defence...........   77  194
+| | heavy-sword.....   10   57         | | parrying........  171  246
+| | axe.............   10   57         | | blocking........    8   43
+| | mace............  150  244         | | dodging.........   53  178
+| | flail...........   10   57         | special...........  116  212
+| | polearm.........   10   56         | | weapon..........  153  226
+| | misc............    9   51         | | unarmed.........   85  191
+| range.............    8   46         | | tactics.........  200  218
+| | thrown..........    8   46         | | mounted.........   26  122
+| | fired...........    8   46         | points............  140  238</span></span><span class='skilltree' data-tree='crafts'><span class='tipbar treebar'><span class='treelabel'>Crafts</span><span class='copytip'>C</span></span><span class='tiptext'>=======SKILLS=======Level/Bonus================================================
+crafts..............    2    -         | | plant...........    0    0
+| smithing..........   10   54         | | | edible........    0    0
+| | gold............   10   54         | | | herbal........    0    0
+| | silver..........   10   54         | | | milling.......    0    0
+| | black...........   14   76         | | | tree..........    0    0
+| | | tools.........   14   76         | | animal..........    0    0
+| | | weapons.......   14   76         | | | grooming......    0    0
+| | | armour........   14   76         | | | breeding......    0    0
+| | gem.............   10   54         | | | slaughtering..    0    0
+| | | cutting.......   10   54         | culinary..........    0    0
+| | | polishing.....   10   54         | | cooking.........    0    0
+| | | setting.......   10   54         | | baking..........    0    0
+| | locks...........   10   54         | | butchering......    0    0
+| mining............    0    0         | | preserving......    0    0
+| | gem.............    0    0         | | brewing.........    0    0
+| | ore.............    0    0         | | distilling......    0    0
+| | | panning.......    0    0         | medicine..........   15   70
+| | mineral.........    0    0         | | firstaid........   25  106
+| hunting...........    0    0         | | diagnosis.......   10   47
+| | tracking........    0    0         | | treatment.......   10   47
+| | fishing.........    0    0         | | | disease.......   10   47
+| | trapping........    0    0         | | | injury........   10   47
+Skills From 1 to 23 of 44 (52%) - return to continue, h for help.
+
+| | foraging........    0    0         | | | poison........   10   47
+| carpentry.........    0    0         | arts..............    0    0
+| | furniture.......    0    0         | | design..........    0    0
+| | coopering.......    0    0         | | calligraphy.....    0    0
+| | turning.........    0    0         | | drawing.........    0    0
+| | whittling.......    0    0         | | painting........    0    0
+| pottery...........    0    0         | | printing........    0    0
+| | forming.........    0    0         | | sculpture.......    0    0
+| | | throwing......    0    0         | | theatre.........    0    0
+| | | shaping.......    0    0         | music.............    0    0
+| | glazing.........    0    0         | | instruments.....    0    0
+| | staining........    0    0         | | | percussion....    0    0
+| | firing..........    0    0         | | | wind..........    0    0
+| materials.........    0    0         | | | stringed......    0    0
+| | tanning.........    0    0         | | | keyboard......    0    0
+| | leatherwork.....    2   10         | | | vocal.........    0    0
+| | weaving.........    0    0         | | special.........    0    0
+| | spinning........    0    0         | | theory..........    0    0
+| | needlework......    0    0         | | performance.....    0    0
+| | dyeing..........    0    0         | points............    0    0
+| husbandry.........    0    0</span></span></span></button>
+  </div>
+</aside>
+</header>
+
+<pre id="measure" style="color:#e6d39a;padding:12px"></pre>
+<script>
+const tip = document.getElementById('tip-skills');
+const texts = Array.from(tip.querySelectorAll('.tiptext'));
+const lines = [];
+texts.forEach((node) => {
+  node.textContent.split('\n').forEach((line) => lines.push(line));
+});
+const longest = lines.reduce((a, b) => a.length >= b.length ? a : b, '');
+const probe = document.createElement('span');
+probe.style.font = '13px Consolas, monospace';
+probe.style.whiteSpace = 'pre';
+probe.textContent = longest;
+document.body.appendChild(probe);
+const report = {
+  tipClient: tip.clientWidth,
+  tipScroll: tip.scrollWidth,
+  tipOffset: tip.offsetWidth,
+  longestChars: longest.length,
+  longestPx: Math.ceil(probe.getBoundingClientRect().width),
+  textClient: texts[0].clientWidth,
+  textScroll: texts[0].scrollWidth,
+  wrapped: texts.some((node) => node.scrollWidth > node.clientWidth + 1),
+  header: (texts[0].textContent.split('\n')[0] || '')
+};
+document.getElementById('measure').textContent = JSON.stringify(report, null, 2);
+</script>
+</body></html>

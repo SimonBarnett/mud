@@ -1,0 +1,15 @@
+from PIL import Image, ImageDraw
+import daftjunk_minimap as m
+
+img = Image.open(r"C:\mud\daftjunk\Ankh-Morpork.png").convert("RGB")
+crop = img.crop((500, 0, 640, 90)).resize((560, 360), Image.NEAREST)
+draw = ImageDraw.Draw(crop)
+for r in m.rooms("Ankh-Morpork"):
+    if 500 <= r["x"] <= 640 and 0 <= r["y"] <= 90:
+        x = (r["x"] - 500) * 4
+        y = r["y"] * 4
+        color = (255, 0, 0) if r["kind"] == "circle" else (0, 90, 220)
+        draw.ellipse((x - 3, y - 3, x + 3, y + 3), outline=color)
+        draw.text((x + 3, y + 4), f"{r['x']},{r['y']}", fill=(160, 0, 0))
+crop.save(r"C:\mud\_am-fastlane-north.png")
+print("saved")

@@ -1,0 +1,48 @@
+query: How do I buy one extra life at Pishe's pool in Ankh-Morpork? What is the exact toss command, temple entry fee, and whether constitution must be restored afterward?
+
+context:
+Barleyfold is in Bing's Bank on Upper Broadway. Shoulder pouch holds 3 Ankh-Morpork royals. Purse holds 4 ten-dollars and 29 dollars. User asked to buy one life.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: How do I buy one extra life at Pishe's pool in Ankh-Morpork? What is the exact toss command, temple entry fee, and whether constitution must be restored afterward? Barleyfold is in Bing's Bank on Upper Broadway. Shoulder pouch holds 3 Ankh-Morpork royals. Purse holds 4 ten-dollars and 29 dollars. User asked to buy one life.
+How do I buy one extra life at Pishe's pool in Ankh-Morpork? What is the exact toss command, temple entry fee, and whether constitution must be restored afterward?
+
+Barleyfold is in Bing's Bank on Upper Broadway. Shoulder pouch holds 3 Ankh-Morpork royals. Purse holds 4 ten-dollars and 29 dollars. User asked to buy one life.
+AI Mode reply for How do I buy one extra life at Pishe's pool in Ankh-Morpork? What is the exact toss command, temple entry fee, and whether constitution must be restored afterward? Barleyfold is in Bing's Bank on Upper Broadway. Shoulder pouch holds 3 Ankh-Morpork royals. Purse holds 4 ten-dollars and 29 dollars. User asked to buy one life.
+in Ankh-Morpork, use toss 1 royal into pool, pay a temple entrance fee of 1p per guild level, and restore your Constitution afterward
+How do I buy one extra life at Pishe's pool in Ankh-Morpork? What is the exact toss command, temple entry fee, and whether constitution must be restored afterward?
+
+Barleyfold is in Bing's Bank on Upper Broadway. Shoulder pouch holds 3 Ankh-Morpork royals. Purse holds 4 ten-dollars and 29 dollars. User asked to buy one life.
+AI Mode reply for How do I buy one extra life at Pishe's pool in Ankh-Morpork? What is the exact toss command, temple entry fee, and whether constitution must be restored afterward? Barleyfold is in Bing's Bank on Upper Broadway. Shoulder pouch holds 3 Ankh-Morpork royals. Purse holds 4 ten-dollars and 29 dollars. User asked to buy one life.
+To buy one extra life at Pishe's pool in Discworld MUD, go to the rock pool northwest of the main entrance in Pishe Gardens and type toss 1 royal into pool (or toss a royal into pool). 
+Step-by-Step Guide
+Check your inventory and health. Ensure you are at full strength before buying a life. Your shoulder pouch already holds 3 Ankh-Morpork royals, which is plenty—though you may need to get royal from pouch first so it is in your hands/main inventory. 
+Travel to Pishe Gardens. From Bing's Bank on Upper Broadway, head north toward the Mended Drum/Plaza of Broken Symmetry, cross the River Ankh (via Contract Bridge or Lost Bridge), and make your way northwest to Apothecary Gardens on Salis Street. 
+Enter the Temple of Pishe. Walk west through the entrance of Pishe Gardens.
+Entry Fee: The exact amount is not fixed—it scales based on your guild level / proficiency in your trade. Ghosts, Pishites, and adventurers enter for free. With 4 ten-dollars and 29 dollars (AM$69) in your purse, you should easily cover the fee unless you are a very high-level non-Pishite. 
+Buy the life. From the main entrance room (where Tore Kare stands), move northwest into the natural rock pool and run:
+toss 1 royal into pool 
+Restore your Constitution. Buying a life drains a significant amount of Constitution (e.g., -7 Con).
+Is a restore required afterward? It is not strictly required to survive a single purchase as long as your starting Constitution is high enough not to drop to 0, but it is strongly recommended. You must get a restore before buying a second life, or the additional Constitution loss can kill you.
+How to restore: Ask a Pishite priest to cast Restore on you, or slide down the water slide inside the temple (after paying respects to Pishe, requiring adventuring.acrobatics.balancing). 
+Would you like the exact room-by-room speedwalk directions from Upper Broadway to Apothecary Gardens, or details on Barleyfold's guild and Constitution to check if a restore is immediately necessary?
+AI responses may include mistakes. Learn more
+Discworld MUD Wiki
+Buying lives - Discworld MUD Wiki
+3 Jan 2025 — Lives can now be purchased in the natural rock pool northwest of the main entrance to the Pishe Gardens. To see how to do this, us...
+WordPress.com
+The Pool of Pishe - The Adventurers' Guide to the Discworld MUD
+To purchase extra lifetimes, proceed directly to Apothecary Gardens in Salis Street, within which may be found the Temple of Pishe...
+Discworld MUD Wiki
+Pishe Waterpark
+14 Jun 2023 — There is a pool where you can buy lives northwest of Tore Kare. you can get a restore by sliding down it. Tore Kare will provide p...
+Skip to previous prompt
+AI Mode response is ready

@@ -1,0 +1,53 @@
+query: Discworld MUD: given these skills, which fighting skill should I train next with XP?
+
+context:
+parrying 120, sword 110, special weapon 112, tactics 155
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Discworld MUD: given these skills, which fighting skill should I train next with XP? parrying 120, sword 110, special weapon 112, tactics 155
+Discworld MUD: given these skills, which fighting skill should I train next with XP?
+
+parrying 120, sword 110, special weapon 112, tactics 155
+AI Mode reply for Discworld MUD: given these skills, which fighting skill should I train next with XP? parrying 120, sword 110, special weapon 112, tactics 155
+I would spend your XP on fighting.melee.sword first to bring it in line with your defence, followed closely by fighting.special.weapon.
+Your tactics (155) is already well ahead of the rest of your combat skills, so spending XP there right now gives diminishing returns compared to catching up your offence.
+Discworld MUD: given these skills, which fighting skill should I train next with XP?
+
+parrying 120, sword 110, special weapon 112, tactics 155
+AI Mode reply for Discworld MUD: given these skills, which fighting skill should I train next with XP? parrying 120, sword 110, special weapon 112, tactics 155
+I would train 
+[Highlight start]
+fighting.melee.sword
+[Highlight end]
+ next with XP, bringing it up to match your fighting.defence.parrying (120).
+Priority Breakdown
+1. Sword (110 -> 120). Because sword is your lowest skill, it is the cheapest to advance in XP and directly increases your hit chance and base damage with swords. Raising it also makes your weapon specials land more reliably, as specials still depend on your underlying weapon check.
+2. Parrying (120 -> 130+). Keep your primary defence slightly ahead of or equal to your weapon skill to minimize incoming damage and reduce the action point cost of defending when you win the parry check by a larger margin. Once sword hits 120, push both sword and parrying up together.
+3. Special Weapon (112). Hold off on spending XP here unless you are actively failing to prepare a specific command you rely on (such as impale, crush, or slash). Your current level already exceeds the minimum level requirements for standard weapon commands.
+4. Tactics (155). Leave tactics alone for now. At 155, it is already well ahead of your combat skills, giving you plenty of action point efficiency, and it will naturally pick up Theory/Practice (TM) gains while you fight. 
+Practical Caveat
+Check your guild level. If you are approaching Guild Level 50, advancing fighting.points or pushing combat primaries too quickly can push you past the threshold where Godmother services begin costing lives.
+Lean on TMs. Sword and parrying are two of the easiest skills to get TMs in through regular combat, so spending XP to get sword over a plateau—then fighting slightly tougher NPCs—will stretch your XP further. 
+If you share your guild/specialisation, your stat rearrange, and whether you are trying to stay under Guild Level 50, I can give you exact target levels and bonus breakpoints to aim for.
+AI responses may include mistakes. Learn more
++2
+WordPress.com
+Fighting Skills - The Adventurers' Guide to the Discworld MUD
+From the moment your Guild Level reaches 50, You can advance your chosen fighting skill set ・ the stat dependencies breakdown for ...
+Discworld MUD Wiki
+Fighting (skill tree) - Discworld MUD Wiki
+26 Mar 2023 — is used to determine a player's ability when using melee weapons. is the skill used to determine a player's ability in melee comba...
+Discworld MUD Wiki
+Fighting.special.tactics - Discworld MUD Wiki
+15 Oct 2026 — | Con Dex Int Str Wis 0 0 3 0 2 | tactics is a skill which has a strong influence on how rapidly one is able to act in combat. Thi...
+Show all
+Skip to previous prompt
+AI Mode response is ready

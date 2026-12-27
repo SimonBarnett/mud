@@ -1,0 +1,63 @@
+query: Discworld MUD horse retrophrenology and how to use the horse doctor
+
+context:
+Character: Barleyfold, Palace Guard.
+Mount: rented Copperhead mining pony stallion, blood bay horse named dobin, from Prinscilla on King's Down, Ankh-Morpork.
+Current horse state: the ghost of a blood bay horse is following Barleyfold. treat dobin at the Horsespital replied: The ghost of a blood bay horse is too dead for medical treatment to help now. What he needs is a priest.
+Last live traits (2026-12-26, assess dobin traits): Vitality Moderate, Speed Very low, Intuition Low, Strength Very low, Docility High.
+Last live needs: Burden Empty, Fibre Low after feeding, Calories Full, Cleanliness Moderate, Stamina Full.
+Riding: adventuring.movement.riding.horse was 25/127 before later lessons.
+Horsespital: south of Prinscilla's draughty stable on King's Down. Doughnut Jimmy is the horse doctor. Room help syntax: treat <mount>. Description: get horses treated for various ailments; ask the horse doctor.
+Player advice already heard in game from Funk E Rhythm:
+- Go to a stable and 'su', then retro the horse's docility up higher so it is easier to lead and command.
+- Retro is used to modify a horse's traits.
+- If you do it at the stables in AM, get the horse doctor to treat the horse afterwards, because using the retro gives it some negative stats for a short while.
+- The horse doctor can also resurrect a horse, but that leaves resurrection sickness.
+Need researched facts: how horse retrophrenology works on Discworld MUD, exact commands, where to do it, cost, which traits can be changed, side effects, and how to use the horse doctor / Horsespital, including treat syntax, cost, what it heals, and whether a ghost horse can be treated or must be resurrected first.
+
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Discworld MUD horse retrophrenology and how to use the horse doctor Character: Barleyfold, Palace Guard. Mount: rented Copperhead mining pony stallion, blood bay horse named dobin, from Prinscilla on King's Down, Ankh-Morpork. Current horse state: the ghost of a blood bay horse is following Barleyfold. treat dobin at the Horsespital replied: The ghost of a blood bay horse is too dead for medical treatment to help now. What he needs is a priest. Last live traits (2026-12-26, assess dobin traits): Vitality Moderate, Speed Very low, Intuition Low, Strength Very low, Docility High. Last live needs: Burden Empty, Fibre Low after feeding, Calories Full, Cleanliness Moderate, Stamina Full. Riding: adventuring.movement.riding.horse was 25/127 before later lessons. Horsespital: south of Prinscilla's draughty stable on King's Down. Doughnut Jimmy is the horse doctor. Room help syntax: treat <mount>. Description: get horses treated for various ailments; ask the horse doctor. Player advice already heard in game from Funk E Rhythm: - Go to a stable and 'su', then retro the horse's docility up higher so it is easier to lead and command. - Retro is used to modify a horse's traits. - If you do it at the stables in AM, get the horse doctor to treat the horse afterwards, because using the retro gives it some negative stats for a short while. - The horse doctor can also resurrect a horse, but that leaves resurrection sickness. Need researched facts: how horse retrophrenology works on Discworld
+Discworld MUD horse retrophrenology and how to use the horse doctor
+
+Character: Barleyfold, Palace Guard.
+Mount: rented Copperhead mining pony stallion, blood bay horse named dobin, from Prinscilla on King's Down, Ankh-Morpork.
+Current horse state: the ghost of a blood bay horse is following Barleyfold. treat dobin at the Horsespital replied: The ghost of a blood bay horse is too dead for medical treatment to help now. What he needs is a priest.
+Last live traits (2026-12-26, assess dobin traits): Vitality Moderate, Speed Very low, Intuition Low, Strength Very low, Docility High.
+Last live needs: Burden Empty, Fibre Low after feeding, Calories Full, Cleanliness Moderate, Stamina Full.
+Riding: adventuring.movement.riding.horse was 25/127 before later lessons.
+Horsespital: south of Prinscilla's draughty stable on King's Down. Doughnut Jimmy is the horse doctor. Room help syntax: treat <mount>. Description: get horses treated for various ailments; ask the horse doctor.
+Player advice already heard in game from Funk E Rhythm:
+- Go to a stable and 'su', then retro the horse's docility up higher so it is easier to lead and command.
+- Retro is used to modify a horse's traits.
+- If you do it at the stables in AM, get the horse doctor to treat the horse afterwards, because using the retro gives it some negative stats for a short while.
+- The horse doctor can also resurrect a horse, but that leaves resurrection sickness.
+Need researched facts: how horse retrophrenology works on Discworld
+AI Mode reply for Discworld MUD horse retrophrenology and how to use the horse doctor Character: Barleyfold, Palace Guard. Mount: rented Copperhead mining pony stallion, blood bay horse named dobin, from Prinscilla on King's Down, Ankh-Morpork. Current horse state: the ghost of a blood bay horse is following Barleyfold. treat dobin at the Horsespital replied: The ghost of a blood bay horse is too dead for medical treatment to help now. What he needs is a priest. Last live traits (2026-12-26, assess dobin traits): Vitality Moderate, Speed Very low, Intuition Low, Strength Very low, Docility High. Last live needs: Burden Empty, Fibre Low after feeding, Calories Full, Cleanliness Moderate, Stamina Full. Riding: adventuring.movement.riding.horse was 25/127 before later lessons. Horsespital: south of Prinscilla's draughty stable on King's Down. Doughnut Jimmy is the horse doctor. Room help syntax: treat <mount>. Description: get horses treated for various ailments; ask the horse doctor. Player advice already heard in game from Funk E Rhythm: - Go to a stable and 'su', then retro the horse's docility up higher so it is easier to lead and command. - Retro is used to modify a horse's traits. - If you do it at the stables in AM, get the horse doctor to treat the horse afterwards, because using the retro gives it some negative stats for a short while. - The horse doctor can also resurrect a horse, but that leaves resurrection sickness. Need researched facts: how horse retrophrenology works on Discworld
+Discworld MUD horse retrophrenology and how to use the horse doctor
+
+Character: Barleyfold, Palace Guard.
+Mount: rented Copperhead mining pony stallion, blood bay horse named dobin, from Prinscilla on King's Down, Ankh-Morpork.
+Current horse state: the ghost of a blood bay horse is following Barleyfold. treat dobin at the Horsespital replied: The ghost of a blood bay horse is too dead for medical treatment to help now. What he needs is a priest.
+Last live traits (2026-12-26, assess dobin traits): Vitality Moderate, Speed Very low, Intuition Low, Strength Very low, Docility High.
+Last live needs: Burden Empty, Fibre Low after feeding, Calories Full, Cleanliness Moderate, Stamina Full.
+Riding: adventuring.movement.riding.horse was 25/127 before later lessons.
+Horsespital: south of Prinscilla's draughty stable on King's Down. Doughnut Jimmy is the horse doctor. Room help syntax: treat <mount>. Description: get horses treated for various ailments; ask the horse doctor.
+Player advice already heard in game from Funk E Rhythm:
+- Go to a stable and 'su', then retro the horse's docility up higher so it is easier to lead and command.
+- Retro is used to modify a horse's traits.
+- If you do it at the stables in AM, get the horse doctor to treat the horse afterwards, because using the retro gives it some negative stats for a short while.
+- The horse doctor can also resurrect a horse, but that leaves resurrection sickness.
+Need researched facts: how horse retrophrenology works on Discworld MUD, exact commands, where to do it, cost, which traits can be changed, side effects, and how to use the horse doctor / Horsespital, including treat syntax, cost, what it heals, and whether a ghost horse can be treated or must be resurrected first.
+Searching 
+AI Mode reply for Discworld MUD horse retrophrenology and how to use the horse doctor Character: Barleyfold, Palace Guard. Mount: rented Copperhead mining pony stallion, blood bay horse named dobin, from Prinscilla on King's Down, Ankh-Morpork. Current horse state: the ghost of a blood bay horse is following Barleyfold. treat dobin at the Horsespital replied: The ghost of a blood bay horse is too dead for medical treatment to help now. What he needs is a priest. Last live traits (2026-12-26, assess dobin traits): Vitality Moderate, Speed Very low, Intuition Low, Strength Very low, Docility High. Last live needs: Burden Empty, Fibre Low after feeding, Calories Full, Cleanliness Moderate, Stamina Full. Riding: adventuring.movement.riding.horse was 25/127 before later lessons. Horsespital: south of Prinscilla's draughty stable on King's Down. Doughnut Jimmy is the horse doctor. Room help syntax: treat <mount>. Description: get horses treated for various ailments; ask the horse doctor. Player advice already heard in game from Funk E Rhythm: - Go to a stable and 'su', then retro the horse's docility up higher so it is easier to lead and command. - Retro is used to modify a horse's traits. - If you do it at the stables in AM, get the horse doctor to treat the horse afterwards, because using the retro gives it some negative stats for a short while. - The horse doctor can also resurrect a horse, but that leaves resurrection sickness. Need researched facts: how horse retrophrenology works on Discworld MUD, exact commands, where to do it, cost, which traits can be changed, side effects, and how to use the horse doctor / Horsespital, including treat syntax, cost, what it heals, and whether a ghost horse can be treated or must be resurrected first.
+Skip to previous prompt
+AI Mode is thinking about your query 

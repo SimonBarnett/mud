@@ -1,0 +1,56 @@
+query: Why does lead horse fail with 'having none of it' in Discworld MUD, and what makes a rented horse start following? Does low horse riding, empty fibre, or low GP cause it? What should I do until the horse follows?
+
+context:
+Barleyfold horse riding was 25/127 earlier. Blood bay horse dobin is present on the Plaza of Broken Moons. Repeated lead dobin replies: You try to convince the blood bay horse to follow you, but he is having none of it. Some attempts reply: You don't feel up to leading the blood bay horse right now. A score check showed 304 of 304 guild points. Horse was assessed Burden Empty, Fibre Empty, Calories Full, Cleanliness Moderate, Stamina Full. Since then two Gammer Smith apples and one handful of oats were fed. Horse riding skill and current GP should be checked live.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Why does lead horse fail with 'having none of it' in Discworld MUD, and what makes a rented horse start following? Does low horse riding, empty fibre, or low GP cause it? What should I do until the horse follows? Barleyfold horse riding was 25/127 earlier. Blood bay horse dobin is present on the Plaza of Broken Moons. Repeated lead dobin replies: You try to convince the blood bay horse to follow you, but he is having none of it. Some attempts reply: You don't feel up to leading the blood bay horse right now. A score check showed 304 of 304 guild points. Horse was assessed Burden Empty, Fibre Empty, Calories Full, Cleanliness Moderate, Stamina Full. Since then two Gammer Smith apples and one handful of oats were fed. Horse riding skill and current GP should be checked live.
+Why does lead horse fail with 'having none of it' in Discworld MUD, and what makes a rented horse start following? Does low horse riding, empty fibre, or low GP cause it? What should I do until the horse follows?
+
+Barleyfold horse riding was 25/127 earlier. Blood bay horse dobin is present on the Plaza of Broken Moons. Repeated lead dobin replies: You try to convince the blood bay horse to follow you, but he is having none of it. Some attempts reply: You don't feel up to leading the blood bay horse right now. A score check showed 304 of 304 guild points. Horse was assessed Burden Empty, Fibre Empty, Calories Full, Cleanliness Moderate, Stamina Full. Since then two Gammer Smith apples and one handful of oats were fed. Horse riding skill and current GP should be checked live.
+AI Mode reply for Why does lead horse fail with 'having none of it' in Discworld MUD, and what makes a rented horse start following? Does low horse riding, empty fibre, or low GP cause it? What should I do until the horse follows? Barleyfold horse riding was 25/127 earlier. Blood bay horse dobin is present on the Plaza of Broken Moons. Repeated lead dobin replies: You try to convince the blood bay horse to follow you, but he is having none of it. Some attempts reply: You don't feel up to leading the blood bay horse right now. A score check showed 304 of 304 guild points. Horse was assessed Burden Empty, Fibre Empty, Calories Full, Cleanliness Moderate, Stamina Full. Since then two Gammer Smith apples and one handful of oats were fed. Horse riding skill and current GP should be checked live.
+Why does lead horse fail with 'having none of it' in Discworld MUD, and what makes a rented horse start following? Does low horse riding, empty fibre, or low GP cause it? What should I do until the horse follows?
+
+Barleyfold horse riding was 25/127 earlier. Blood bay horse dobin is present on the Plaza of Broken Moons. Repeated lead dobin replies: You try to convince the blood bay horse to follow you, but he is having none of it. Some attempts reply: You don't feel up to leading the blood bay horse right now. A score check showed 304 of 304 guild points. Horse was assessed Burden Empty, Fibre Empty, Calories Full, Cleanliness Moderate, Stamina Full. Since then two Gammer Smith apples and one handful of oats were fed. Horse riding skill and current GP should be checked live.
+AI Mode reply for Why does lead horse fail with 'having none of it' in Discworld MUD, and what makes a rented horse start following? Does low horse riding, empty fibre, or low GP cause it? What should I do until the horse follows? Barleyfold horse riding was 25/127 earlier. Blood bay horse dobin is present on the Plaza of Broken Moons. Repeated lead dobin replies: You try to convince the blood bay horse to follow you, but he is having none of it. Some attempts reply: You don't feel up to leading the blood bay horse right now. A score check showed 304 of 304 guild points. Horse was assessed Burden Empty, Fibre Empty, Calories Full, Cleanliness Moderate, Stamina Full. Since then two Gammer Smith apples and one handful of oats were fed. Horse riding skill and current GP should be checked live.
+The 
+[Highlight start]
+lead command fails with "having none of it" because your adventuring.movement.riding.horse skill bonus is too low
+[Highlight end]
+ (at 25/127, your bonus is well below the ~190+ typically needed to reliably lead even a very docile horse), while "You don't feel up to leading" is a standard command cooldown or GP check rather than a permanent block. 
+Why Each Message Happens
+"Having none of it" (Skill Check Failure). Leading a horse requires a skill check in adventuring.movement.riding.horse modified by the horse's docility trait; the Discworld MUD Wiki recommends at least a 190 bonus just to reliably lead a very high-docility horse.
+"Don't feel up to leading right now" (Cooldown / GP). Spamming lead triggers a short action cooldown or temporarily drains the small amount of guild points (GP) the attempt consumes, which quickly regenerates back to your 304 maximum.
+Empty Fibre vs. Following. An empty fibre stat does not directly block lead—the Discworld MUD Wiki notes that feeding apples temporarily boosts docility by +5 for about 500 seconds (giving +12% fibre and +3% calories each), which slightly lowers the skill difficulty, though your current riding bonus is still far below the threshold. 
+What to Do Until Dobin Follows
+Check your live skill bonus. Run skills adventuring.movement.riding.horse to confirm your exact current bonus.
+Train your riding skill first. Spend XP at your guild or a teacher to raise adventuring.movement.riding.horse toward a 180–190+ bonus (which also gives you Taskmaster opportunities when attempting lead at that range).
+Feed hay and apples for upkeep and docility. Keep feeding hay (+20% fibre per handful without risking overweight) so Dobin stays healthy, and feed an apple right before attempting lead for the temporary +5 docility boost (avoid overfeeding apples, as each adds 1%–2% toothache).
+Groom Dobin if needed. Use a grooming kit (groom dobin) if his cleanliness drops further to prevent illness penalties to his traits.
+Rent a higher-docility breed if necessary. If Dobin's hidden docility trait is low, you may want to return him to Prinscilla at the King's Down stable and look for a high-docility breed like a Copperhead mining pony (chestnut horse) once your skill is higher. 
+If you share:
+Your current adventuring.movement.riding.horse bonus (from skills ad.mo.ri.ho)
+Your guild (to see if riding is a primary skill)
+I can help estimate how many levels you need to train before Dobin will reliably follow.
+AI responses may include mistakes. Learn more
++2
+Discworld MUD Wiki
+Mounts
+3 Jan 2026 — it is recommended you do not buy a horse before developing substantial bonuses in the relevant skills: adventuring. movement. ridi...
+Discworld MUD Wiki
+Adventuring.movement.riding.horse
+8 Apr 2025 — horse is a skill used to determine a player's ability to mount and ride a horse. This may never happen: Mounting and riding horses...
+discworld.atuin.net
+Discworld MUD
+[needs] assess mount health assess mount traits
+Show all
+Skip to previous prompt
+AI Mode response is ready

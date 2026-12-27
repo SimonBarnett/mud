@@ -1,0 +1,57 @@
+query: How do you feed oats to a rented horse in Discworld MUD? What is the exact item name and feed command?
+
+context:
+Barleyfold is with the blood bay horse dobin on the Plaza of Broken Moons. Two Gammer Smith apples were already fed with feed 1 apple to dobin. Two medium-sized burlap sacks were taken from Jonas vault and put in the backpack. Need the oats item name and the feed syntax.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: How do you feed oats to a rented horse in Discworld MUD? What is the exact item name and feed command? Barleyfold is with the blood bay horse dobin on the Plaza of Broken Moons. Two Gammer Smith apples were already fed with feed 1 apple to dobin. Two medium-sized burlap sacks were taken from Jonas vault and put in the backpack. Need the oats item name and the feed syntax.
+How do you feed oats to a rented horse in Discworld MUD? What is the exact item name and feed command?
+
+Barleyfold is with the blood bay horse dobin on the Plaza of Broken Moons. Two Gammer Smith apples were already fed with feed 1 apple to dobin. Two medium-sized burlap sacks were taken from Jonas vault and put in the backpack. Need the oats item name and the feed syntax.
+AI Mode reply for How do you feed oats to a rented horse in Discworld MUD? What is the exact item name and feed command? Barleyfold is with the blood bay horse dobin on the Plaza of Broken Moons. Two Gammer Smith apples were already fed with feed 1 apple to dobin. Two medium-sized burlap sacks were taken from Jonas vault and put in the backpack. Need the oats item name and the feed syntax.
+In Discworld MUD, the oats item inside a sack of oats is called oats (measured in handfuls, e.g., handful of oats), and the command to feed them is feed oats to <mount> or feed <number> handfuls of oats to <mount>. 
+Step-by-Step Feeding Guide
+Check the sack contents. Run look in sacks in backpack to confirm the medium-sized burlap sacks contain oats rather than hay.
+Retrieve the oats. Take a portion out of the sack in your backpack with get 1 handful of oats from sack in backpack (or get oats from sack in backpack).
+Feed Dobin. Give the oats to your horse using feed oats to dobin or feed 1 handful of oats to dobin.
+Monitor calorie levels. Run assess dobin needs after feeding, as each handful of oats adds +20% calories and +5% fibre, and pushing calories over 100% will make the horse overweight. 
+If you're still having trouble feeding Dobin, let me know:
+The exact output message from look in sacks in backpack
+I can help troubleshoot the exact parser syntax for your items.
+Discworld MUD Wiki
+Mounts - Discworld MUD Wiki
+3 Jan 2026 — # Stables & facilities Horse supplies sold (unless otherwise noted all clothing are for horses) Bes Pelargic Highe Redge Street, n...
+discworld.atuin.net
+Discworld MUD
+Name mount - a noble companion * Syntax lead mount dismount … assess mount [needs] assess mount health assess mount traits
+How do you feed oats to a rented horse in Discworld MUD? What is the exact item name and feed command?
+
+Barleyfold is with the blood bay horse dobin on the Plaza of Broken Moons. Two Gammer Smith apples were already fed with feed 1 apple to dobin. Two medium-sized burlap sacks were taken from Jonas vault and put in the backpack. Need the oats item name and the feed syntax.
+AI Mode reply for How do you feed oats to a rented horse in Discworld MUD? What is the exact item name and feed command? Barleyfold is with the blood bay horse dobin on the Plaza of Broken Moons. Two Gammer Smith apples were already fed with feed 1 apple to dobin. Two medium-sized burlap sacks were taken from Jonas vault and put in the backpack. Need the oats item name and the feed syntax.
+In Discworld MUD, the item name is oats (measured in handfuls, such as handful of oats), and the command to feed them is feed oats to <mount> or feed 1 handful of oats to <mount>. 
+Step-by-Step Feeding Guide
+Check the sack contents. Run look in sacks in backpack to confirm that the medium-sized burlap sacks contain oats rather than hay.
+Retrieve a portion. Take a handful out of the sack in your backpack using get 1 handful of oats from sack in backpack (or get oats from sack in backpack).
+Feed Dobin. Give the portion to your horse with feed 1 handful of oats to dobin or feed oats to dobin.
+Monitor calorie levels. Check assess dobin needs after feeding, as each handful of oats adds +20% calories and +5% fibre, and pushing calories above 100% causes the horse to become overweight. 
+If the command doesn't work as expected, let me know:
+The exact description shown when you run look in sacks in backpack
+Any parser error message returned by the feed command
+I can help adjust the exact item noun or container syntax for your inventory.
+AI responses may include mistakes. Learn more
+Discworld MUD Wiki
+Mounts - Discworld MUD Wiki
+3 Jan 2026 — Feeding oats raises +20% calories and +5% fibre for one handful of oats. If this raises calories above 100%, then it becomes overw...
+discworld.atuin.net
+Discworld MUD - /doc/object/mount
+mount - a noble companion. Syntax. lead mount dismount … feed to groom assess mount [needs] assess mount health assess mount...
+Skip to previous prompt
+AI Mode response is ready

@@ -1,0 +1,82 @@
+nose stall on Tenth Egg Street
+1. northeast -> Tenth Egg Street at the nose stall
+2. southeast -> Tenth Egg Street with the repressed hilarity
+3. southeast -> Tenth Egg Street at Drastic OverHaul
+4. southeast -> Tenth Egg Street running northwest
+5. east -> Tenth Egg Street running southeast
+6. southeast -> Tenth Egg Street on the northwest curve
+7. southeast -> Tenth Egg Street at the clothes shop
+8. east -> Tenth Egg Street east of the curve
+9. east -> Kicklebury Street at Tenth Egg Street
+10. northeast -> Kicklebury Street near Tenth Egg Street
+11. north -> Kicklebury Street with a shop off the map
+12. northeast -> Kicklebury Street after the south turn
+13. north -> Kicklebury Street before the south turn
+14. northeast -> Kicklebury Street on the south curve
+15. northeast -> Kicklebury Street running southwest
+16. north -> Kicklebury Street curving south again
+17. northeast -> Kicklebury Street south of Goose Gate
+18. north -> Goose Gate stalls toward Kicklebury Street
+19. northeast -> Goose Gate
+20. north -> Kicklebury Street at the Goose Gate corner
+21. northeast -> Kicklebury Street toward Goose Gate
+22. north -> Kicklebury Street on the curve
+23. northeast -> Kicklebury Street north of the curve
+24. north -> Attic Bee at Kicklebury Street
+25. east -> Attic Bee Street near Kicklebury Street
+26. east -> Attic Bee Street curving toward the west
+27. southeast -> Attic Bee Street with a house to the south
+28. east -> Attic Bee Street toward Five Ways
+29. east -> Middle of Attic Bee Street
+30. southeast -> Attic Bee Street at the juice bar
+31. east -> Attic Bee Street at the Bird of Paradise bank
+32. east -> Attic Bee Street at Carte's Card Emporium
+33. east -> Attic Bee Street near the east end
+34. east -> East end of Attic Bee Street
+35. east -> Short Street at Small Gods and Attic Bee
+36. east -> Small Gods just east of Short Street
+37. east -> Small Gods west of Heroes Street
+38. east -> Small Gods at Heroes Street
+39. east -> Small Gods near Heroes Street
+40. northeast -> Small Gods at Baker Street and Bookkeepers
+41. east -> Street of Small Gods at the Temple of Gapp
+42. east -> Street of Small Gods west of the temples
+43. east -> Street of Small Gods at the Temple of Small Gods
+44. east -> Street of Small Gods in the temple section
+45. east -> Street of Small Gods between Sek and Gufnork
+46. northeast -> Street of Small Gods northeast of Sek and Gufnork
+47. east -> Street of Small Gods by the lit shop
+48. east -> Street of Small Gods by the templettes
+49. northeast -> Street of Small Gods by the preacher's box
+50. east -> Street of Small Gods by the Lady's chasm
+51. east -> Street of Small Gods just southwest of Upper Broadway
+52. northeast -> Upper Broadway at the Street of Small Gods
+53. northwest -> Upper Broadway between the palace and Small Gods
+54. northwest -> Northwestern extreme of Upper Broadway
+55. northeast -> this is turnwise broadway with the upper broadway fork just to the * southwest; the road also continues northeast past a large piece of / wall
+56. northeast -> this is turnwise broadway which extends north and southwest from \ / \ here
+57. north -> this is turnwise broadway which extends northwest towards the maul and south from here
+58. northwest -> Southeast corner of Turnwise Broadway and the Maul
+59. north -> Southwestern point of the Maul
+60. northeast -> Middle of the Maul
+61. northeast -> this is somewhere on the maul, a wide avenue that connects turnwise broadway to the plaza of broken moons
+62. east -> this is the northeastern end of the maul, where it connects with the plaza of broken moons
+63. north -> Northeastern side of the Maul
+64. east -> southwest side of the Plaza of Broken Moons
+65. north -> here on the west side of the plaza of broken moons, the action is \ still as frantic as the rest
+66. east -> middle of the plaza of broken moons
+67. southeast -> the eastern side of plaza of broken moons is just as busy as the rest of this area
+68. northwest -> maze of stalls
+69. northeast -> the northeast corner of the plaza of broken moons is no escape from the hustle and bustle of this huge market area
+70. west -> huge open area where the plaza of broken moons combines
+71. southeast -> this section on the eastern side of the plaza of broken moons provides a much needed escape route to the east along hopper street, especially for those needing to get away from the
+72. east -> this is the west end of hopper street, just to the west lies the plaza of broken moons
+73. east -> hopper street continues west, where the lively area known as the plaza of broken moons lies, and northeast, up towards the river
+74. northeast -> * one or two people wander past, apparently heading somewhere
+75. northwest -> \ it is a very chilly secundus spring's night with almost no wind and -*- a beautifully clear sky
+76. north -> washer way runs straight
+77. northwest -> washer way continues to the northwest
+78. northwest -> washer way just off unreal estate
+79. northwest -> southeasternmost part of unreal estate
+80. west -> southern edge of unreal estate
+81. north -> middle of unreal estate

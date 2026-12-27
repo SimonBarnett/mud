@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MudletPackage>
+<MudletPackage version="1.001">
+	<TriggerPackage />
+	<TimerPackage />
+	<AliasPackage />
+	<ActionPackage />
+	<ScriptPackage>
+		<Script isActive="yes" isFolder="no">
+			<name>dwmap</name>
+			<packageName></packageName>
+			<script>-- **********************************************************************
+-- * QUOW STANDALONE MAPPER (v1.7 - Robust GMCP Recovery)              *
+-- **********************************************************************
+
+-- 1. Metadata
+QUOW_MAP_DATA = QUOW_MAP_DATA or {
+    [1]  = { name = 'Ankh-Morpork',            grid = 14, file = 'am.png' },
+    [2]  = { name = 'AM Assassins',            grid = 28, file = 'am_assassins.png' },
+    [3]  = { name = 'AM Buildings',            grid = 25, file = 'am_buildings.png' },
+    [4]  = { name = 'AM Cruets',               grid = 24, file = 'am_cruets.png' },
+    [5]  = { name = 'AM Docks',                grid = 14, file = 'am_docks.png' },
+    [6]  = { name = 'AM Guilds',               grid = 28, file = 'am_guilds.png' },
+    [7]  = { name = 'AM Isle of Gods',         grid = 24, file = 'am_isle_gods.png' },
+    [8]  = { name = 'Shades Maze',             grid = 80, file = 'am_shades.png' },
+    [9]  = { name = 'Temple of Small Gods',    grid = 24, file = 'am_smallgods.png' },
+    [10] = { name = 'AM Temples',              grid = 24, file = 'am_temples.png' },
+    [11] = { name = 'AM Thieves',              grid = 28, file = 'am_thieves.png' },
+    [12] = { name = 'Unseen University',       grid = 28, file = 'am_uu.png' },
+    [13] = { name = 'AM Warriors',             grid = 32, file = 'am_warriors.png' },
+    [14] = { name = 'Pseudopolis Watch House', grid = 24, file = 'am_watch_house.png' },
+    [15] = { name = "Magpyr's Castle",          grid = 20, file = 'magpyr.png' },
+    [16] = { name = 'Bois',                     grid = 14, file = 'bois.png' },
+    [17] = { name = 'Bes Pelargic',             grid = 14, file = 'bp.png' },
+    [18] = { name = 'BP Buildings',             grid = 24, file = 'bp_buildings.png' },
+    [19] = { name = 'BP Estates',               grid = 14, file = 'bp_estates.png' },
+    [20] = { name = 'BP Wizards',               grid = 20, file = 'bp_wizards.png' },
+    [21] = { name = 'Brown Islands',            grid = 28, file = 'brown_islands.png' },
+    [22] = { name = "Death's Domain",           grid = 28, file = 'deaths_domain.png' },
+    [23] = { name = 'Djelibeybi',                grid = 14, file = 'djb.png' },
+    [24] = { name = 'IIL - DJB Wizards',        grid = 28, file = 'djb_wizards.png' },
+    [25] = { name = 'Ephebe',                    grid = 14, file = 'ephebe.png' },
+    [26] = { name = 'Ephebe Underdocks',        grid = 14, file = 'ephebe_under.png' },
+    [27] = { name = 'Genua',                     grid = 14, file = 'genua.png' },
+    [28] = { name = 'Genua Sewers',              grid = 21, file = 'genua_sewers.png' },
+    [29] = { name = 'GRFLX Caves',               grid = 20, file = 'grflx.png' },
+    [30] = { name = 'Hashishim Caves',           grid = 28, file = 'hashishim_caves.png' },
+    [31] = { name = 'Klatch Region',             grid = 14, file = 'klatch.png' },
+    [32] = { name = 'Lancre Region',             grid = 14, file = 'lancre_castle.png' },
+    [33] = { name = 'Mano Rossa',                grid = 28, file = 'mano_rossa.png' },
+    [34] = { name = 'Monks of Cool',             grid = 14, file = 'monks_cool.png' },
+    [35] = { name = 'Netherworld',               grid = 14, file = 'netherworld.png' },
+    [37] = { name = 'Pumpkin Town',              grid = 48, file = 'pumpkin_town.png' },
+    [38] = { name = 'Ramtops Regions',           grid = 14, file = 'ramtops.png' },
+    [39] = { name = 'Sto-Lat',                   grid = 14, file = 'sl.png' },
+    [40] = { name = 'Academy of Artificers',    grid = 25, file = 'sl_aoa.png' },
+    [41] = { name = 'Cabbage Warehouse',        grid = 28, file = 'sl_cabbages.png' },
+    [42] = { name = 'AoA Library',              grid = 57, file = 'sl_library.png' },
+    [43] = { name = 'Sto-Lat Sewers',            grid = 14, file = 'sl_sewers.png' },
+    [44] = { name = 'Sprite Caves',              grid = 14, file = 'sprite_caves.png' },
+    [45] = { name = 'Sto Plains Region',        grid = 14, file = 'sto_plains.png' },
+    [46] = { name = 'Uberwald Region',          grid = 14, file = 'uberwald.png' },
+    [47] = { name = 'UU Library',                grid = 30, file = 'uu_library_full.png' },
+    [48] = { name = 'Klatchian Farmsteads',     grid = 28, file = 'farmsteads.png' },
+    [49] = { name = 'CTF Arena',                grid = 48, file = 'ctf_arena.png' },
+    [50] = { name = 'PK Arena',                 grid = 30, file = 'pk_arena.png' },
+    [51] = { name = 'AM Post Office',           grid = 28, file = 'am_postoffice.png' },
+    [52] = { name = 'Ninja Guild',              grid = 28, file = 'bp_ninjas.png' },
+    [53] = { name = 'The Travelling Shop',      grid = 28, file = 'tshop.png' },
+    [54] = { name = 'Slippery Hollow',          grid = 14, file = 'slippery_hollow.png' },
+    [55] = { name = 'House of Magic - Creel',   grid = 28, file = 'creel_guild.png' },
+    [56] = { name = 'Special Areas',            grid = 28, file = 'quow_specials.png' },
+    [57] = { name = 'Skund Wolf Trail',         grid = 12, file = 'skund_wolftrails.png' },
+    [58] = { name = 'Medina',                   grid = 38, file = 'medina.png' },
+    [59] = { name = 'Copperhead',               grid = 12, file = 'copperhead.png' },
+    [60] = { name = 'The Citadel',              grid = 11, file = 'ephebe_citadel.png' },
+    [61] = { name = "AM Fools' Guild",          grid = 28, file = 'am_fools.png' },
+    [62] = { name = "Thursday's Island",        grid = 28, file = 'thursday.png' },
+    [63] = { name = 'SS Unsinkable',            grid = 28, file = 'unsinkable.png' },
+    [64] = { name = 'Passage Rooms',            grid = 28, file = 'passages.png' },
+    [65] = { name = 'Skund Hedge Wizzards',     grid = 28, file = 'sto_hedge.png' },
+    [99] = { name = 'Whole Disc',               grid = 1,  file = 'discwhole.png' },
+}
+
+
+function quow_db_open()
+  if not quow_con then
+          local env = assert(luasql.sqlite3(), "Failed to load luasql.sqlite3")
+          local db_path = (getMudletHomeDir() .. "/discworldquowmaps/assets/_quowmap_database.db"):gsub("//", "/")
+          quow_con = assert(env:connect(db_path))
+  end
+  if quow_con then return true end
+  return false
+end
+
+--------------------------------------------------------------------------------
+-- 2. UI SETUP
+--------------------------------------------------------------------------------
+function quow_init_ui()
+    if not QuowMapCont then
+        QuowMapCont = Adjustable.Container:new({
+            name = "QuowMapCont",
+            x = "60%", y = "10%",
+            width = "35%", height = "40%",
+            titleText = "Quow Mapper",
+        })
+
+        quow_map_lbl = Geyser.Label:new({
+            name = "quow_map_lbl",
+            x = 0, y = 0,
+            width = "100%", height = "100%",
+        }, QuowMapCont)
+
+        quow_map_lbl:setStyleSheet("background-color: black; border: 1px solid #444;")
+        quow_map_lbl:setWheelCallback("quow_handle_zoom")
+        quow_map_lbl:setClickCallback("quow_on_viewer_click")
+    end
+    QuowMapCont:show()
+end
+
+--------------------------------------------------------------------------------
+-- 3. RENDERING ENGINE
+--------------------------------------------------------------------------------
+quow_render_ctx = quow_render_ctx or { frames = {}, current = 1, dir = 1 }
+zoom_level = zoom_level or 1.0
+
+function quow_render(map_id, rx, ry)
+    if quow_timer then killTimer(quow_timer) end
+
+    if qc == nil then
+        local ext = (package.config:sub(1,1) == "/") and "so" or "dll"
+        local path = getMudletHomeDir() .. "/discworldquowmaps/assets/quow_pulse." .. ext
+        local loader = package.loadlib(path, "luaopen_quow_canvas")
+        if loader then qc = loader() else
+          cecho("&lt;red&gt;Unable to load LUA Library.. either unsupported platform, or other issue.  Please remove package discworldquowmaps!")
+          return
+        end
+    end
+
+    local map = QUOW_MAP_DATA[map_id]
+    if not map then return end
+    local img_path = (getMudletHomeDir() .. "/discworldquowmaps/assets/" .. map.file):gsub("\\", "/")
+    
+    local w, h = quow_map_lbl:get_width(), quow_map_lbl:get_height()
+    if w &lt;= 0 then w, h = 400, 300 end
+
+    local ok, n_frames, g_id, sxf, syf = pcall(qc.generate, img_path, math.floor(rx)+1, math.floor(ry)+1, w, h, zoom_level)
+    
+    if ok and n_frames and n_frames &gt; 0 then
+        quow_render_ctx.max = n_frames
+        quow_render_ctx.active_id = g_id
+        quow_render_ctx.frames = {}
+        quow_render_ctx.current = 1
+        quow_render_ctx.coords = { sx = sxf, sy = syf, map = map_id }
+        
+        quow_timer = tempTimer(0.1, function() quow_animate() end, true)
+    end
+end
+
+function quow_animate()
+    local ctx = quow_render_ctx
+    if not ctx.active_id or ctx.active_id == 0 then return end
+
+    if not ctx.frames[ctx.current] then
+        local ok, b64 = pcall(qc.get_frame, ctx.current, ctx.active_id)
+        if ok and b64 then ctx.frames[ctx.current] = b64 end
+    end
+
+    if ctx.frames[ctx.current] then
+        quow_map_lbl:echo([[&lt;center&gt;&lt;img src="data:image/png;base64,]]..ctx.frames[ctx.current]..[["&gt;&lt;/center&gt;]])
+        ctx.current = ctx.current + ctx.dir
+        if ctx.current &gt;= ctx.max or ctx.current &lt;= 1 then ctx.dir = ctx.dir * -1 end
+    end
+end
+
+--------------------------------------------------------------------------------
+-- 4. CORE LOGIC &amp; DB
+--------------------------------------------------------------------------------
+first_move = first_move or false
+
+function quow_negotiate_gmcp()
+    if not first_move then
+        first_move = true
+        sendGMCP("core.supports.set [ \"char.login\", \"char.info\", \"char.vitals\", \"room.info\", \"room.map\", \"room.writtenmap\" ]")
+    end
+    
+    -- kill trigger until next disconnect
+    if quow_trigger_id then killTrigger(quow_trigger_id) end
+end
+
+function quow_on_move()
+    -- Ensure GMCP is negotiated
+    quow_negotiate_gmcp()
+    
+    if quow_db_open() == false then return end
+
+    -- Process Move
+    local info = (gmcp and gmcp.room and gmcp.room.info)
+    if not info then return end
+    
+    local id = tostring(info.identifier or info.num or "")
+    if id == "" then return end
+    
+    local res = quow_db_query(string.format("SELECT xpos, ypos, map_id FROM rooms WHERE room_id = '%s' LIMIT 1", quow_con:escape(id)))
+    if res and res[1] then
+        quow_render(tonumber(res[1].map_id), tonumber(res[1].xpos), tonumber(res[1].ypos))
+    end
+end
+
+function quow_on_disconnect()
+    first_move = false
+    if quow_trigger_id then killTrigger(quow_trigger_id) end
+    
+    quow_trigger_id = tempRegexTrigger("^There are (.*) obvious exits: (.*)$", [[
+      quow_negotiate_gmcp()
+    ]])
+end
+
+function quow_db_query(sql_query)
+    if quow_db_open() == false then return {} end
+    
+    local cur = quow_con:execute(sql_query)
+    if not cur then return nil end
+    local results = {}
+    local row = cur:fetch({}, "a")
+    while row do
+        local r = {}
+        for col, val in pairs(row) do r[col] = val end
+        table.insert(results, r)
+        row = cur:fetch(row, "a")
+    end
+    cur:close()
+    return results
+end
+
+function quow_handle_zoom(event)
+    if event.angleDeltaY &gt; 0 then zoom_level = math.min(6, zoom_level + 0.3)
+    else zoom_level = math.max(0.2, zoom_level - 0.3) end
+    quow_on_move()
+end
+
+path_queue = path_queue or {}
+
+function quow_calculate_path(start_id, dest_id)
+    local cache_key = start_id .. " to " .. dest_id
+    if path_queue[cache_key] ~= nil then
+        return path_queue[cache_key]
+    end
+    
+    if quow_db_open() == false then return nil end
+
+    if not start_id or not dest_id then return nil end
+    start_id, dest_id = tostring(start_id), tostring(dest_id)
+    if start_id == dest_id then return {} end
+
+    local queue = { start_id }
+    local visited = { [start_id] = { parent = nil, exit = nil } }
+    local head = 1
+    local found = false
+
+    while head &lt;= #queue do
+        local current_id = queue[head]
+        head = head + 1
+
+        if current_id == dest_id then
+            found = true
+            break
+        end
+
+        local query = "SELECT connect_id, exit FROM room_exits WHERE room_id = '" .. quow_con:escape(current_id) .. "'"
+        local exits = quow_db_query(query, false)
+
+        for _, move in ipairs(exits) do
+            local cid = tostring(move.connect_id)
+            if not visited[cid] then
+                visited[cid] = { parent = current_id, exit = move.exit }
+                table.insert(queue, cid)
+            end
+        end
+    end
+
+    if found then
+        local final_path = {}
+        local step = dest_id
+        while visited[step] and visited[step].parent do
+            table.insert(final_path, 1, visited[step].exit)
+            step = visited[step].parent
+        end
+        
+        if table.size(table.keys(path_queue)) &gt; 500 then
+          path_queue = {}
+        end
+
+        path_queue[cache_key] = final_path
+        return final_path
+    end
+
+    return nil
+end
+
+function quow_on_viewer_click(event)
+    local c = quow_render_ctx.coords
+    if not c then return end
+    local mx = c.sx + (event.x / zoom_level)
+    local my = c.sy + (event.y / zoom_level)
+    local q = string.format("SELECT room_id, room_short FROM rooms WHERE map_id = %d ORDER BY ((xpos-%f)*(xpos-%f) + (ypos-%f)*(ypos-%f)) ASC LIMIT 1", c.map, mx, mx, my, my)
+    local res = quow_db_query(q)
+    if res and res[1] then
+        cecho("\n&lt;yellow&gt;To: &lt;white&gt;"..res[1].room_short.." Click ")
+
+        cechoLink("&lt;cyan&gt;[GO]", function() 
+          path = quow_calculate_path(gmcp.room.info.identifier, res[1].room_id)
+          if path then
+              cecho("\n&lt;yellow&gt;Path to &lt;white&gt;" .. (res[1].room_short) .. ":\n")
+              cecho("&lt;green&gt;" .. table.concat(path, " -&gt; ") .. "\n")
+              pathdirs = ""
+              for _,n in pairs(path) do
+                if #pathdirs &gt; 0 then
+                  pathdirs = pathdirs.."\\;"
+                end
+                pathdirs = pathdirs..n
+              end
+              sendSocket("alias MooMooQuowsRun "..table.concat(path,";").."\n")
+              send("MooMooQuowsRun",false)
+              return true
+          else
+            cecho("&lt;red&gt;Cannot find path to "..res[1].room_short)
+          end        
+         end, "Go", true)
+         cecho(" to go!\n")
+      else
+        cecho("\nPlease install separate speedwalk plugin.  It was meant to keep this as light as possible.")
+      end
+      
+    
+end
+
+--------------------------------------------------------------------------------
+-- 5. AUTO-INITIALIZATION &amp; EVENT/TRIGGER REGISTRATION
+--------------------------------------------------------------------------------
+
+-- Kill old handlers before making new ones
+stopNamedEventHandler("QuowMain", "RoomInfo")
+registerNamedEventHandler("QuowMain", "RoomInfo", "gmcp.room.info", "quow_on_move")
+
+stopNamedEventHandler("QuowMain", "Disconnect")
+registerNamedEventHandler("QuowMain", "Disconnect", "sysDisconnectEvent", "quow_on_disconnect")
+
+-- register the exits trig to negotiate gmcp
+quow_on_disconnect()
+
+-- Setup UI and attempt initial render
+quow_init_ui()
+if gmcp and gmcp.room and gmcp.room.info then quow_on_move() end</script>
+			<eventHandlerList />
+		</Script>
+	</ScriptPackage>
+	<KeyPackage />
+</MudletPackage>

@@ -1,0 +1,249 @@
+look
+inventory
+look in box
+get torch from box
+put torch in backpack
+get Fool-onna-stick from box
+put Fool-onna-stick in backpack
+get witch-onna-stick from box
+put witch-onna-stick in backpack
+look in box
+look
+east
+east
+east
+east
+up
+west
+west
+south
+south
+north
+north
+west
+west
+read sign
+south
+south
+south
+west
+east
+north
+west
+west
+north
+east
+east
+north
+north
+north
+north
+west
+west
+north
+east
+north
+northwest
+north
+northeast
+north
+north
+north
+east
+north
+north
+consider woman
+douse lantern
+put lantern in backpack
+inventory
+east
+east
+northeast
+north
+consider rat
+consider rat
+iai rat with cutlass
+draw cutlass
+sheathe cutlasses
+get all from corpse
+bury corpse
+inv
+northeast
+consider servant
+east
+east
+east
+east
+south
+south
+south
+consider woman
+consider woman
+iai woman with cutlass
+draw cutlass
+slash woman with cutlass
+slash woman with cutlass
+slash woman with cutlass
+slash woman with cutlass
+slash woman with cutlass
+slash woman with cutlass
+sheathe cutlasses
+get all from corpse
+bury corpse
+inv
+put crooked staff in backpack
+put crooked staff in backpack
+put soft leather sandals in backpack
+put drab red robe in backpack
+look
+yes
+stay
+score
+pray
+say Rixacardo dude
+l Rixacardo
+inventory
+read book
+open book
+read book
+read page 2 of book
+read page 3 of book
+read page 4 of book
+read 2 in book
+turn page in book
+read book
+turn page in book
+read book
+turn page in book
+read book
+who pishe
+godmother
+syntax godmother
+godmother help
+yes
+temple of small gods
+nod
+get all from corpse
+inventory
+get all from corpse
+wear hauberk
+wear boots
+wear helm
+wear cloak
+wear backpack
+wear bracelet
+wear badge
+wear scabbard
+wear scabbard
+inventory
+get hauberk
+wear hauberk
+wear 2nd scabbard
+inventory
+look
+l scabbards
+inventory
+look west
+look north
+look south
+look up
+south
+look south
+look northwest
+look up
+south
+south
+consider postman
+south
+south
+south
+consider accountant
+south
+south
+south
+south
+south
+south
+south
+east
+east
+east
+east
+northeast
+consider troll
+east
+east
+east
+consider rat
+iai rat with cutlass
+draw cutlass
+sheathe cutlasses
+get all from corpse
+bury corpse
+inv
+put crooked staff in backpack
+put crooked staff in backpack
+put soft leather sandals in backpack
+put soft leather sandals in backpack
+east
+consider crow
+iai crow with cutlass
+draw cutlass
+sheathe cutlasses
+get all from corpse
+bury corpse
+inv
+put crooked staff in backpack
+put crooked staff in backpack
+east
+northeast
+east
+east
+northeast
+east
+east
+northeast
+consider skipper
+northwest
+consider skipper
+northwest
+northwest
+southwest
+southwest
+northwest
+look
+southeast
+northeast
+skills crafts.smithing
+advance crafts.smithing
+advance crafts.smithing
+advance crafts.smithing
+advance crafts.smithing
+advance crafts.smithing
+advance crafts.smithing
+advance crafts.smithing.black
+advance crafts.smithing.black
+advance crafts.smithing.black
+advance crafts.smithing.black
+advance crafts.smithing.black
+advance crafts.smithing.black
+advance crafts.smithing.black.weapons
+advance crafts.smithing.black.weapons
+advance crafts.smithing.black.weapons
+advance crafts.smithing.black.weapons
+advance crafts.smithing.black.weapons
+advance crafts.smithing.black.weapons
+advance crafts.smithing.black.armour
+advance crafts.smithing.black.armour
+advance crafts.smithing.black.armour
+advance crafts.smithing.black.armour
+advance crafts.smithing.black.armour
+advance crafts.smithing.black.armour
+skills crafts.smithing.black
+xp
+score
+vurdere armour
+vurdere helm
+vurdere hauberk
+vurdere boots
+judge cutlass

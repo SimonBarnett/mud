@@ -1,0 +1,183 @@
+AREA HUNT deterministic
+
+=== area scan 1 ===
+The limit of your vision is one south, one southeast and one south from here, Maple Bede is four north, a money-grabbing woman is five north and the limit of your vision is five north from here.
+  seen north north north north: Maple Bede
+  seen north north north north north: money-grabbing woman
+CANDIDATE money-grabbing woman at north north north north north
+  move north: exits ['north', 'west', 'east', 'south']
+  move north: exits ['north', 'south']
+  move north: exits ['north', 'south']
+  move north: exits ['north', 'south']
+  move north: exits ['north', 'south']
+  present: money-grabbing woman
+  consider: >> 'consider woman' The money-grabbing woman is weaker than you. >
+  clubiai: pon joining combat. You shout: choo looking at? The money-grabbing woman looks terrified. You draw the cavalry sabre from its scabbard and prepare to launch an attack on the money-grabbing woman, but can't find an opportunity. > You skewer the money-grabbing woman's left leg with your cavalry sabre.
+feint woman with sabre
+look
+crush woman at skull with club
+look
+impale woman at guts with sabre
+look
+killed woman
+sh
+loot
+  loot: e rings&jewelled rings&gold necklaces&silver necklaces&jade necklaces&pearl necklaces&gold bracelets&silver bracelets&jade bracelets&gold earrings&silver earrings&gold brooches&silver brooches&gold amulets&silver amulets&gold lockets&silver lockets&gold chains&silver chains&gold pipes&silver pipes&briar pipes&ivory pipes&meerschaum pipes&gold snuffboxes&silver snuffboxes&gold pocket watches&silver pocket watches&gold coins&platinum coins&royal coins&gems&diamonds&rubies&emeralds&sapphires&pearls&opals&jade stones&gold medallions&silver medallions" in your inventory, no match. You put the plain black dress and the bronze ring in a pocket in the large backpack. Queued command: put shrapnel in backpack Queued command: bury all > You put 11 Ankh-Morpork pence and one Ankh-Morpork ten-pence in a pocket in the large backpack. You bury the corpse of a money-grabbing woman deep within the earth.
+  result: killed
+
+=== area scan 2 ===
+Maple Bede is one south, a massive opera singer is one north, the limit of your vision is one north from here and the limit of your vision is five south from here.
+  seen south: Maple Bede
+  seen north: massive opera singer
+  current room has lone target: money-grabbing woman
+CANDIDATE money-grabbing woman at here
+  present: (none)
+  skip: money-grabbing woman is not a lone target here
+  result: skip
+
+=== area scan 3 ===
+Maple Bede is one south, a massive opera singer is one north, the limit of your vision is one north from here and the limit of your vision is five south from here.
+  seen south: Maple Bede
+  seen north: massive opera singer
+CANDIDATE massive opera singer at north
+  move north: exits ['east', 'south']
+  present: massive opera singer
+  consider: >> 'consider singer' The massive opera singer is weaker than you. >
+  clubiai: sive opera singer. You slice your cavalry sabre deeply into the massive opera singer's body. > You hit the massive opera singer hard in the chest with your Klatchian steel club. Hp: 1943 (1943) Gp: 145 (291) Xp: 86462 You smash the massive opera singer in the left arm with your Klatchian steel club.
+feint singer with sabre
+look
+crush singer at ribs with club
+killed singer
+sh
+loot
+  loot: klaces&silver necklaces&jade necklaces&pearl necklaces&gold bracelets&silver bracelets&jade bracelets&gold earrings&silver earrings&gold brooches&silver brooches&gold amulets&silver amulets&gold lockets&silver lockets&gold chains&silver chains&gold pipes&silver pipes&briar pipes&ivory pipes&meerschaum pipes&gold snuffboxes&silver snuffboxes&gold pocket watches&silver pocket watches&gold coins&platinum coins&royal coins&gems&diamonds&rubies&emeralds&sapphires&pearls&opals&jade stones&gold medallions&silver medallions" in your inventory, no match. You put the winged helm, the long black velvet skirt, the pair of chunky black boots and the trendy blouse in a pocket in the large backpack. Queued command: put shrapnel in backpack Queued command: bury all > You put one Ankh-Morpork ten-pence in a pocket in the large backpack. You bury the corpse of a massive opera singer deep within the earth.
+  result: killed
+
+=== area scan 4 ===
+Two rats are one east, Maple Bede is two south, a troll starlet is two east, a mean mercenary is three east, the limit of your vision is five south from here and the limit of your vision is five east from here.
+  seen east: 2 rats
+  seen south south: Maple Bede
+  seen east east: troll starlet
+  seen east east east: mean mercenary
+  current room has lone target: massive opera singer
+CANDIDATE massive opera singer at here
+  present: Notserp
+  skip: massive opera singer is not a lone target here
+  result: skip
+
+=== area scan 5 ===
+Two rats are one east, Maple Bede is two south, a troll starlet is two east, a mean mercenary is three east, the limit of your vision is five south from here and the limit of your vision is five east from here.
+  seen east: 2 rats
+  seen south south: Maple Bede
+  seen east east: troll starlet
+  seen east east east: mean mercenary
+CANDIDATE mean mercenary at east east east
+  move east: exits ['west', 'east']
+  move east: exits ['west', 'east', 'south']
+  move east: exits ['west', 'east']
+  present: mean mercenary
+  consider: >> 'consider mercenary' The mean mercenary is a lot tougher than you. >
+  skip mean mercenary: consider is not weaker or easy
+  result: skip
+
+=== area scan 6 ===
+A troll starlet is one west, two rats are two west, Notserp is three west, the limit of your vision is three west from here and the limit of your vision is five east from here.
+  seen west: troll starlet
+  seen west west: 2 rats
+  seen west west west: Notserp
+  vision limits: ['east east east east east', 'west west west']
+No valid target. Moving to vision extent: east east east east east
+  move east: exits ['northwest', 'south', 'east', 'west', 'southeast']
+  move east: exits ['west', 'east']
+  move east: exits ['east', 'west', 'south']
+  move east: exits ['north', 'east', 'west']
+  move east: exits ['south', 'west', 'southwest']
+  reached: thwest of here which looks particularly fine or at least particularly typical . body street leads away to the south. it is a warm secundus summer's evening with almost no wind and 
+
+=== area scan 7 ===
+The limit of your vision is one south and one southeast from here, a mean mercenary is five west and the limit of your vision is five west from here.
+  seen west west west west west: mean mercenary
+  vision limits: ['west west west west west', 'south southeast']
+  skip vision extent west west west west west: already visited
+No valid target. Moving to vision extent: south southeast
+  move south: exits ['north', 'southeast', 'south']
+  move southeast: exits ['northwest', 'southeast', 'south']
+  reached: d. some distance southeast of here the street meets another at a t-junction, but it's too far away to see which one. it is a warm secundus summer's evening with almost no wind and 
+
+=== area scan 8 ===
+A weathered chorus girl and a short troll are one southeast, the limit of your vision is one southeast from here and the limit of your vision is one northwest from here.
+  seen southeast: weathered chorus girl, short troll
+  vision limits: ['southeast', 'northwest']
+No valid target. Moving to vision extent: southeast
+  move southeast: exits ['northwest', 'south', 'west']
+  reached: also continues away to the northwest, and on the west side of the road lies the entrance into a little boutique. - it is a warm secundus summer's evening with almost no wind and a 
+
+=== area scan 9 ===
+Maude Scowd is one south, two bodyguards, a troll bodyguard, a dreamy banker and a junior postman are two south, the limit of your vision is two south from here and the limit of your vision is two northwest from here.
+  seen south: Maude Scowd
+  seen south south: 2 bodyguards, troll bodyguard, dreamy banker, junior postman
+  vision limits: ['south south', 'northwest northwest']
+No valid target. Moving to vision extent: south south
+  move south: exits ['northeast', 'west', 'south', 'north']
+  move south: exits ['north', 'southeast', 'west']
+  reached: ed them to the ground. gods' collar continues - on its way to the southeast, joining with holofernes to the north. it is a warm secundus summer's evening with almost no wind and a 
+
+=== area scan 10 ===
+A junior postman and a tiny opera singer are one southeast, Maude Scowd is one north, an accountant is two southeast, the limit of your vision is two southeast from here, a weathered chorus girl and a short troll are two north, the limit of your vision is two north from here, a cockroach is one north and one northeast and the limit of your vision is one north and one northeast from here.
+  seen southeast: junior postman, tiny opera singer
+  seen north: Maude Scowd
+  seen southeast southeast: accountant
+  seen north north: weathered chorus girl, short troll
+  seen north northeast: cockroach
+CANDIDATE accountant at southeast southeast
+  move southeast: exits ['northwest', 'southeast', 'west']
+  move southeast: exits ['northwest', 'south', 'west']
+  present: accountant
+  consider: >> 'consider accountant' The accountant is a lot weaker than you. >
+  clubiai: scabbard and make a sweeping slash at the accountant. You slice your cavalry sabre deeply into the accountant's body. > You smash the accountant in the face with your Klatchian steel club. Hp: 1943 (1943) Gp: 215 (291) Xp: 90683 You take a sliver off the accountant's stomach with your cavalry sabre.
+feint accountant with sabre
+look
+crush accountant at kneecaps with club
+impale accountant at head with sabre
+look
+left accountant
+sh
+loot
+  loot: >> 'loot' You get a dagger, a white cotton shirt, a grey worsted skirt, a pair of black leather shoes, a silver ring and 4 Ankh-Morpork dollars, 2 Ankh-Morpork ten-pence and 4 Ankh-Morpork pence from the corpse of an accountant. You put the silver ring in a pocket in the durable brown linen medium satchel. You put the grey worsted skirt, the dagger, the pair of black leather shoes and the white cotton shirt in a pocket in the large backpack. Queued command: put shrapnel in backpack Queued command: bury all > You put 4 Ankh-Morpork pence and one Ankh-Morpork ten-pence in a pocket in the large backpack. A junior postman arrives from the northwest. You bury the corpse of an accountant deep within the earth.
+  result: killed
+
+=== area scan 11 ===
+A weathered chorus girl is one south, a tiny opera singer is one northwest, a good-looking captain is one south and one southeast, two bodyguards, a troll bodyguard and a dreamy banker are two northwest, the limit of your vision is two northwest from here and the limit of your vision is one south, one southeast and one south from here.
+  seen south: weathered chorus girl
+  seen northwest: tiny opera singer
+  seen south southeast: good-looking captain
+  seen northwest northwest: 2 bodyguards, troll bodyguard, dreamy banker
+CANDIDATE weathered chorus girl at south
+  move south: exits ['north', 'southeast']
+  present: weathered chorus girl
+  consider: >> 'consider girl' The weathered chorus girl is weaker than you. >
+  clubiai: m its scabbard and make a sweeping slash at the weathered chorus girl. You slice at the weathered chorus girl with your cavalry sabre but she just dodges out of the way. > Hp: 1943 (1943) Gp: 173 (291) Xp: 93390 The weathered chorus girl punches at you but you parry the blow with your cavalry sabre.
+feint girl with sabre
+look
+crush girl at skull with club
+look
+impale girl at back with sabre
+look
+behead girl with sabre
+look
+smash girl with club
+look
+slice girl with sabre
+look
+killed girl
+sh
+loot
+  loot:  rings&ruby rings&emerald rings&sapphire rings&jewelled rings&gold necklaces&silver necklaces&jade necklaces&pearl necklaces&gold bracelets&silver bracelets&jade bracelets&gold earrings&silver earrings&gold brooches&silver brooches&gold amulets&silver amulets&gold lockets&silver lockets&gold chains&silver chains&gold pipes&silver pipes&briar pipes&ivory pipes&meerschaum pipes&gold snuffboxes&silver snuffboxes&gold pocket watches&silver pocket watches&gold coins&platinum coins&royal coins&gems&diamonds&rubies&emeralds&sapphires&pearls&opals&jade stones&gold medallions&silver medallions" in your inventory, no match. You put the embroidered white dress in a pocket in the large backpack. Queued command: put shrapnel in backpack Queued command: bury all > You put one Ankh-Morpork ten-pence in a pocket in the large backpack. You bury the corpse of a weathered chorus girl deep within the earth.
+  result: killed
+
+=== area scan 12 ===
+In the distance to the south, the big bronze gong in the Temple of Small Gods bongs nine times. A good-looking captain is one southeast, the limit of your vision is one southeast from here, two bodyguards, a troll bodyguard, a dreamy banker and a tiny opera singer are one north and one northwest and the limit of your vision is one north and one northwest from here.
+  seen southeast: good-looking captain
+  seen north northwest: 2 bodyguards, troll bodyguard, dreamy banker, tiny opera singer
+  current room has lone target: weathered chorus girl
+CANDIDATE weathered chorus girl at here

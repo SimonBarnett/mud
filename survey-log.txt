@@ -1,0 +1,23 @@
+look
+map graceful sweep of water bridge exits=['southeast', 'southwest', 'south', 'east', 'west']
+southeast
+path southeast turnwise broadway
+look
+map directly north of the spired exits=['northeast', 'northwest', 'southeast', 'southwest', 'north', 'south', 'east', 'west']
+at sator square
+southeast
+path southeast lumpy
+look
+map low wall which squats exits=['northeast', 'northwest', 'north', 'east', 'west']
+north
+path north lumpy
+look
+map quite the crossroads exits=['northeast', 'northwest', 'southeast', 'southwest', 'north', 'south', 'east', 'west']
+northeast
+path northeast lumpy
+look
+map northeastern corner of the fronts exits=['southeast', 'southwest', 'south', 'west']
+west
+path west lumpy
+look
+map perfect place for a relaxing stroll exits=['southeast', 'southwest', 'south', 'east', 'west']

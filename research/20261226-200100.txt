@@ -1,0 +1,51 @@
+query: Discworld MUD: how do you lead a rented horse so it follows you? What does 'You don't feel up to leading the blood bay horse right now' mean, and what makes 'lead dobin' succeed after 'he is having none of it'?
+
+context:
+Barleyfold is on the Plaza of Broken Moons with his rented blood bay horse dobin. Repeated lead dobin returns either 'You try to convince the blood bay horse to follow you, but he is having none of it.' or 'You don't feel up to leading the blood bay horse right now.' The horse's tummy rumbles.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Discworld MUD: how do you lead a rented horse so it follows you? What does 'You don't feel up to leading the blood bay horse right now' mean, and what makes 'lead dobin' succeed after 'he is having none of it'? Barleyfold is on the Plaza of Broken Moons with his rented blood bay horse dobin. Repeated lead dobin returns either 'You try to convince the blood bay horse to follow you, but he is having none of it.' or 'You don't feel up to leading the blood bay horse right now.' The horse's tummy rumbles.
+Discworld MUD: how do you lead a rented horse so it follows you? What does 'You don't feel up to leading the blood bay horse right now' mean, and what makes 'lead dobin' succeed after 'he is having none of it'?
+
+Barleyfold is on the Plaza of Broken Moons with his rented blood bay horse dobin. Repeated lead dobin returns either 'You try to convince the blood bay horse to follow you, but he is having none of it.' or 'You don't feel up to leading the blood bay horse right now.' The horse's tummy rumbles.
+AI Mode reply for Discworld MUD: how do you lead a rented horse so it follows you? What does 'You don't feel up to leading the blood bay horse right now' mean, and what makes 'lead dobin' succeed after 'he is having none of it'? Barleyfold is on the Plaza of Broken Moons with his rented blood bay horse dobin. Repeated lead dobin returns either 'You try to convince the blood bay horse to follow you, but he is having none of it.' or 'You don't feel up to leading the blood bay horse right now.' The horse's tummy rumbles.
+To get Dobin to follow you in Discworld MUD, use the command lead dobin once your adventuring Guild Points (GP) have regenerated and his needs are met. 
+What Those Messages Mean
+"You don't feel up to leading the blood bay horse right now": You are out of adventuring Guild Points (GP). Leading and riding horses consumes adventuring GP, and repeatedly spamming lead dobin drains your pool until you cannot attempt the action.
+"You try to convince the blood bay horse to follow you, but he is having none of it": You failed the adventuring.movement.riding.horse skill check. This check scales against the horse's docility trait, meaning low riding skill or a stubborn/unhappy horse causes repeated failures.
+The horse's tummy rumbles: While ambient horse emotes can be tricky to read, a neglected or hungry horse becomes disobedient, drops in docility, and refuses to follow or let you ride it. 
+How to Make lead dobin Succeed
+Wait for your GP to recover: Stop spamming the command and let your adventuring GP regenerate (check with score or monitor).
+Check Dobin's needs: Type assess dobin needs to inspect his fibre, calories, cleanliness, and stamina.
+Feed and care for him: If his fibre or calories are low, feed him hay (+20% fibre per handful) or oats (+20% calories, +5% fibre per handful) from the King's Down stable in Ankh-Morpork.
+Boost his docility temporarily: Feed Dobin an apple to grant a temporary +5 docility bonus for roughly 500 seconds, making the lead skill check easier.
+Re-attempt the command: Once your GP is back up and Dobin is fed, enter lead dobin once per GP cycle (rather than spamming) until the skill check succeeds.⁠
+Discworld Mud
+ 
++2
+If you let me know:
+Your current adventuring.movement.riding.horse skill bonus
+What assess dobin needs shows
+I can tell you whether you have enough skill to handle him or if he needs a trip to the Horsepital.
+AI responses may include mistakes. Learn more
++1
+Discworld MUD Wiki
+Mounts - Discworld MUD Wiki
+3 Jan 2026 — To lead a mount, use lead and your mount will follow you. This requires the relevant adventuring. leading a horse requires adventu...
+Discworld MUD Wiki
+Adventuring.movement.riding.horse
+8 Apr 2025 — horse is a skill used to determine a player's ability to mount and ride a horse. This may never happen: horses will never come in
+discworld.atuin.net
+Developer Blogs - Discworld Mud
+24 May 2021 — The skillchecks for assessing and grooming horses are now affected by docility, like the others. If your horse has more than 60 do...
+Show all
+Skip to previous prompt
+AI Mode response is ready

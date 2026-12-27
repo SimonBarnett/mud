@@ -1,0 +1,6 @@
+location 5
+location_exit 18
+location_item 2
+route 1
+route_step 4
+hunt 1

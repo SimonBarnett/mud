@@ -1,0 +1,128 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Djelibeybi, with shop links</title>
+	<link rel="stylesheet" type="text/css" href="MainStyle.css" />
+
+	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+	<meta name="author" content="Kefka" />
+	<meta name="keywords" content="Kefka Discworld MUD map item database Terry Pratchett" />
+	<meta name="description" content="Kefka's Discworld MUD website - maps and item database." />
+	<link rel="shortcut icon" href="favicon.ico" />
+
+	<script type="text/javascript" language="javascript" src="size_functions.js"></script>
+
+	<script type="text/javascript">
+
+	function showBox(id, type, group)
+	{
+		if (type == 'shop')
+		{
+			document.getElementById('shop_box').style.width = '540px';
+			document.getElementById('shop_frame').style.width = '520px';
+			frame_offset = 272;
+		}
+		else if (type == 'eatery')
+		{
+			document.getElementById('shop_box').style.width = '700px';
+			document.getElementById('shop_frame').style.width = '680px';
+			frame_offset = 362;
+		}
+
+		document.getElementById('shop_frame').src = 'about:blank';
+		document.getElementById('shop_frame').src = 'items/frame.php?'+type+'='+id;
+		document.getElementById('shop_box').style.left = Math.round(((wWidth())/2)-frame_offset+sHor())+'px';
+		document.getElementById('shop_box').style.top = Math.round(((wHeight())/2)-217+sVert())+'px';
+		document.getElementById('shop_box').style.display = 'block';
+
+	}
+
+	function hideBox()
+	{
+		document.getElementById('shop_box').style.display = 'none';
+
+	}
+	</script>
+
+</head>
+
+<body style="margin: 5px;">
+<div id="shop_box" name="shop_box" style="position: absolute; display: none; width: 540px; height: 430px; border: 2px solid blue; background-color: white; padding: 0px; text-align: right;">
+	<iframe id="shop_frame" name="shop_frame" style="width: 520px; height: 400px; padding: 10px 10px 0px 10px; margin: auto;" scrolling="auto" frameborder="0" src="about:blank"></iframe>
+	<a href="javascript: hideBox();" style="padding-right: 6px;">close</a>
+</div>
+<img src="Djelibeybi.png" usemap="#map" border="0"/ >
+
+<map name="map"><area shape="rect" coords="281, 335, 315, 342" href="javascript: showBox(463, 'shop')" title="A temple shop" />
+<area shape="rect" coords="302, 429, 324, 443" href="javascript: showBox(470, 'shop')" title="A dingy workshop" />
+<area shape="rect" coords="308, 313, 330, 320" href="javascript: showBox(462, 'shop')" title="A damp shop" />
+<area shape="rect" coords="309, 377, 335, 384" href="javascript: showBox(464, 'shop')" title="Toohumi's Illuminations" />
+<area shape="rect" coords="309, 453 316 460" href="javascript: showBox(469, 'shop')" title="A cheerful paint shop" />
+<area shape="rect" coords="313, 445, 332, 452" href="javascript: showBox(468, 'shop')" title="A cluttered shop belonging to Pnic-Pnac" />
+<area shape="rect" coords="321, 237, 343, 251" href="javascript: showBox(318, 'shop')" title="The section of corridor that houses the temple shop" />
+<area shape="rect" coords="323, 337, 330, 350" href="javascript: showBox(465, 'shop')" title="A shop in the Hood" />
+<area shape="rect" coords="327, 293, 344, 300" href="javascript: showBox(319, 'shop')" title="An outdoor shop" />
+<area shape="rect" coords="348, 338 355 345" href="javascript: showBox(460, 'shop')" title="A priest clothing shop" />
+<area shape="rect" coords="349, 237, 361, 251" href="javascript: showBox(317, 'shop')" title="A cool water shop" />
+<area shape="rect" coords="350, 267, 359, 276" href="javascript: showBox(320, 'shop')" title="An area near the stoning grounds" />
+<area shape="rect" coords="350, 404, 389, 415" href="javascript: showBox(458, 'shop')" title="A scabbard shop" />
+<area shape="rect" coords="352, 394, 389, 401" href="javascript: showBox(459, 'shop')" title="Urban Pturbans" />
+<area shape="rect" coords="356, 338, 375, 345" href="javascript: showBox(461, 'shop')" title="A large shop" />
+<area shape="rect" coords="365, 411 372 418" href="javascript: showBox(467, 'shop')" title="A Queen Ptraci furniture shop" />
+<area shape="rect" coords="379, 265, 397, 279" href="javascript: showBox(316, 'shop')" title="A pottery shop" />
+<area shape="rect" coords="382, 380 389 387" href="javascript: showBox(466, 'shop')" title="A rather fancy dress shop" />
+<area shape="rect" coords="382, 408 389 415" href="javascript: showBox(708, 'shop')" title="The backroom of the scabbard shop" />
+<area shape="rect" coords="387, 321, 400, 328" href="javascript: showBox(322, 'shop')" title="A temple shop" />
+<area shape="rect" coords="390, 299, 402, 306" href="javascript: showBox(321, 'shop')" title="A large shop" />
+<area shape="rect" coords="392, 365, 485, 430" href="javascript: showBox(471, 'shop')" title="A papyrus-stall" />
+<area shape="rect" coords="410, 460, 431, 476" href="javascript: showBox(625, 'shop')" title="A tobacconist" />
+<area shape="rect" coords="424, 296 431 303" href="javascript: showBox(323, 'shop')" title="A smoky little shop in the Foreign Ambassadors' Reception" />
+<area shape="rect" coords="424, 338 431 345" href="javascript: showBox(457, 'shop')" title="The Djeli bean shop" />
+<area shape="rect" coords="446, 478, 480, 485" href="javascript: showBox(663, 'shop')" title="Mit-sin-bibh-khot's world of rare reagents" />
+<area shape="rect" coords="449, 347, 474, 362" href="javascript: showBox(296, 'shop')" title="A silversmith's" />
+<area shape="rect" coords="474, 268 481 275" href="javascript: showBox(309, 'shop')" title="The guild forge" />
+<area shape="rect" coords="476, 393, 485, 402" href="javascript: showBox(300, 'shop')" title="A Djelian foreign curiosities stall" />
+<area shape="rect" coords="477, 345 484 352" href="javascript: showBox(298, 'shop')" title="A little back room" />
+<area shape="rect" coords="477, 355 484 362" href="javascript: showBox(297, 'shop')" title="A small bridal store" />
+<area shape="rect" coords="487, 264, 504, 271" href="javascript: showBox(308, 'shop')" title="An elegant room" />
+<area shape="rect" coords="491, 355 498 362" href="javascript: showBox(299, 'shop')" title="The Djelibeybi Post Office" />
+<area shape="rect" coords="498, 411, 524, 418" href="javascript: showBox(313, 'shop')" title="A garlic shop" />
+<area shape="rect" coords="505, 285 512 292" href="javascript: showBox(307, 'shop')" title="Ptap-Klip-Pton's House of Couture" />
+<area shape="rect" coords="505, 319, 512, 334" href="javascript: showBox(306, 'shop')" title="An armoury" />
+<area shape="rect" coords="515, 432, 541, 439" href="javascript: showBox(312, 'shop')" title="The hourglass shop" />
+<area shape="rect" coords="544, 422 551 429" href="javascript: showBox(301, 'shop')" title="An antique furniture shop" />
+<area shape="rect" coords="547, 223 554 230" href="javascript: showBox(315, 'shop')" title="Pfabi Djai's" />
+<area shape="rect" coords="560, 435, 569, 444" href="javascript: showBox(302, 'shop')" title="A nomadic equipment shop" />
+<area shape="rect" coords="561, 453 568 460" href="javascript: showBox(310, 'shop')" title="Aaron's tool shop" />
+<area shape="rect" coords="574, 336, 583, 351" href="javascript: showBox(633, 'shop')" title="Scrakkik's shop" />
+<area shape="rect" coords="575, 405, 596, 412" href="javascript: showBox(314, 'shop')" title="A sour smelling citrus fruit shop" />
+<area shape="rect" coords="575, 453 582 460" href="javascript: showBox(303, 'shop')" title="A run-down looking backpack shop" />
+<area shape="rect" coords="589, 341 596 348" href="javascript: showBox(304, 'shop')" title="An alcohol shop" />
+<area shape="rect" coords="817, 383 824 390" href="javascript: showBox(480, 'shop')" title="A warehouse" />
+<area shape="rect" coords="838, 426, 854, 440" href="javascript: showBox(487, 'shop')" title="Foreign Things" />
+<area shape="rect" coords="859, 477, 894, 492" href="javascript: showBox(484, 'shop')" title="A small tannery" />
+<area shape="rect" coords="865, 435 872 442" href="javascript: showBox(486, 'shop')" title="A House of High Fashion" />
+<area shape="rect" coords="885, 437, 900, 444" href="javascript: showBox(485, 'shop')" title="A Harem of Hats and Seraglio of Shoes" />
+<area shape="rect" coords="901, 477 908 484" href="javascript: showBox(483, 'shop')" title="A warehouse" />
+<area shape="rect" coords="912, 383 919 390" href="javascript: showBox(481, 'shop')" title="A warehouse" />
+<area shape="rect" coords="912, 421, 940, 436" href="javascript: showBox(482, 'shop')" title="An importers" />
+<area shape="rect" coords="149, 87, 156, 94" href="javascript: showBox(154, 'eatery')" title="The White Goat" />
+<area shape="rect" coords="278, 394, 285, 401" href="javascript: showBox(94, 'eatery')" title="The Sphinx Plucker Bar" />
+<area shape="rect" coords="326, 436, 333, 443" href="javascript: showBox(95, 'eatery')" title="A The Traveller's Rest" />
+<area shape="rect" coords="410, 460, 431, 476" href="javascript: showBox(97, 'eatery')" title="The bar in the Fez Club" />
+<area shape="rect" coords="424, 296, 431, 303" href="javascript: showBox(96, 'eatery')" title="The High-Life Bar in the Foreign Ambassadors' Reception" />
+<area shape="rect" coords="474, 268, 481, 275" href="javascript: showBox(102, 'eatery')" title="The Djelian Champion bar" />
+<area shape="rect" coords="477, 299, 484, 306" href="javascript: showBox(152, 'eatery')" title="A quiet cantina" />
+<area shape="rect" coords="487, 264, 504, 271" href="javascript: showBox(93, 'eatery')" title="A simple taverna" />
+<area shape="rect" coords="500, 461, 516, 475" href="javascript: showBox(101, 'eatery')" title="The Pharaoh's Park Cafe" />
+<area shape="rect" coords="575, 425, 582, 432" href="javascript: showBox(100, 'eatery')" title="The Sleepers Cafe" />
+<area shape="rect" coords="584, 380, 599, 387" href="javascript: showBox(98, 'eatery')" title="The front of the Rising Sun Inn" />
+<area shape="rect" coords="792, 383 799 390" href="javascript: showBox(90, 'eatery')" title="The Rope and Anchor" />
+<area shape="rect" coords="854, 415 861 422" href="javascript: showBox(91, 'eatery')" title="The Happy Melon Inn" />
+<area shape="rect" coords="878, 448 885 455" href="javascript: showBox(92, 'eatery')" title="A deep-fried food stall in a busy market" />
+</map>
+
+
+</body>
+</html>

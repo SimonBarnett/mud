@@ -1,0 +1,386 @@
+AREA HUNT deterministic
+  recorded location: rimwards road: Rimwards Road marches primly on between neat, boring houses. Its residents completely ignore the slovenly alley slinking in f
+  burden: 29%
+
+=== area scan 1 ===
+The limit of your vision is one southeast from here, the limit of your vision is one northwest from here, a scarred mongrel, a peasant and a drunk are two north and the limit of your vision is two north from here.
+  roads: ['north north', 'southeast', 'northwest']
+  recorded location: rimwards road: Rimwards Road marches primly on between neat, boring houses. Its residents completely ignore the slovenly alley slinking in f
+  follow road southeast
+  move southeast: exits ['northwest', 'south']
+  recorded location: rimwards road: Rimwards Road performs a bit of a dogleg here, but completely fails to do any other tricks. For that matter, the whole area i
+  reached: rimwards road| #
+  \|
+   #
+    \
+     #
+     |
+     #
+      \
+       #
+       ||northwest and south
+
+=== area scan 2 ===
+A scarred hound and a priest are one south and one southeast, the limit of your vision is two northwest from here and the limit of your vision is one south, one southeast and one south from here.
+  roads: ['south southeast south', 'northwest northwest']
+  recorded location: rimwards road: Rimwards Road performs a bit of a dogleg here, but completely fails to do any other tricks. For that matter, the whole area i
+  follow road south
+  move south: exits ['north', 'southeast']
+  recorded location: rimwards road: Boredom reigns supreme in this residential area along Rimwards Road. If this stretch was a monarchy, it would be ruled by Hig
+  reached: rimwards road|   #
+    \
+     #
+     |
+     #
+      \
+       #
+       ||north and southeast
+
+=== area scan 3 ===
+The limit of your vision is one southeast from here and the limit of your vision is one north, one northwest and one north from here.
+  roads: ['north northwest north', 'southeast']
+  recorded location: rimwards road: Boredom reigns supreme in this residential area along Rimwards Road. If this stretch was a monarchy, it would be ruled by Hig
+  current room has target: scarred hound
+  present: scarred hound
+  result: skip
+  follow road southeast
+  move southeast: exits ['south', 'northwest']
+  recorded location: rimwards road: The Sto Lat Military Academy looms darkly over this part of Rimwards Road. Even at night, there's a small crowd of warriors m
+  reached: rimwards road|   |
+   #
+    \
+     #
+     |
+     #|
+    \|
+     #-|south and northwest
+
+=== area scan 4 ===
+The limit of your vision is one northwest from here, a peasant and a priest are two south, a whiny child is three south and the limit of your vision is four south from here.
+  roads: ['south south south south', 'northwest']
+  recorded location: rimwards road: The Sto Lat Military Academy looms darkly over this part of Rimwards Road. Even at night, there's a small crowd of warriors m
+  follow road south
+  move south: exits ['north', 'south', 'east']
+  recorded location: rimwards road: To the west are the granite ramparts of the Sto Lat Military Academy, to the east a small, peeling greyish blue shop is huddl
+  reached: rimwards road|   #
+    \
+     #
+     |
+     #|
+    \|
+     #-|north, south and east
+
+=== area scan 5 ===
+A smelly bum, a mean brawler and a peasant are one south, a whiny child is two south, a whiny child is three south, the limit of your vision is three south from here, a chubby red dog fox is one north, one northwest, one north and one northwest and the limit of your vision is one north, one northwest, one north and one northwest from here.
+  roads: ['north northwest north northwest', 'south south south']
+  recorded location: rimwards road: To the west are the granite ramparts of the Sto Lat Military Academy, to the east a small, peeling greyish blue shop is huddl
+  follow road south
+  move south: exits ['northwest', 'east', 'north', 'south']
+  recorded location: rimwards road: Here King's Road meets Rimwards Road. King's Road is the larger of the two, and well-lit by streetlamps. Rimwards Road, howev
+  reached: rimwards road|     #
+     |
+  -# #|
+    \| |
+     #-#-#-
+     |   |
+     #
+     |
+     #|northwest, east, north and south
+
+=== area scan 6 ===
+A priest and a mean brawler are one northwest, the limit of your vision is one northwest from here, a peasant and a scarred dog are two south, the limit of your vision is two south from here, a smelly bum is two north, the limit of your vision is two north from here, a priest is two east, a carter is three east and the limit of your vision is five east from here.
+  roads: ['east east east east east', 'north north', 'south south', 'northwest']
+  recorded location: rimwards road: Here King's Road meets Rimwards Road. King's Road is the larger of the two, and well-lit by streetlamps. Rimwards Road, howev
+  current room has target: peasant
+  present: peasant, whiny children, whiny children
+  loot: pack. You put something in a pocket in the large backpack. You close a pocket in the large backpack. >> 'inv' You are unburdened (29%) by: Wearing : a crested steel helm, a jagged grflx leather bevor, a pair of steel-toed leather boots, a durable loose-fitting brown linen cloak and a pair of metal gauntlets. (under) : a pair of gleaming grflx leather leggings, a durable simple brown leather shoulder pouch, a light brown waterskin, a soft grflx leather shirt, a steel breastplate, a mail hauberk, a durable brown linen medium satchel, a large backpack, a sabre scabbard, a belt loop, a pair of leather greaves and a yellow stone ring. Your purse is tinkling with coins. > >> 'bury all' Queued command: bury all > Cannot find "all", no match. (One) Ochrion's wispy voice comes from the crested steel helm, saying: My personal approach has always been to keep spells about 150 bonus ahead of methods
+  result: killed
+  burden: 29%
+  follow road south
+  move south: exits ['north', 'south']
+  dark room: lighting the yellow stone ring
+  recorded location: rimwards road: This segment of Rimwards Road seems very proud of itself, certainly more so than it should be considering there isn't much he
+  lit room: exits ['north', 'south']
+  reached: rimwards road|  -# #|
+    \|
+     #-
+     |
+     #
+     |
+     #
+  \ /|\
+   #   #
+  / \  ||north and south
+
+=== area scan 7 ===
+A tough brawler is one south and one southwest, the limit of your vision is one south and one southwest from here, a smelly bum is two north, a chubby red vixen, a mean brawler and a peasant are one north and one northwest, the limit of your vision is one north and one northwest from here, a peasant, a scruffy highwayman, a scarred man and a knowing man are one south, one southeast and one south, the limit of your vision is one south, one southeast and one south from here, a whiny child is three north and the limit of your vision is three north from here.
+  roads: ['north north north', 'south southeast south', 'north northwest', 'south southwest']
+  recorded location: rimwards road: This segment of Rimwards Road seems very proud of itself, certainly more so than it should be considering there isn't much he
+  follow road south
+  move south: exits ['north', 'south', 'southeast', 'southwest']
+  recorded location: rimwards road: There is something fishy around here. Yes, it's a temple of Fish, the rather obviously-named god of sea creatures. The temple
+  reached: rimwards road|     #-
+     |
+     #
+     |
+     #
+  \ /|\
+   #   #
+  / \  |
+ #
+ ||north, south, southeast and southwest
+
+=== area scan 8 ===
+A tough brawler is one southwest, the limit of your vision is one southeast from here, a chubby red vixen is one north, a hairy warrior is two southwest, the limit of your vision is two southwest from here, a mean brawler, a smelly bum and a peasant are two north and the limit of your vision is four north from here.
+  roads: ['north north north north', 'southwest southwest', 'southeast']
+  recorded location: rimwards road: There is something fishy around here. Yes, it's a temple of Fish, the rather obviously-named god of sea creatures. The temple
+  follow road southeast
+  move southeast: exits ['northwest', 'south']
+  recorded location: blueberry lane: This is where Blueberry Lane splits from Rimwards Road. There are still many people walking around, mainly traders and merch
+  reached: blueberry lane|   |
+   #
+  /|\
+     #
+     |/
+    -#
+     |
+    -#
+      \|northwest and south
+
+=== area scan 9 ===
+A gentle foxhound is one south, a chubby red vixen is one northwest, the limit of your vision is one northwest from here and the limit of your vision is two south from here.
+  roads: ['south south', 'northwest']
+  recorded location: blueberry lane: This is where Blueberry Lane splits from Rimwards Road. There are still many people walking around, mainly traders and merch
+  follow road south
+  move south: exits ['north', 'south', 'west', 'northeast']
+  recorded location: cabbage street: You are standing somewhere on Cabbage Street. There is nothing special about this place, and perhaps the most exciting thing
+  reached: cabbage street|   #
+  /|\
+ #   # #-
+  \  |/ \
+   #-#
+     |
+    -#
+      \|north, south, west and northeast
+
+=== area scan 10 ===
+A drunk is one northeast, the limit of your vision is one northeast from here, a chubby red vixen, a gentle foxhound and a peasant are one west, the limit of your vision is one west and one northwest from here, the limit of your vision is one south and one southeast from here, a scruffy highwayman, a knowing man and a scarred man are one north and one northwest, a smelly bum is one north, one northwest and one north and the limit of your vision is one north, one northwest and one north from here.
+  roads: ['north northwest north', 'south southeast', 'west northwest', 'northeast']
+  recorded location: cabbage street: You are standing somewhere on Cabbage Street. There is nothing special about this place, and perhaps the most exciting thing
+  follow road south
+  move south: exits ['north', 'west', 'southeast']
+  recorded location: blueberry lane: This is just south of where Blueberry Lane intersected with Cabbage Street. To the east is a huge temple that has been erect
+  reached: blueberry lane|     # #-
+     |/ \
+    -#
+     |
+   #-#
+  /   \
+ #     #
+ |      \ /
+        |#
+         ||north, west and southeast
+
+=== area scan 11 ===
+A fat bum and a sobbing girl are one west, a chubby red vixen is one north, the limit of your vision is two southeast from here, the limit of your vision is one west and one southwest from here, a drunk is one north and one northeast, the limit of your vision is one north and one northeast from here and the limit of your vision is two north from here.
+  roads: ['north north', 'north northeast', 'southeast southeast', 'west southwest']
+  recorded location: blueberry lane: This is just south of where Blueberry Lane intersected with Cabbage Street. To the east is a huge temple that has been erect
+  follow road west
+  move west: exits ['east', 'southwest']
+  recorded location: wall street: This well-cobbled lane continues from the end of Wall Street South past Rimwards Road to join up with Blueberry Lane. It is dom
+  reached: wall street|       |
+     #-#
+  \ /   \
+   #     #
+  /|      \
+ #|east and southwest
+
+=== area scan 12 ===
+A thin brawler and a hairy warrior are one southwest, the limit of your vision is one east and one southeast from here, two muscular characters, a shady character, a suspicious character and a scruffy character are three southwest and the limit of your vision is three southwest from here.
+  roads: ['southwest southwest southwest', 'east southeast']
+  recorded location: wall street: This well-cobbled lane continues from the end of Wall Street South past Rimwards Road to join up with Blueberry Lane. It is dom
+  current room has target: fat bum
+  present: fat bum, sobbing girl
+  loot: he large backpack. You put something in a pocket in the large backpack. You close a pocket in the large backpack. >> 'inv' You are unburdened (29%) by: Wearing : a crested steel helm, a jagged grflx leather bevor, a pair of steel-toed leather boots, a durable loose-fitting brown linen cloak and a pair of metal gauntlets. (under) : a pair of gleaming grflx leather leggings, a durable simple brown leather shoulder pouch, a light brown waterskin, a soft grflx leather shirt, a steel breastplate, a mail hauberk, a durable brown linen medium satchel, a large backpack, a sabre scabbard, a belt loop, a pair of leather greaves and a yellow stone ring. Your purse is tinkling with coins. > >> 'bury all' Queued command: bury all > Cannot find "all", no match. >> 'consider girl' It's too dark to consider anyone. > Something arrives from the east. Someone bawls. The hot scent of fox wafts over to you.
+  result: killed
+  burden: 29%
+  follow road southwest
+  move southwest: exits ['south', 'northeast', 'northwest', 'southwest']
+  dark room: lighting the yellow stone ring
+  recorded location: rimwards road: This is the part of Rimwards Road, where Wall Street meets it from the southwest. Rimwards Road continues north and south, le
+  lit room: exits ['south', 'northeast', 'northwest', 'southwest']
+  reached: rimwards road|   |
+   #   #-
+    \ /
+     #
+    /|
+   # #-
+  /  |
+ #   #|south, northeast, northwest and southwest
+
+=== area scan 13 ===
+A rakish black cat and a brown rat are one southwest, a smelly bum is one northwest, the limit of your vision is one northwest from here, a chubby red vixen and a sobbing girl are one northeast, the limit of your vision is one northeast from here, the limit of your vision is two southwest from here, an uppity courtier and a hairy warrior are two south, a cordial courtier and a surplus warrior are three south and the limit of your vision is three south from here.
+  roads: ['south south south', 'southwest southwest', 'northeast', 'northwest']
+  recorded location: rimwards road: This is the part of Rimwards Road, where Wall Street meets it from the southwest. Rimwards Road continues north and south, le
+  follow road southwest
+  move southwest: exits ['southwest', 'northeast']
+  recorded location: wall street: This is the end of southern Wall Street, where it curves back in to join up with Rimwards Road. From here one can see past the 
+  reached: wall street|         #-
+      \ /
+       #
+      /|
+     #
+    /
+   #
+   ||southwest and northeast
+
+=== area scan 14 ===
+A smelly bum is one northeast, the limit of your vision is one southwest from here, a sobbing girl is two northeast and the limit of your vision is two northeast from here.
+  roads: ['northeast northeast', 'southwest']
+  recorded location: wall street: This is the end of southern Wall Street, where it curves back in to join up with Rimwards Road. From here one can see past the 
+  follow road southwest
+  move southwest: exits ['northeast', 'south']
+  recorded location: wall street: This is a section of Wall Street. Torches high on the city wall cast some light on the road, but it is mostly shrouded in shado
+  reached: wall street|         #
+        /|
+       #
+      /
+     #
+     |
+     #
+     ||northeast and south
+
+=== area scan 15 ===
+A rakish black cat is one south, a brown rat is two south, the limit of your vision is two south from here, a sneaky thief, a peasant and a smelly bum are two northeast, a sobbing girl is three northeast and the limit of your vision is three northeast from here.
+  roads: ['northeast northeast northeast', 'south south']
+  recorded location: wall street: This is a section of Wall Street. Torches high on the city wall cast some light on the road, but it is mostly shrouded in shado
+  follow road south
+  move south: exits ['north', 'south']
+  recorded location: wall street: This is a dismal neighbourhood, fairly busy during the day, but downright gloomy at night.
+  reached: wall street|       #
+      /
+     #
+     |
+     #
+     |
+     #
+      \|north and south
+
+=== area scan 16 ===
+A rakish black cat is one south, a brown rat is one south and one southeast, the limit of your vision is one south and one southeast from here and the limit of your vision is one north and one northeast from here.
+  roads: ['north northeast', 'south southeast']
+  recorded location: wall street: This is a dismal neighbourhood, fairly busy during the day, but downright gloomy at night.
+  follow road south
+  move south: exits ['north', 'southeast']
+  recorded location: wall street: This part of Wall Street is dark and dismal at night. It certainly isn't any busy haven of nighttime merchants, or very attract
+  reached: wall street|     #
+     |
+     #
+     |
+     #
+      \
+       #|north and southeast
+
+=== area scan 17 ===
+A tough character and a muscular character are one southeast, a brown rat and a scruffy bum are two southeast, the limit of your vision is two southeast from here, a rakish black cat is two north and the limit of your vision is two north from here.
+  roads: ['north north', 'southeast southeast']
+  recorded location: wall street: This part of Wall Street is dark and dismal at night. It certainly isn't any busy haven of nighttime merchants, or very attract
+  follow road southeast
+  move southeast: exits ['northwest', 'southeast']
+  recorded location: wall street: This is a dismal boring stretch of road, even at night. A few run-down houses squat in darkness on the northern side of road, a
+  reached: wall street|   |
+   #
+    \
+     #
+      \
+       #-|northwest and southeast
+
+=== area scan 18 ===
+A tough character and a muscular character are one southeast, the limit of your vision is one southeast from here and the limit of your vision is one northwest from here.
+  roads: ['southeast', 'northwest']
+  recorded location: wall street: This is a dismal boring stretch of road, even at night. A few run-down houses squat in darkness on the northern side of road, a
+  follow road southeast
+  move southeast: exits ['northwest', 'east']
+  recorded location: wall street: This is Wall Street, a short walk east of the crossroads with Rimwards Road, which runs to the north. Well, ok, so it's more li
+  reached: wall street| #
+  \
+   #
+    \  |
+     #-#
+        \
+         #-|northwest and east
+
+=== area scan 19 ===
+A scruffy bum and an itchy bum are one east, the limit of your vision is two northwest from here and the limit of your vision is one east, one southeast and one east from here.
+  roads: ['east southeast east', 'northwest northwest']
+  recorded location: wall street: This is Wall Street, a short walk east of the crossroads with Rimwards Road, which runs to the north. Well, ok, so it's more li
+  current room has target: itchy bum
+  present: itchy bum
+  loot: ck > You open a pocket in the large backpack. You put one Ankh-Morpork ten-pence in a pocket in the large backpack. You close a pocket in the large backpack. >> 'inv' You are unburdened (30%) by: Wearing : a crested steel helm, a jagged grflx leather bevor, a pair of steel-toed leather boots, a durable loose-fitting brown linen cloak and a pair of metal gauntlets. (under) : a pair of gleaming grflx leather leggings, a durable simple brown leather shoulder pouch, a light brown waterskin, a soft grflx leather shirt, a steel breastplate, a mail hauberk, a durable brown linen medium satchel, a large backpack, a sabre scabbard, a belt loop, a pair of leather greaves and a yellow stone ring. Your purse contains 3 Ankh-Morpork ten-dollars, 29 Ankh-Morpork dollars and one Ankh-Morpork ten-pence. > >> 'bury all' Queued command: bury all > You bury the corpse of an itchy bum deep within the earth.
+  result: killed
+  burden: 30%
+  follow road east
+  move east: exits ['west', 'southeast', 'north']
+  recorded location: wall street: This is the intersection of Wall Street, going to the west and southeast, and Rimwards Road, heading a short way to the north b
+  reached: wall street|     #
+     |
+ #   #
+  \  |
+   #-#
+      \
+       #-|west, southeast and north
+
+=== area scan 20 ===
+Two muscular characters, a shady character, a suspicious character and a scruffy character are one southeast, the limit of your vision is one southeast from here, a scruffy bum and a smelly bum are two north, the limit of your vision is two north from here and the limit of your vision is one west and one northwest from here.
+  roads: ['north north', 'west northwest', 'southeast']
+  recorded location: wall street: This is the intersection of Wall Street, going to the west and southeast, and Rimwards Road, heading a short way to the north b
+  follow road north
+  move north: exits ['north', 'south']
+  recorded location: rimwards road: This is a rather unremarkable part of Rimwards Road. There is very little to see here besides a few farmers going through the
+  reached: rimwards road|   #
+    \
+     #
+     |
+     #
+     ||north and south
+
+=== area scan 21 ===
+Two muscular characters and a shady character are one south, a scruffy bum is one north, a rakish mongrel is one south and one southeast, the limit of your vision is one south and one southeast from here, an uppity courtier is one north, one northwest and one north and the limit of your vision is one north, one northwest and one north from here.
+  roads: ['north northwest north', 'south southeast']
+  recorded location: rimwards road: This is a rather unremarkable part of Rimwards Road. There is very little to see here besides a few farmers going through the
+  must reverse south
+  move south: exits ['west', 'southeast', 'north']
+  recorded location: wall street: This is the intersection of Wall Street, going to the west and southeast, and Rimwards Road, heading a short way to the north b
+  reached: wall street|     #
+     |
+ #   #
+  \  |
+   #-#
+      \
+       #-|west, southeast and north
+
+=== area scan 22 ===
+A rakish mongrel is one southeast, the limit of your vision is one southeast from here, an uppity courtier is two north, the limit of your vision is two north from here and the limit of your vision is one west and one northwest from here.
+  roads: ['north north', 'west northwest', 'southeast']
+  recorded location: wall street: This is the intersection of Wall Street, going to the west and southeast, and Rimwards Road, heading a short way to the north b
+  current room has target: smelly bum
+  present: smelly bum
+  loot:  black cat (hiding) leaves west. You open a pocket in the large backpack. You put one Ankh-Morpork ten-pence in a pocket in the large backpack. You close a pocket in the large backpack. >> 'inv' You are unburdened (30%) by: Wearing : a crested steel helm, a jagged grflx leather bevor, a pair of steel-toed leather boots, a durable loose-fitting brown linen cloak and a pair of metal gauntlets. (under) : a pair of gleaming grflx leather leggings, a durable simple brown leather shoulder pouch, a light brown waterskin, a soft grflx leather shirt, a steel breastplate, a mail hauberk, a durable brown linen medium satchel, a large backpack, a sabre scabbard, a belt loop, a pair of leather greaves and a yellow stone ring. Your purse contains 3 Ankh-Morpork ten-dollars and 29 Ankh-Morpork dollars. > >> 'bury all' Queued command: bury all > You bury the corpse of a smelly bum deep within the earth.
+  result: killed
+  burden: 30%
+  follow road southeast
+  move southeast: exits ['northwest', 'east']
+  recorded location: wall street: This is Wall Street, the southern edge of Sto Lat. This is a dark, dismal area of the street at night. Some sort of warehouse s
+  reached: wall street|   |
+  -#
+    \  | |
+     #-#-#-|northwest and east
+  fight still underway
+  skip look during combat
+  present: hairy bum
+  skip: HP under 70%
+  result: lowhp
+FAULT low health or fled
+
+KILLS: someone, fat bum, itchy bum, smelly bum
+LOCATION:  - - to lurk on the north side of the road, but there's no entrance to it here. the road continues east and northwest. it is a chilly secundus summer's night with almost no wind and a beautifully clear sky. there are two

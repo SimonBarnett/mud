@@ -1,0 +1,5 @@
+query: Discworld MUD: given these skills, which fighting skill should I train next with XP?
+
+context:
+parrying 120, sword 110, special weapon 112, tactics 155
+

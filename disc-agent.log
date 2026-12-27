@@ -1,0 +1,62 @@
+2026-12-26T19:00:30.3924775Z startup resume 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+2026-12-26T19:04:39.9861232Z agent missing for 8 checks; restarting
+2026-12-26T19:08:55.2853721Z startup resume 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+2026-12-26T19:12:34.0261638Z agent miss 1 pty=False pid=15816
+2026-12-26T19:12:35.0250188Z agent miss 2 pty=False pid=15816
+2026-12-26T19:12:36.0306268Z agent miss 3 pty=False pid=15816
+2026-12-26T19:12:37.0287787Z agent miss 4 pty=False pid=15816
+2026-12-26T19:12:38.0557605Z agent miss 5 pty=False pid=15816
+2026-12-26T19:12:39.0637665Z agent miss 6 pty=False pid=15816
+2026-12-26T19:12:40.0619433Z agent miss 7 pty=False pid=15816
+2026-12-26T19:12:41.0792137Z agent miss 8 pty=False pid=15816
+2026-12-26T19:12:41.0952716Z agent missing for 8 checks; restarting
+2026-12-26T19:16:18.9452616Z agent miss 1 pty=False pid=5292
+2026-12-26T19:16:19.9307353Z agent miss 2 pty=False pid=5292
+2026-12-26T19:16:20.9143747Z agent miss 3 pty=False pid=5292
+2026-12-26T19:16:21.9233256Z agent miss 4 pty=False pid=5292
+2026-12-26T19:16:22.9265489Z agent miss 5 pty=False pid=5292
+2026-12-26T19:16:23.9137257Z agent miss 6 pty=False pid=5292
+2026-12-26T19:16:24.9167078Z agent miss 7 pty=False pid=5292
+2026-12-26T19:16:25.9153909Z agent miss 8 pty=False pid=5292
+2026-12-26T19:16:25.9302249Z agent missing for 8 checks; restarting
+2026-12-26T19:20:03.7423013Z agent miss 1 pty=False pid=5444
+2026-12-26T19:20:04.7493755Z agent miss 2 pty=False pid=5444
+2026-12-26T19:20:05.7526893Z agent miss 3 pty=False pid=5444
+2026-12-26T19:20:06.7607251Z agent miss 4 pty=False pid=5444
+2026-12-26T19:20:07.7690555Z agent miss 5 pty=False pid=5444
+2026-12-26T19:20:08.7754123Z agent miss 6 pty=False pid=5444
+2026-12-26T19:20:09.7720265Z agent miss 7 pty=False pid=5444
+2026-12-26T19:20:10.7952914Z agent miss 8 pty=False pid=5444
+2026-12-26T19:20:10.8104668Z agent missing for 8 checks; restarting
+2026-12-26T19:24:03.9378525Z agent miss 1 pty=False pid=10868
+2026-12-26T19:24:04.9442588Z agent miss 2 pty=False pid=10868
+2026-12-26T19:24:05.9353313Z agent miss 3 pty=False pid=10868
+2026-12-26T19:24:06.9438289Z agent miss 4 pty=False pid=10868
+2026-12-26T19:24:07.9493667Z agent miss 5 pty=False pid=10868
+2026-12-26T19:24:08.9441088Z agent miss 6 pty=False pid=10868
+2026-12-26T19:24:09.9185485Z agent miss 7 pty=False pid=10868
+2026-12-26T19:24:10.9318516Z agent miss 8 pty=False pid=10868
+2026-12-26T19:24:10.9489441Z agent missing for 8 checks; restarting
+2026-12-26T19:27:34.9078929Z agent miss 1 pty=False pid=8576
+2026-12-26T19:27:35.9137921Z agent miss 2 pty=False pid=8576
+2026-12-26T19:27:36.8898790Z agent miss 3 pty=False pid=8576
+2026-12-26T19:27:37.8919175Z agent miss 4 pty=False pid=8576
+2026-12-26T19:27:38.9103705Z agent miss 5 pty=False pid=8576
+2026-12-26T19:27:39.8921020Z agent miss 6 pty=False pid=8576
+2026-12-26T19:27:40.8996897Z agent miss 7 pty=False pid=8576
+2026-12-26T19:27:41.8789734Z agent miss 8 pty=False pid=8576
+2026-12-26T19:27:41.8915291Z agent missing for 8 checks; restarting
+2026-12-26T19:30:48.4247315Z startup resume 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+2026-12-26T19:42:36.1488906Z startup resume 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+2026-12-27T11:43:39.7032762Z startup resume 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+2026-12-27T14:01:17.5293579Z startup resume 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+2026-12-27T14:04:40.3982865Z startup resume 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+2026-12-27T14:06:10.0221838Z startup resume 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+2026-12-27T14:09:22.1202078Z startup resume 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+2026-12-27T14:14:59.9937729Z startup resume 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+2026-12-27T14:22:15.9920493Z startup resume 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+2026-12-27T14:39:04.5553040Z startup resume 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+2026-12-27T15:11:52.3669937Z startup resume 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+2026-12-27T15:17:19.2572742Z startup resume 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+2026-12-27T15:25:12.7011709Z startup resume 06e71c5a-217d-4fcb-954f-89a45c6a4d49
+2026-12-27T15:46:33.6629201Z startup resume 06e71c5a-217d-4fcb-954f-89a45c6a4d49

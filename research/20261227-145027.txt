@@ -1,0 +1,28 @@
+query: In Discworld MUD, what is the syntax for put with except, for example put money in drawer except coins? Also what does deposit lcur money do if lcur is a nickname for coins? How do you set a nickname?
+
+context:
+Barleyfold is at Nella's Barbican vault. Nickname lcur currently expands to ankh-morpork ten-dollars&ankh-morpork dollars&ankh-morpork half-dollars&ankh-morpork ten-pence&ankh-morpork pence&ankh-morpork penny&ankh-morpork royals&ankh-morpork royal. Earlier, put money except lcur in vault put Ankh-Morpork ten-pence in the vault. put money except casham in backpack also put ten-pence in the backpack. Need the working command forms for deposit local currency and put money in the vault drawer except local currency.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: In Discworld MUD, what is the syntax for put with except, for example put money in drawer except coins? Also what does deposit lcur money do if lcur is a nickname for coins? How do you set a nickname? Barleyfold is at Nella's Barbican vault. Nickname lcur currently expands to ankh-morpork ten-dollars&ankh-morpork dollars&ankh-morpork half-dollars&ankh-morpork ten-pence&ankh-morpork pence&ankh-morpork penny&ankh-morpork royals&ankh-morpork royal. Earlier, put money except lcur in vault put Ankh-Morpork ten-pence in the vault. put money except casham in backpack also put ten-pence in the backpack. Need the working command forms for deposit local currency and put money in the vault drawer except local currency.
+In Discworld MUD, what is the syntax for put with except, for example put money in drawer except coins? Also what does deposit lcur money do if lcur is a nickname for coins? How do you set a nickname?
+
+Barleyfold is at Nella's Barbican vault. Nickname lcur currently expands to ankh-morpork ten-dollars&ankh-morpork dollars&ankh-morpork half-dollars&ankh-morpork ten-pence&ankh-morpork pence&ankh-morpork penny&ankh-morpork royals&ankh-morpork royal. Earlier, put money except lcur in vault put Ankh-Morpork ten-pence in the vault. put money except casham in backpack also put ten-pence in the backpack. Need the working command forms for deposit local currency and put money in the vault drawer except local currency.
+AI Mode reply for In Discworld MUD, what is the syntax for put with except, for example put money in drawer except coins? Also what does deposit lcur money do if lcur is a nickname for coins? How do you set a nickname? Barleyfold is at Nella's Barbican vault. Nickname lcur currently expands to ankh-morpork ten-dollars&ankh-morpork dollars&ankh-morpork half-dollars&ankh-morpork ten-pence&ankh-morpork pence&ankh-morpork penny&ankh-morpork royals&ankh-morpork royal. Earlier, put money except lcur in vault put Ankh-Morpork ten-pence in the vault. put money except casham in backpack also put ten-pence in the backpack. Need the working command forms for deposit local currency and put money in the vault drawer except local currency.
+In Discworld MUD, use put money except <coins> in drawer to exclude specific coins from a container, and deposit <coins> at a bank counter to deposit them.
+In Discworld MUD, what is the syntax for put with except, for example put money in drawer except coins? Also what does deposit lcur money do if lcur is a nickname for coins? How do you set a nickname?
+
+Barleyfold is at Nella's Barbican vault. Nickname lcur currently expands to ankh-morpork ten-dollars&ankh-morpork dollars&ankh-morpork half-dollars&ankh-morpork ten-pence&ankh-morpork pence&ankh-morpork penny&ankh-morpork royals&ankh-morpork royal. Earlier, put money except lcur in vault put Ankh-Morpork ten-pence in the vault. put money except casham in backpack also put ten-pence in the backpack. Need the working command forms for deposit local currency and put money in the vault drawer except local currency.
+Searching 
+AI Mode reply for In Discworld MUD, what is the syntax for put with except, for example put money in drawer except coins? Also what does deposit lcur money do if lcur is a nickname for coins? How do you set a nickname? Barleyfold is at Nella's Barbican vault. Nickname lcur currently expands to ankh-morpork ten-dollars&ankh-morpork dollars&ankh-morpork half-dollars&ankh-morpork ten-pence&ankh-morpork pence&ankh-morpork penny&ankh-morpork royals&ankh-morpork royal. Earlier, put money except lcur in vault put Ankh-Morpork ten-pence in the vault. put money except casham in backpack also put ten-pence in the backpack. Need the working command forms for deposit local currency and put money in the vault drawer except local currency.
+Skip to previous prompt
+Add files, tools and select a model
+AI Mode is thinking about your query 

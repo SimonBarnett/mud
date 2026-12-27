@@ -1,0 +1,68 @@
+query: Where can Barleyfold buy hay or an apple in Ankh-Morpork to feed a rented blood bay horse? What is the buy command?
+
+context:
+Horse fibre is Empty and his tummy rumbles. No hay, oats, or apple in backpack, satchel, or pouch. Purse has 6 Ankh-Morpork dollars. Currently on the Plaza of Broken Moons.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Where can Barleyfold buy hay or an apple in Ankh-Morpork to feed a rented blood bay horse? What is the buy command? Horse fibre is Empty and his tummy rumbles. No hay, oats, or apple in backpack, satchel, or pouch. Purse has 6 Ankh-Morpork dollars. Currently on the Plaza of Broken Moons.
+Where can Barleyfold buy hay or an apple in Ankh-Morpork to feed a rented blood bay horse? What is the buy command?
+
+Horse fibre is Empty and his tummy rumbles. No hay, oats, or apple in backpack, satchel, or pouch. Purse has 6 Ankh-Morpork dollars. Currently on the Plaza of Broken Moons.
+AI Mode reply for Where can Barleyfold buy hay or an apple in Ankh-Morpork to feed a rented blood bay horse? What is the buy command? Horse fibre is Empty and his tummy rumbles. No hay, oats, or apple in backpack, satchel, or pouch. Purse has 6 Ankh-Morpork dollars. Currently on the Plaza of Broken Moons.
+To feed your rented blood bay horse in Discworld MUD, Barleyfold should 
+[Highlight start]
+head straight to the stables on King's Down
+[Highlight end]
+ (or any nearby fruit shop in Ankh-Morpork) and use the buy command. Your 6 Ankh-Morpork dollars are more than enough for basic feed. 
+Where can Barleyfold buy hay or an apple in Ankh-Morpork to feed a rented blood bay horse? What is the buy command?
+
+Horse fibre is Empty and his tummy rumbles. No hay, oats, or apple in backpack, satchel, or pouch. Purse has 6 Ankh-Morpork dollars. Currently on the Plaza of Broken Moons.
+AI Mode reply for Where can Barleyfold buy hay or an apple in Ankh-Morpork to feed a rented blood bay horse? What is the buy command? Horse fibre is Empty and his tummy rumbles. No hay, oats, or apple in backpack, satchel, or pouch. Purse has 6 Ankh-Morpork dollars. Currently on the Plaza of Broken Moons.
+Barleyfold can buy hay at 
+[Highlight start]
+the King's Down stable
+[Highlight end]
+ in Ankh-Morpork using the buy hay command.⁠
+Discworld Mud
+ 
++1
+Where to Buy Hay
+King's Down stable: Located 6 south, 1 west from Deosil Gate.
+Available stock: Sells hay, oats, grooming kits, and huge brown towels.
+Why hay: One handful of hay restores +20% fibre without risking illnesses, whereas apples only restore 12% fibre and inflict 1% to 2% toothache.
+Alternative nearby option: Check 8 Plaza of Broken Moons (Plaza Shop & Bank) in the southeast corner of your current plaza, or player-run stalls and fruit/grocer shops around Sator Square (just down The Cham) for apples if you cannot reach King's Down.⁠
+The L-Space Web
+ 
++2
+How to Buy and Feed Your Horse
+Travel to the King's Down stable (head toward Deosil Gate, then go 6 south and 1 west).
+Type list to view the shop's current stock and exact prices.
+Type buy hay (or buy <item> using the exact name or letter shown on the list) to purchase the feed.
+Type feed hay to horse (or feed <item> to <mount>) to restore your blood bay's fibre.
+Type assess horse needs to verify that your horse's fibre is no longer empty. 
+If you need directions from the Plaza of Broken Moons to Deosil Gate, let me know which exit you're near and I can map out the steps.
+AI responses may include mistakes. Learn more
++2
+YouTube
+·
+kjhb00t
+Strange Horticulture [10]
+21 Nov 2025 — So Many Plants! | Strange Horticulture [10] there's a knife that's probably dagger there's a deer there's a cup there's a uh symbo...
+21m
+Discworld MUD Wiki
+Mounts - Discworld MUD Wiki
+3 Jan 2026 — Food Basic feed (hay & oats) are available for purchase in the King's Down stable. Feeding hay raises +20% fibre for one handful o...
+Discworld Mud
+Discworld MUD
+Discworld are a variety of shops specialising in different types of stuff. Most of them will sell you things, while others will al...
+Show all
+Skip to previous prompt
+AI Mode response is ready

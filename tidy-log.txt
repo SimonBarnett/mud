@@ -1,0 +1,3 @@
+exits 3
+items 0
+locations 1

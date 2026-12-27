@@ -1,0 +1,162 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Kefka's Discworld MUD Maps</title>
+	<link rel="stylesheet" type="text/css" href="MainStyle.css" />
+	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+	<meta name="author" content="Kefka" />
+	<meta name="keywords" content="Kefka Discworld MUD map item database Terry Pratchett" />
+	<meta name="description" content="Kefka's Discworld MUD website - maps and item database." />
+	<link rel="shortcut icon" href="favicon.ico" />
+	<link rel="alternate" type="application/rss+xml" title="Kefka's Discworld MUD Maps - RSS Feed" href="feed.php" />
+
+	<script type="text/javascript">
+		function calcHeight(id)
+		{ //Resizes iFrame to fit content of frame.
+		  //find the height of the internal page
+		  var the_height = document.getElementById(id).contentWindow.document.body.scrollHeight;
+
+		  //change the height of the iframe
+		  document.getElementById(id).height = the_height;
+		}
+	</script>
+
+</head>
+
+<body onLoad="calcHeight('poll_frame');">
+	<div align="center">
+		<a href="index.html">
+			<img src="logo.png" height="103" width="387" alt="Kefka's Discworld MUD Maps" title="Kefka's Discworld MUD Maps" />
+		</a>
+
+	<br /><br /><br />
+
+	<table style="border: solid black 1px; width: 650px; padding: 0px; margin: 0px;" cellspacing="0" cellpadding="0">
+		<tr>
+			<td style="text-align: center; font-size: 11px; font-variant: small-caps;">Recent Changes <a href="feed.php">(RSS)</a></td>
+		</tr>
+		<tr><td style="text-align: left; padding: 5px 10px;">
+			<ul>
+				<!-- START_RSS -->
+				<li class="changes">09/04/19, AM Fools Guild Added</li>
+				<li class="changes">13/11/18, Copperhead is now on the Ramtops map, shop contents to follow.</li>
+				<li class="changes">29/05/17, I have finally added the souvenir shop at the Least gate in AM and the Arcane Transport departure locations.  Fingers crossed the next update will not be so delayed.</li>
+				<li class="changes">26/11/16, Thanks to Quow for sharing his map of <a href="Slippery_Hollow.png">Slippery Hollow.</a> Shops, NPC's and their items are being added to the database as and when I get time.</li>
+				<!-- END_RSS -->
+			</ul>
+			<div style="font-size: 11px; text-align: center; font-style: italic; padding: 5px;">Found an error or something not on the map? Please contact Avicenna with the details.</div>
+		</td></tr>
+	</table>
+
+	<br />
+
+	<a href="search.php">Search Map Text</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
+	<a href="grid.php">Overlay Grid</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
+	<a href="access.php">Enhance Accessibility</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
+	<!-- <a href="http://www-lehre.inf.uos.de/~thkruege/kefka/">Mirror</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp; -->
+	<!-- <a href="Discworld_MUD_Promos.zip">Promote the MUD</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp; -->
+	<a href="show.php">Show 'n' Share</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
+	<a href="items/">Item Database</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
+	<a href="javascript: alert('Send e-mail to...\n\n    dwmud [at] garfath [dot] co [dot] uk\n\nThis message brought to you by the Department of Spam Prevention.');">Contact Me</a>
+
+	<br /><br />
+
+<!--	<iframe style="border: 0px; width: 650px; padding: 0px; margin: 0px;" scrolling="no" frameborder="0" src="poll.php" name="poll_frame" id="poll_frame" onLoad="calcHeight('poll_frame');"></iframe> --!>
+
+	<br /><br />
+
+	<div class="idea_content">
+		<h1>Ankh-Morpork</h1>
+		<p>The sprawling city of <a href="Ankh-Morpork.png">Ankh-Morpork</a> <a class="sup" href="shop_links.php?city=Ankh-Morpork">shop links</a> lies on the Sto Plains.  I've also made an <a href="Ankh-Morpork.html">image mapped Ankh-Morpork</a> which allows you to click on buildings to open the appropriate minimap.  There is a seperate map of the <a href="AM_Docks.png">underdocks and the river Ankh</a>.</p>
+
+		<p>Player guilds: <a href="AM_Warriors.png">Ankh-Morpork Palace Guards</a>,  <a href="AM_TOSG.png">Temple of Small Gods</a>, <a href="AM_Temples.png">Pishe Gardens and other Temples</a>, <a href="AM_Warriors.png">Weapon Masters' Court</a>, <a href="AM_Thieves.png">Thieves' Guild</a>, <a href="AM_Assassins.png">Assassins' Guild</a>, <a href="AM_Unseen_University.png">Unseen University</a>, <a href="AM_Fools.png">Fools Guild</a>.</p>
+
+		<p>Non-Player guilds: <a href="AM_Non-Player_Guilds.png">Alchemists' Guild</a>, <a href="AM_Non-Player_Guilds.png">Bankers' Guild</a>, <a href="AM_Non-Player_Guilds.png">Butchers' Guild</a>, <a href="AM_Non-Player_Guilds.png">Merchants' Guild</a>, <a href="AM_Non-Player_Guilds.png">Guild of Plumbers and Dunnykindivers</a>, <a href="AM_Non-Player_Guilds.png">Butchers' Guild</a>, <a href="AM_Non-Player_Guilds.png">Merchants' Guild</a>, <a href="AM_Non-Player_Guilds.png">Musicians' Guild</a>.</p>
+
+		<p>Other buildings: <a href="AM_Buildings.png">Ankh-Morpork Council</a>, <a href="AM_Buildings.png">Magical Supplies Emporium</a>, <a href="AM_Buildings.png">Apex Club</a>, <a href="AM_Isle_of_Gods.png">the Dysk area</a>, <a href="AM_Isle_of_Gods.png">Royal Art Museum</a>, <a href="AM_Buildings.png">Flintwick Building</a>, <a href="AM_Buildings.png">Milords &amp; Miladies</a>, <a href="AM_Buildings.png">Patrician's Palace</a>,  <a href="AM_Isle_of_Gods.png">Phedre Road Shops</a>, <a href="AM_Isle_of_Gods.png">Pseudopolis Yard Beauty Parlour</a>, <a href="AM_Watch_House.png">Pseudopolis Yard Watch House</a>, <a href="AM_Cruets.png">Salt Shaker</a>, <a href="AM_Cruets.png">Pepper Pot</a>.</p>
+
+
+		<br /><br />
+		<h1>Klatch</h1>
+		<p>Klatch is big and has lots of sand!  Klatchians here, Ephebians there and D'regs all over the desert.  <a href="Djelibeybi.png">Djelibeybi</a> <a class="sup" href="shop_links.php?city=Djelibeybi">shop links</a> is a city nestled around the delta of the Djel river.  Killing cats or priests in this city is not recommended, as pits full of crocodiles may offend.  Djelibeybi is home to the <a href="DJB_Wizards.png">Djelibeybi Institute of Illusory Learning</a>, a wizardly institution.</p>
+
+		<p>It is possible to make your way into the <a href="Netherworld.png">Netherworld</a> from Djelibeybi.  The <a href="Hashishim_Caves.png">Hashishim's caves</a> are located near Djelibeybi.</p>
+
+
+		<p>The city of <a href="Ephebe.png">Ephebe</a> (<a href="Ephebe_Under.png">Underground</a>) is also in Klatch.</p>
+
+		<p>The <a href="Klatch.png">Klatch</a> map shows all the areas of note spread out amongst the various deserts and savannas of the region.<a href="Klatchian_Farmsteads.png">Imtebos and Chronides farmsteads</a> are situated west of Djelibeybi and south of Ephebe respectively, while the <a href="Oasis.png">Oasis</a> is located in the Ephebe Desert and the <a href="PK_Arena.png">PK Arena</a> is in the Tsort Desert.</p>
+
+		<br /><br />
+		<h1>Sto Plains</h1>
+		<p>The Sto Plains stretch between Klatch and west and the Ramtops, encompassing a number of small (and not so small) towns, and a whole lot of road.  The <a href="Sto_Plains.png">Sto Plains</a> <a class="sup" href="shop_links.php?city=Sto_Plains">shop links</a> map shows all small towns and connecting roads in the area.  The Morpork Mountains contains an entrance to <a href="Death's_Domain.png">Death's domain</a>.</p>
+
+		<p><a href="Sto_Lat.png">Sto Lat</a> <a class="sup" href="shop_links.php?city=Sto_Lat">shop links</a> is one of the larger cities on the Sto Plains.  The city contains an extensive <a href="SL_Sewers.png">sewer</a>, the <a href="SL_Wizards.png">Sto Lat Academy of Artificers</a>, and a large <a href="SL_Cabbages.png">cabbage warehouse</a>.</p>
+
+
+		<br /><br />
+		<h1>Ramtops, Uberwald and Beyond</h1>
+		<p>This area is massive, containing thousands of miles of sprawling plains, dense forests and tall mountains.  A number of small villages huddle together in the <a href="Ramtops.png">Ramtops</a> <a class="sup" href="shop_links.php?city=Ramtops">shop links</a>, including Ohulan Cutash, Lancre, Bad Ass, and more.  The map also contains other areas of note, such as the Temple of Listening Monks. <a href="Slippery_Hollow.png">Slippery Hollow</a> is on its own page for now as fitting it into the larger Ramtops map is not that simple. </p>
+
+		<p>The <a href="Sprite_Caverns.png">water sprite caverns</a> near Razorback are also available.  The entrance to the <a href="Newbie_Area_Museum.png">Newbie Area Museum</a> is hidden along one part of the Ramtops road.  The mighty <a href="Lancre_Castle.png">Lancre Castle</a> is becoming accessible.</p>
+
+		<p>Uberwald is an enormous kingdom stretching all the way to the Hub and beyond.  Here's a <a href="Uberwald.png">large Uberwald map</a> <a class="sup" href="shop_links.php?city=Uberwald">shop links</a> for those who want a sense of not-to-scale, and a <a href="Uberwald_Towns.png">condensed Uberwald map</a> for those who just want town maps.</p>
+
+		<p>The <a href="Monks_of_Cool.png">Temple of the Monks of Cool</a> sits at the eastern end of the Smarl River Road.</p>
+
+
+		<br /><br />
+		<h1>Counterweight Continent</h1>
+		<p>Far from the Circle Sea is the mysterious Agatean Empire. This area contains <a href="Bes_Pelargic.png">Bes Pelargic</a> <a class="sup" href="shop_links.php?city=Bes_Pelargic">shop links</a>.  The five <a href="BP_Estates.png">family estates</a> of Bes Pelargic have also been mapped.  I've also written up an overview of <a href="cwc_families.html">how the families work</a> for those who wish to join one.</p>
+
+		<p>Misc buildings: <a href="BP_Buildings.png">Hall of Records</a>, <a href="BP_Buildings.png">Language Institute</a>, <a href="BP_Buildings.png">Culture Institute</a>, <a href="BP_Buildings.png">Red Tower</a>, <a href="BP_Ninja.png">Ninja Guild</a>.</p>
+
+		<p>The <a href="Brown_Islands.png">Brown Islands</a> are in the vicinity of the Counterweight Continent.</p>
+
+
+		<br /><br />
+		<h1>Genua</h1>
+		<p>Genua, the Diamond City.  Located in the Vieux delta, <a href="Genua.png">Genua</a> <a class="sup" href="shop_links.php?city=Genua">shop links</a> has a vibrant personality and rich history.  The <a href="genua_npcs.php">Genua NPCs</a> map allows you to view or search for NPC names in Genua.  The <a href="Mano_Rossa.png">Mano Rossa</a> reside in Genua.</p>
+
+		<p>The little village of <a href="Bois.png">Bois</a> lies close to Genua, in the middle of the forest.</p>
+
+
+		<br /><br />
+		<h1>Misc</h1>
+		<p>Here's an extra large map of <a href="Pumpkin_Town.png">Pumpkin Town</a> (the newbie area) and one of the <a href="CTF.png">CTF Arena</a>.</p>
+
+		<p>Pixel-to-room maps of the <a href="Circle_Sea_Region.png">Circle Sea region</a> and the <a href="Ramtops_Uberwald.png">Ramtops/Uberwald</a> terrains were released when the areas were introduced, as was a <a href="CWC.png">Counterweight Continent</a> map.  These maps are the work of the creators who made them (and the terrains they represent), and may be out of date in some parts.</p>
+
+		<p>I've combined the terrain maps and overlaid them on the official Discworld map to create a <a href="Discworld.png">Discworld Overview</a> map - don't expect things to match up too neatly, but it gives the general idea.  The background of this image is the work of Terry Pratchett and Stephen Briggs.</p>
+
+		<br /><br /><br /><br />
+		<h1>Guide to the Maps</h1>
+
+		<p>The key should be fairly self explainitory.  I've made a few minor changes, such as adding a room colour for custom items and an icon for pet related items, which I felt were needed.</p>
+
+		<div align="center"><img src="map_key.png" alt="Map Key" title="Map Key" /></div>
+
+		<p>Room colours are sometimes mixed to indicate multiple purpose rooms.  The most common of these is the green and red mixture for food shops, however anything can be mixed.  The icons intentionally have some wiggle room.  The pet icon can be anything pet related.  The pack icon can be anything container related.  It's not rocket surgery. ;)</p>
+
+		<br /><br />
+		<h1>History</h1>
+
+		<p>For many years I, and countless other mudders, happily used maps made by Airk.  They're great maps - simple, informative, compact...  However in 2006, Airk was taken in by the beast known as World of Warcraft, and his presence on the Disc waned.  As a result of this, the maps started to fall out of date.  In early 2007 I contacted Airk and asked if he would mind me keeping his maps up to date.</p>
+
+		<p>I do not intend to change much - heck, I'm even keeping the Webpage layout.  I've made minor updates to the room colours and icon key, and a few minor aesthetic changes, but the overwhelming majority of my changes are simple updates - adding new areas.  I'm sticking to Airk's policy of not showing EVERYTHING.  Hidden exits will only be marked if they are not quest related or explicitily secret.  While maps of major cities will not be remade, I've been remaking some of the other maps to look more current and clean.</p>
+
+		<p>When a new area is introduced to the MUD, I will usually wait a week or two (or more if it's a large area) before releasing a map.  This is to allow people to explore it on their own, and to ensure that there's no eyebrows raised in relation to my having prior access to the area as a playtester.</p>
+
+		<p>Airk's maps can be found at <a href="http://maps.gothmudders.com/" target="_blank">http://maps.gothmudders.com/</a>.</p>
+
+		<br /><br /><br />
+
+		As of 13/04/2016 the site will be updated by Avicenna.  Kefka continues to host the site and I do not wish to take any of the credit from his or Airks work.  I will simply be making minor updates as required.
+
+		<br /><br /><br />
+
+		<div style="font-size: 11px; text-align: center; font-style: italic; padding: 5px;">Looking for the <a href="ideas/index.html">idea reps page</a>?</div>
+
+	</div>
+</body>
+</html>

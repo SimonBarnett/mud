@@ -4,6 +4,7 @@ Each step is the saved direction. A step that is not a printed exit stops
 the hunt. The saved route is not rewritten. Sell stops are the Elm Street
 general shop, Holbrook's, Hartley's, and the Filigree quaint store.
 """
+import re
 import sys
 import time
 
@@ -59,7 +60,8 @@ def log(line: str) -> None:
 
 
 def here() -> str:
-    text = h.plain(h.console())
+    # The live room is at the end of the console. Stripping the whole log is slow.
+    text = h.plain(h.console()[-80000:])
     low = text.lower()
     cut = h.last_echo_at(text)
     boot = low.rfind("booted out")
@@ -87,15 +89,21 @@ def has_room(room: str) -> bool:
     return "obvious exit" in room.lower()
 
 
-def room_now() -> str:
-    """Use the room text already printed. Look once only if it is missing."""
+def room_now(previous: str = "") -> str:
+    """Use the room text already printed. Do not look after entering or fighting."""
     deadline = time.time() + 8
     while time.time() < deadline:
         room = here()
         if has_room(room):
             return room
         time.sleep(0.2)
-    return look()
+    if previous and has_room(previous):
+        return previous
+    text = h.plain(h.console())
+    at = text.lower().rfind("obvious exit")
+    if at >= 0:
+        return text[max(0, at - 1800) :]
+    return here()
 
 
 def load():
@@ -252,6 +260,39 @@ def refuse_step(room: str, step: str, number: int) -> str:
     return ""
 
 
+HIT_YOU = re.compile(
+    r"^(?:the |a |an )?(.+?) (?:hits|slices|cuts|kicks|bites|stabs|crushes|punches|claws|smashes|pierces|impales|scratches|slashes) you\b",
+    re.I,
+)
+ATTACK = re.compile(
+    r">> '(?:iai|slice|smash|pierce|slash|crush|impale|behead|shove|trip|feint|riposte) ([^']+)",
+    re.I,
+)
+
+
+def unprovoked_attacker(chunk: str) -> str:
+    """Return the attacker if something hit us that we did not attack."""
+    attacked = set()
+    for match in ATTACK.finditer(chunk):
+        words = match.group(1).lower().replace(" with sabre", "").replace(" with club", "")
+        words = words.split(" at ")[0].strip()
+        if words:
+            attacked.add(words.split()[-1])
+            attacked.add(words)
+    for raw in chunk.splitlines():
+        line = h.plain(raw).strip()
+        if line.lower().startswith("you "):
+            continue
+        match = HIT_YOU.search(line)
+        if not match:
+            continue
+        name = match.group(1).lower().strip()
+        last = name.split()[-1]
+        if last not in attacked and name not in attacked:
+            return last
+    return ""
+
+
 def main() -> None:
     start = int(sys.argv[1]) if len(sys.argv) > 1 else 0
     steps = load()
@@ -267,6 +308,7 @@ def main() -> None:
         raise SystemExit(2)
 
     i = start
+    seen = len(h.console())
     while i < len(steps):
         step = steps[i]
         number = i + 1
@@ -283,16 +325,21 @@ def main() -> None:
 
         pair = h.hp_pair(h.console()[-4000:])
         state = "ok"
+        mark = len(h.console())
         if sell_stop(room):
             state = "store"
-        elif pair and pair[0] * 10 < pair[1] * 3:
-            state = "low"
-            log(f"skip fight hp {pair[0]}/{pair[1]}")
+        elif h.unprovoked_damage(h.plain(h.console()[seen:]), ""):
+            state = "bail"
+            log("hit by unpulled mob")
+        elif h.below_70(pair):
+            state = "bail"
+            log(f"hp under 70 {pair[0]}/{pair[1]}")
         else:
             ids = h.living_ids(room)
-            if ids and "troll" in ids[0].lower():
+            troll = next((name for name in ids if "troll" in name.lower()), "")
+            if troll:
                 state = "skip"
-                log(f"skip {ids[0]}")
+                log(f"skip {troll}")
             else:
                 mark = len(h.console())
                 # The user said the whole Morpork route is outdoors.
@@ -307,32 +354,41 @@ def main() -> None:
                     raise SystemExit(2)
                 fresh = here()
                 chunk = h.plain(h.console()[mark:]).lower()
+                pulled = ""
+                for line in h.plain(h.console()[mark:]).splitlines():
+                    low = line.lower()
+                    if ">> 'clubiai " in low or ">> 'iai " in low or ">> 'consider " in low:
+                        pulled = low.split("'", 2)[1].split()[1]
+                if ended != "bail" and h.unprovoked_damage(h.plain(h.console()[mark:]), pulled):
+                    state = "bail"
+                    log("hit by unpulled mob")
                 if has_room(fresh):
                     room = fresh
                 elif ended in ("bail", "fled") or "you kill" in chunk or "iai " in chunk:
-                    room = room_now()
+                    room = room_now(room)
+                seen = len(h.console())
 
         if state == "bail":
-            for _ in range(3):
-                if i >= len(steps):
-                    break
-                step = steps[i]
-                number = i + 1
-                if not has_room(room):
-                    room = room_now()
-                if not can_go(room, step):
-                    log(f"FAULT bail {number} {step} not in {h.exits_of(room)}")
-                    raise SystemExit(2)
-                h.send(step)
+            trio = steps[i : i + 3]
+            if not has_room(room):
+                room = room_now()
+            if trio and not can_go(room, trio[0]):
+                log(f"FAULT bail {i + 1} {trio[0]} not in {h.exits_of(room)}")
+                raise SystemExit(2)
+            taken = h.route_retreat(trio)
+            for step in taken:
                 i += 1
                 log(f"{i} {step} bail")
-                room = here()
+            room = here()
+            if not has_room(room):
+                room = room_now(room)
+            seen = len(h.console())
             continue
 
         if sell_stop(room):
             circ.sell_loot()
             log("SOLD")
-            room = room_now()
+            room = room_now(room)
 
         if not can_go(room, step):
             log(f"FAULT {number} {step} not in {h.exits_of(room)}")
@@ -342,11 +398,12 @@ def main() -> None:
         log(f"{i} {step} {state}")
         room = here()
         if not has_room(room):
-            room = room_now()
+            room = room_now(room)
         bad = forbidden(room)
         if bad:
             log(f"FAULT entered {bad} at {i}")
             raise SystemExit(2)
+        seen = len(h.console())
 
     if not has_room(room):
         room = room_now()

@@ -1,0 +1,49 @@
+south on king's down
+map -* exits=['north', 'south']
+look
+consider mercenary
+skip mercenary
+south
+look
+path south
+map | exits=['north', 'south', 'west']
+look
+south
+look
+path south
+map +/ exits=['north', 'south']
+look
+south
+look
+consider beggar
+kill beggar
+slash beggar with cutlass
+stab beggar with cutlass
+slash beggar with short sword
+stab beggar with short sword
+slash beggar with cutlass
+stab beggar with cutlass
+slash beggar with short sword
+stab beggar with short sword
+killed beggar
+get all from corpse
+bury corpse
+inv
+put begging tin in backpack
+put begging tin in backpack
+put torn trousers in backpack
+put torn trousers in backpack
+put tattered white dress in backpack
+put tattered white dress in backpack
+put crooked staff in backpack
+put crooked staff in backpack
+put old staff in backpack
+put old staff in backpack
+path south
+map | exits=['southwest', 'north', 'east']
+look
+southwest
+look
+path southwest
+map | exits=['northeast', 'north', 'south']
+HALT no hunt exit exits=['northeast', 'north', 'south']

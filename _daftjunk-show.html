@@ -1,0 +1,179 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Kefka's Discworld MUD Maps</title>
+	<link rel="stylesheet" type="text/css" href="MainStyle.css" />
+	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+	<meta name="author" content="Kefka" />
+	<meta name="keywords" content="Discworld MUD maps airk Pratchett search text" />
+	<meta name="description" content="A page where you can add markers to highlight and share things in Kefka's Discworld MUD maps." />
+	<link rel="shortcut icon" href="favicon.ico" />
+
+<script type="text/javascript">
+
+	points = new Array();
+	point_count = 0;
+	on = null;
+	off = null;
+	col_array = new Array('#FF00FF', '#0080FF', '#80FF00', '#E1E100', '#E10000');
+
+	function make_div(map, x, y)
+	{
+		newdiv = document.createElement('div');
+		newdiv.setAttribute('name', 'highlight');
+		newdiv.style.width = '25px';
+		newdiv.style.height = '25px';
+		newdiv.style.position = 'absolute';
+		newdiv.style.left = ((document.getElementById(map).offsetLeft + parseInt(x)) - 15) + 'px';
+		newdiv.style.top = ((document.getElementById(map).offsetTop + parseInt(y)) - 15) + 'px';
+		newdiv.style.border = '3px solid ' + col_array[point_count];
+		document.getElementById('hl_container').appendChild(newdiv);
+
+		on = setTimeout('highlightsOff();', 500);
+	}
+
+	function add_point(event, map)
+	{
+
+		if (point_count >= 5)
+		{
+			alert('Maximum points (5) marked.');
+		}
+		else
+		{
+			pos_x = event.offsetX ? (event.offsetX): event.pageX - document.getElementById(map).offsetLeft;
+			pos_y = event.offsetY ? (event.offsetY): event.pageY - document.getElementById(map).offsetTop;
+
+			make_div(map, pos_x, pos_y)
+
+			point_count++;
+			points.push(pos_x, pos_y);
+
+			document.getElementById('share_url').value = 'http://' + location.host + location.pathname + '?map=' + map + '&points=' + points.join(',');
+
+			on = setTimeout('highlightsOff();', 500);
+		}
+
+	}
+
+	function highlightsOff()
+	{
+		hls = document.getElementsByName('highlight');
+		for (i=0 ; i < hls.length; i++)
+		{
+		  hls[i].style.border = '0px';
+		}
+		clearTimeout(on);
+		on = setTimeout('highlightsOn();', 500);
+	}
+
+	function highlightsOn()
+	{
+		hls = document.getElementsByName('highlight');
+		for (i=0 ; i < hls.length; i++)
+		{
+		  hls[i].style.border = '3px solid ' + col_array[i];
+		}
+		clearTimeout(off);
+		off = setTimeout('highlightsOff();', 500);
+	}
+
+
+	function change_map(map_name)
+	{
+		point_count = 0;
+		points = new Array();
+
+		document.getElementById('share_url').value = '';
+
+		hl_cont = document.getElementById('hl_container')
+		while (hl_cont.hasChildNodes())
+		{
+			hl_cont.removeChild(hl_cont.childNodes.item(0));
+		}
+
+		maps = document.getElementsByName('map_img');
+		for (i=0 ; i < maps.length; i++)
+		{
+		  maps[i].style.display = 'none';
+		}
+
+		document.getElementById(map_name).style.display = 'block';
+	}
+
+	function clear_map()
+	{
+		maps = document.show.map;
+		for (i=0; i<maps.length; i++)
+		{
+			if (maps[i].checked == true)
+			{
+				change_map(maps[i].value);
+			}
+		}
+	}
+
+	function show_points()
+	{
+		if (document.URL.indexOf("?") != -1)
+		{
+
+			map_name = document.URL.slice(document.URL.indexOf("map=") + 4, document.URL.indexOf("points=") -1);
+			points_array = document.URL.slice(document.URL.indexOf("points=") + 7, document.URL.length).split(',');
+
+			change_map(map_name);
+
+			document.getElementById('share_url').value = document.URL;
+
+			for (i=0; i < points_array.length; i += 2)
+			{
+				make_div(map_name, points_array[i], points_array[i+1]);
+				point_count++;
+				points.push(points_array[i], points_array[i+1]);
+			}
+		}
+
+	}
+</script>
+</head>
+
+ <body onload="show_points()">
+	<div align="center">
+		<a href="index.html">
+			<img src="logo.png" height="103" width="387" alt="Kefka's Discworld MUD Maps" title="Kefka's Discworld MUD Maps" />
+		</a>
+
+	<br /><br /><br />
+
+<div class="idea_content" style="border-bottom: solid #073DFE 2px;">
+		<h1>Map Show 'n' Share</h1>
+		<p>Click on a map highlight up to 5 locations, then use the URL below to share it with others.</p>
+
+  <form name="show" method="GET" action="show.php">
+	<p><strong>Map:</strong>
+	<input type="radio" name="map" id="3" onclick="change_map('Ankh-Morpork')" value="Ankh-Morpork" checked="checked" /><label for="3"> Ankh-Morpork</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	<input type="radio" name="map" id="4" onclick="change_map('Bes_Pelargic')" value="Bes_Pelargic"  /><label for="4"> Bes Pelargic</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	<input type="radio" name="map" id="5" onclick="change_map('Djelibeybi')" value="Djelibeybi"  /><label for="5"> Djelibeybi</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	<input type="radio" name="map" id="6" onclick="change_map('Ramtops')" value="Ramtops"  /><label for="6"> Ramtops</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	<input type="radio" name="map" id="7" onclick="change_map('Genua')" value="Genua"  /><label for="7"> Genua</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	<input type="radio" name="map" id="8" onclick="change_map('Sto_Lat')" value="Sto_Lat"  /><label for="8"> Sto Lat</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+
+	<p><strong>Share:</strong>&nbsp;&nbsp;<input type="text" name="share_url" id="share_url" style="width: 500px;" onclick="this.focus(); this.select();" />&nbsp;&nbsp;<input type="button" name="clear" value="Clear Map" onclick="clear_map()" /></p>
+
+	<div style="text-align: center;"></div><br />
+  </form>
+</div>
+
+<br /><br />
+<div id>
+<img src="Ankh-Morpork.png" id="Ankh-Morpork" name="map_img" onclick="add_point(event, 'Ankh-Morpork')" />
+<img src="Bes_Pelargic.png" id="Bes_Pelargic" name="map_img" onclick="add_point(event, 'Bes_Pelargic')" style="display: none;" />
+<img src="Djelibeybi.png" id="Djelibeybi" name="map_img" onclick="add_point(event, 'Djelibeybi')" style="display: none;" />
+<img src="Ramtops.png" id="Ramtops" name="map_img" onclick="add_point(event, 'Ramtops')" style="display: none;" />
+<img src="Genua.png" id="Genua" name="map_img" onclick="add_point(event, 'Genua')" style="display: none;" />
+<img src="Sto_Lat.png" id="Sto_Lat" name="map_img" onclick="add_point(event, 'Sto_Lat')" style="display: none;" />
+
+<div id="hl_container"></div>
+<div style="font-size: 11px; text-align: center; font-style: italic; padding-top: 20px;">Back to <a href="index.html">map page</a>.</div>
+ </body>
+</html>
