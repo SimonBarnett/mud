@@ -1,0 +1,60 @@
+query: Discworld MUD Palace Guard: which fighting skill should I train next with experience?
+
+context:
+Barleyfold level 91 Palace Guard. Experience 212829. fighting.melee.sword 206 bonus 282. fighting.defence.parrying 250 bonus 289. fighting.special.weapon 221 bonus 262. fighting.special.tactics 258 bonus 244. fighting.melee.mace 157 bonus 247. Rules: parrying stays 5 to 10 ahead of sword; weapon special stays within 15 to 20 of sword; tactics stays within 35 to 45 of parrying and at least 200; mace stays 10 to 20 below sword and is not an experience target. Parrying bonus is 7 ahead of sword. Weapon bonus is 20 behind sword. Tactics bonus is 45 behind parrying.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Discworld MUD Palace Guard: which fighting skill should I train next with experience? Barleyfold level 91 Palace Guard. Experience 212829. fighting.melee.sword 206 bonus 282. fighting.defence.parrying 250 bonus 289. fighting.special.weapon 221 bonus 262. fighting.special.tactics 258 bonus 244. fighting.melee.mace 157 bonus 247. Rules: parrying stays 5 to 10 ahead of sword; weapon special stays within 15 to 20 of sword; tactics stays within 35 to 45 of parrying and at least 200; mace stays 10 to 20 below sword and is not an experience target. Parrying bonus is 7 ahead of sword. Weapon bonus is 20 behind sword. Tactics bonus is 45 behind parrying.
+Discworld MUD Palace Guard: which fighting skill should I train next with experience?
+
+Barleyfold level 91 Palace Guard. Experience 212829. fighting.melee.sword 206 bonus 282. fighting.defence.parrying 250 bonus 289. fighting.special.weapon 221 bonus 262. fighting.special.tactics 258 bonus 244. fighting.melee.mace 157 bonus 247. Rules: parrying stays 5 to 10 ahead of sword; weapon special stays within 15 to 20 of sword; tactics stays within 35 to 45 of parrying and at least 200; mace stays 10 to 20 below sword and is not an experience target. Parrying bonus is 7 ahead of sword. Weapon bonus is 20 behind sword. Tactics bonus is 45 behind parrying.
+AI Mode reply for Discworld MUD Palace Guard: which fighting skill should I train next with experience? Barleyfold level 91 Palace Guard. Experience 212829. fighting.melee.sword 206 bonus 282. fighting.defence.parrying 250 bonus 289. fighting.special.weapon 221 bonus 262. fighting.special.tactics 258 bonus 244. fighting.melee.mace 157 bonus 247. Rules: parrying stays 5 to 10 ahead of sword; weapon special stays within 15 to 20 of sword; tactics stays within 35 to 45 of parrying and at least 200; mace stays 10 to 20 below sword and is not an experience target. Parrying bonus is 7 ahead of sword. Weapon bonus is 20 behind sword. Tactics bonus is 45 behind parrying.
+You should train 
+[Highlight start]
+fighting.special.tactics next with your experience
+[Highlight end]
+.
+Current Bonus Alignment
+Based on your bonus rules (treating mace as excluded from direct XP spending per your note):
+Skill	Level	Current Bonus	Target Rule (vs. Reference)	Current Gap	Status
+fighting.defence.parrying	250	289	+5 to +10 ahead of sword	+7	Within range
+fighting.melee.sword	206	282	Baseline reference	—	Baseline
+fighting.special.weapon	221	262	-15 to -20 behind sword	-20	At lower limit
+fighting.special.tactics	258	244	-35 to -45 behind parrying (min 200)	-45	At lower limit
+fighting.melee.mace	157	247	-10 to -20 below sword	-35	Behind (no XP target)
+Why Tactics Comes First
+Immediate boundary. Both tactics (-45 behind parrying) and weapon (-20 behind sword) are sitting right on their lowest allowed thresholds.
+Preventing drift. Raising tactics first pulls your lowest-ratio bonus back toward the middle of its 35–45 window (aiming for around 249–254 bonus) so it doesn't fall out of spec if parrying gets a taskmaster point.
+Next step after tactics. Once tactics
+Discworld MUD Palace Guard: which fighting skill should I train next with experience?
+
+Barleyfold level 91 Palace Guard. Experience 212829. fighting.melee.sword 206 bonus 282. fighting.defence.parrying 250 bonus 289. fighting.special.weapon 221 bonus 262. fighting.special.tactics 258 bonus 244. fighting.melee.mace 157 bonus 247. Rules: parrying stays 5 to 10 ahead of sword; weapon special stays within 15 to 20 of sword; tactics stays within 35 to 45 of parrying and at least 200; mace stays 10 to 20 below sword and is not an experience target. Parrying bonus is 7 ahead of sword. Weapon bonus is 20 behind sword. Tactics bonus is 45 behind parrying.
+AI Mode reply for Discworld MUD Palace Guard: which fighting skill should I train next with experience? Barleyfold level 91 Palace Guard. Experience 212829. fighting.melee.sword 206 bonus 282. fighting.defence.parrying 250 bonus 289. fighting.special.weapon 221 bonus 262. fighting.special.tactics 258 bonus 244. fighting.melee.mace 157 bonus 247. Rules: parrying stays 5 to 10 ahead of sword; weapon special stays within 15 to 20 of sword; tactics stays within 35 to 45 of parrying and at least 200; mace stays 10 to 20 below sword and is not an experience target. Parrying bonus is 7 ahead of sword. Weapon bonus is 20 behind sword. Tactics bonus is 45 behind parrying.
+I would train fighting.special.tactics next with your experience.
+Current Bonus Alignment
+Evaluating your current bonuses against your custom rules (with mace excluded from XP spending):
+Skill	Level	Current Bonus	Target Rule	Current Gap	Status
+fighting.defence.parrying	250	289	+5 to +10 ahead of sword	+7	In range
+fighting.melee.sword	206	282	Baseline reference	—	Baseline
+fighting.special.weapon	221	262	-15 to -20 behind sword	-20	At lower limit
+fighting.special.tactics	258	244	-35 to -45 behind parrying (min 200)	-45	At lower limit
+fighting.melee.mace	157	247	-10 to -20 below sword	-35	Behind (no XP target)
+Why Tactics Comes First
+At the exact floor: Both tactics (-45 behind parrying) and weapon (-20 behind sword) are sitting right on their minimum allowed thresholds. Any stray taskmaster (TM) gain in parrying or sword will push them out of spec.
+Lower bonus-to-level efficiency: Your tactics bonus (244) lags behind its level (258), meaning it takes more skill levels to nudge the bonus up compared to weapon (level 221, bonus 262).
+Order of operations:
+Spend XP on fighting.special.tactics to lift its bonus into the 248–252 range.
+Spend remaining XP on fighting.special.weapon to pull its bonus from 262 up toward 266.
+Resume pushing parrying and sword once both support skills have a safe buffer.
+If you share your current guild/trainer access or stat arrangement, I can help calculate the exact XP cost and level breakpoints to reach your next bonus tier.
+AI responses may include mistakes. Learn more
+Skip to previous prompt
+AI Mode response is ready

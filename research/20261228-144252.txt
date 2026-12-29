@@ -1,0 +1,140 @@
+query: For a Discworld Palace Guard warrior with parrying 246 bonus 287, sword 206 bonus 282, special weapon 221 bonus 262, tactics 254 bonus 242, and mace 157 bonus 247, which skill should be advanced next at the guild trainer and why?
+
+context:
+Barleyfold, Ankh-Morpork Palace Guard level 91, is standing with Robert Hatchett at the Palace Guard headquarters entrance.
+Current experience is 351083. The purse contains only moths. The large backpack is empty. Dobin's saddlebags hold some Ankh-Morpork dollars, 4 half-dollars, some ten-pence, and some pence.
+
+Latest skills fighting, level/bonus:
+fighting 81/207
+melee 53/187
+sword 206/282
+mace 157/247
+defence 102/208
+parrying 246/287
+dodging 53/178
+special 146/228
+special.weapon 221/262
+special.unarmed 86/192
+tactics 254/242
+points 174/258
+mounted 26/122
+
+Gaps from those bonuses:
+parrying is 5 ahead of sword.
+special.weapon is 20 behind sword.
+tactics bonus is 45 behind parrying, and tactics level is 254.
+mace bonus is 35 behind sword.
+
+Standing Palace Guard training rules used at Hatchett:
+fighting.defence.parrying stays 5 to 10 ahead of fighting.melee.sword.
+fighting.special.weapon stays within 15 to 20 of sword.
+fighting.special.tactics stays within 35 to 45 of parrying and at least level 200.
+fighting.melee.mace is left to combat teaching and is not advanced with experience.
+When those gaps are already met, training continues until experience or money runs out.
+fighting.points and adventuring.health are not part of the standing raise list unless they are the better purchase.
+Spend the available experience. Name the next skill and the order to keep buying.
+
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: For a Discworld Palace Guard warrior with parrying 246 bonus 287, sword 206 bonus 282, special weapon 221 bonus 262, tactics 254 bonus 242, and mace 157 bonus 247, which skill should be advanced next at the guild trainer and why? Barleyfold, Ankh-Morpork Palace Guard level 91, is standing with Robert Hatchett at the Palace Guard headquarters entrance. Current experience is 351083. The purse contains only moths. The large backpack is empty. Dobin's saddlebags hold some Ankh-Morpork dollars, 4 half-dollars, some ten-pence, and some pence. Latest skills fighting, level/bonus: fighting 81/207 melee 53/187 sword 206/282 mace 157/247 defence 102/208 parrying 246/287 dodging 53/178 special 146/228 special.weapon 221/262 special.unarmed 86/192 tactics 254/242 points 174/258 mounted 26/122 Gaps from those bonuses: parrying is 5 ahead of sword. special.weapon is 20 behind sword. tactics bonus is 45 behind parrying, and tactics level is 254. mace bonus is 35 behind sword. Standing Palace Guard training rules used at Hatchett: fighting.defence.parrying stays 5 to 10 ahead of fighting.melee.sword. fighting.special.weapon stays within 15 to 20 of sword. fighting.special.tactics stays within 35 to 45 of parrying and at least level 200. fighting.melee.mace is left to combat teaching and is not advanced with experience. When those gaps are already met, training continues until experience or money runs out. fighting.points and adventuring.health are not part of the standing raise list unle
+For a Discworld Palace Guard warrior with parrying 246 bonus 287, sword 206 bonus 282, special weapon 221 bonus 262, tactics 254 bonus 242, and mace 157 bonus 247, which skill should be advanced next at the guild trainer and why?
+
+Barleyfold, Ankh-Morpork Palace Guard level 91, is standing with Robert Hatchett at the Palace Guard headquarters entrance.
+Current experience is 351083. The purse contains only moths. The large backpack is empty. Dobin's saddlebags hold some Ankh-Morpork dollars, 4 half-dollars, some ten-pence, and some pence.
+
+Latest skills fighting, level/bonus:
+fighting 81/207
+melee 53/187
+sword 206/282
+mace 157/247
+defence 102/208
+parrying 246/287
+dodging 53/178
+special 146/228
+special.weapon 221/262
+special.unarmed 86/192
+tactics 254/242
+points 174/258
+mounted 26/122
+
+Gaps from those bonuses:
+parrying is 5 ahead of sword.
+special.weapon is 20 behind sword.
+tactics bonus is 45 behind parrying, and tactics level is 254.
+mace bonus is 35 behind sword.
+
+Standing Palace Guard training rules used at Hatchett:
+fighting.defence.parrying stays 5 to 10 ahead of fighting.melee.sword.
+fighting.special.weapon stays within 15 to 20 of sword.
+fighting.special.tactics stays within 35 to 45 of parrying and at least level 200.
+fighting.melee.mace is left to combat teaching and is not advanced with experience.
+When those gaps are already met, training continues until experience or money runs out.
+fighting.points and adventuring.health are not part of the standing raise list unle
+AI Mode reply for For a Discworld Palace Guard warrior with parrying 246 bonus 287, sword 206 bonus 282, special weapon 221 bonus 262, tactics 254 bonus 242, and mace 157 bonus 247, which skill should be advanced next at the guild trainer and why? Barleyfold, Ankh-Morpork Palace Guard level 91, is standing with Robert Hatchett at the Palace Guard headquarters entrance. Current experience is 351083. The purse contains only moths. The large backpack is empty. Dobin's saddlebags hold some Ankh-Morpork dollars, 4 half-dollars, some ten-pence, and some pence. Latest skills fighting, level/bonus: fighting 81/207 melee 53/187 sword 206/282 mace 157/247 defence 102/208 parrying 246/287 dodging 53/178 special 146/228 special.weapon 221/262 special.unarmed 86/192 tactics 254/242 points 174/258 mounted 26/122 Gaps from those bonuses: parrying is 5 ahead of sword. special.weapon is 20 behind sword. tactics bonus is 45 behind parrying, and tactics level is 254. mace bonus is 35 behind sword. Standing Palace Guard training rules used at Hatchett: fighting.defence.parrying stays 5 to 10 ahead of fighting.melee.sword. fighting.special.weapon stays within 15 to 20 of sword. fighting.special.tactics stays within 35 to 45 of parrying and at least level 200. fighting.melee.mace is left to combat teaching and is not advanced with experience. When those gaps are already met, training continues until experience or money runs out. fighting.points and adventuring.health are not part of the standing raise list unle
+I recommend advancing fighting.defence.parrying next at Robert Hatchett, right after pulling coins out of Dobin's saddlebags.
+For a Discworld Palace Guard warrior with parrying 246 bonus 287, sword 206 bonus 282, special weapon 221 bonus 262, tactics 254 bonus 242, and mace 157 bonus 247, which skill should be advanced next at the guild trainer and why?
+
+Barleyfold, Ankh-Morpork Palace Guard level 91, is standing with Robert Hatchett at the Palace Guard headquarters entrance.
+Current experience is 351083. The purse contains only moths. The large backpack is empty. Dobin's saddlebags hold some Ankh-Morpork dollars, 4 half-dollars, some ten-pence, and some pence.
+
+Latest skills fighting, level/bonus:
+fighting 81/207
+melee 53/187
+sword 206/282
+mace 157/247
+defence 102/208
+parrying 246/287
+dodging 53/178
+special 146/228
+special.weapon 221/262
+special.unarmed 86/192
+tactics 254/242
+points 174/258
+mounted 26/122
+
+Gaps from those bonuses:
+parrying is 5 ahead of sword.
+special.weapon is 20 behind sword.
+tactics bonus is 45 behind parrying, and tactics level is 254.
+mace bonus is 35 behind sword.
+
+Standing Palace Guard training rules used at Hatchett:
+fighting.defence.parrying stays 5 to 10 ahead of fighting.melee.sword.
+fighting.special.weapon stays within 15 to 20 of sword.
+fighting.special.tactics stays within 35 to 45 of parrying and at least level 200.
+fighting.melee.mace is left to combat teaching and is not advanced with experience.
+When those gaps are already met, training continues until experience or money runs out.
+fighting.points and adventuring.health are not part of the standing raise list unless they are the better purchase.
+Spend the available experience. Name the next skill and the order to keep buying.
+AI Mode reply for For a Discworld Palace Guard warrior with parrying 246 bonus 287, sword 206 bonus 282, special weapon 221 bonus 262, tactics 254 bonus 242, and mace 157 bonus 247, which skill should be advanced next at the guild trainer and why? Barleyfold, Ankh-Morpork Palace Guard level 91, is standing with Robert Hatchett at the Palace Guard headquarters entrance. Current experience is 351083. The purse contains only moths. The large backpack is empty. Dobin's saddlebags hold some Ankh-Morpork dollars, 4 half-dollars, some ten-pence, and some pence. Latest skills fighting, level/bonus: fighting 81/207 melee 53/187 sword 206/282 mace 157/247 defence 102/208 parrying 246/287 dodging 53/178 special 146/228 special.weapon 221/262 special.unarmed 86/192 tactics 254/242 points 174/258 mounted 26/122 Gaps from those bonuses: parrying is 5 ahead of sword. special.weapon is 20 behind sword. tactics bonus is 45 behind parrying, and tactics level is 254. mace bonus is 35 behind sword. Standing Palace Guard training rules used at Hatchett: fighting.defence.parrying stays 5 to 10 ahead of fighting.melee.sword. fighting.special.weapon stays within 15 to 20 of sword. fighting.special.tactics stays within 35 to 45 of parrying and at least level 200. fighting.melee.mace is left to combat teaching and is not advanced with experience. When those gaps are already met, training continues until experience or money runs out. fighting.points and adventuring.health are not part of the standing raise list unless they are the better purchase. Spend the available experience. Name the next skill and the order to keep buying.
+Before spending anything at Robert Hatchett, grab your money from Dobin's saddlebags—your purse currently contains only moths, and guild trainers require Ankh-Morpork currency on hand.
+Once you have the cash on you, advance fighting.defence.parrying first.
+Why fighting.defence.parrying is the immediate pick
+Your current bonuses already satisfy every single gap rule on your list, meaning you are ready to push your baseline forward:
+Parrying vs. Sword: 287 vs. 282 (+5 ahead — meets the 5 to 10 rule, right at the bottom edge).
+Special Weapon vs. Sword: 262 vs. 282 (-20 behind — meets the 15 to 20 rule, right at the bottom edge).
+Tactics vs. Parrying: 242 vs. 287 (-45 behind, level 254 — meets the 35 to 45 and level 200+ rules, right at the bottom edge).
+Mace vs. Sword: 247 vs. 282 (-35 behind — ignored per your combat-teaching rule).
+Because parrying, special.weapon, and tactics are all sitting at the exact minimum edge of their allowed gaps, raising sword, special.weapon, or tactics first would either violate the parrying lead or waste XP on secondary skills before raising your primary anchor. Pushing parrying first creates the headroom needed to pull the rest of the tree up behind it.
+Exact Order to Keep Buying (351,083 XP)
+Pull coins from Dobin's saddlebags: Get Ankh-Morpork dollars and small change into your purse so Hatchett will train you.
+Advance fighting.defence.parrying (1–5 levels): Raise your parrying bonus from 287 up toward 292 (giving you a +10 buffer ahead of sword's 282).
+Advance fighting.melee.sword: Once parrying is +10 ahead, buy sword levels until parrying drops back to +5 ahead of sword.
+Advance fighting.special.weapon: Keep its bonus within 15 to 20 points of your new sword bonus.
+Advance fighting.special.tactics: Keep its bonus within 35 to 45 points of your new parrying bonus (your level is already 254, well past the 200 floor).
+Repeat steps 2–5 until your 351,083 XP runs out.
+(Note: Skip fighting.points and adventuring.health for now—at your level, keeping your core melee/parry/special weapon thresholds rising together is the better use of that 351k XP pool, and mace stays untouched for TMs.)
+If you'd like me to calculate the exact level-by-level XP and money costs for this session, let me know:
+Your current stat block (Con, Dex, Int, Str, Wis)
+The exact coin count inside Dobin's saddlebags
+AI responses may include mistakes. Learn more
+Skip to previous prompt
+AI Mode response is ready

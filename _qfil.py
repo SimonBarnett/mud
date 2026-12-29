@@ -1,14 +1,13 @@
-"""Put every trinket in the satchel during loot. Trinkets already includes gold things."""
-import hunt_loop as h
+"""Confirm the west exit and horse follow. Sends no commands."""
+from pathlib import Path
+import re
+import exit_stall
 
-ALIAS = (
-    "alias loot get all except trashloot&trashloot2&trashloot3&trashloot4"
-    "&pennies&ankh-morpork pence from every corpse;"
-    "drop pennies;put trinkets in satchel;"
-    "pib unkept all except worn things&coins&trinkets;sta coins"
+text = re.sub(
+    r"\x1b\[[0-9;]*m",
+    "",
+    Path(r"C:\mud\play-console.txt").read_bytes()[-8000:].decode("utf-8", "replace"),
 )
-
-print(h.plain(h.send(ALIAS, timeout=20)))
-print("---")
-print(h.plain(h.send("alias loot", timeout=20)))
-print("DONE", flush=True)
+at = text.rfind(">> 'west'")
+print(text[at:at + 700] if at >= 0 else "no west")
+print("COMPARE", exit_stall.compare())

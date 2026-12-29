@@ -165,14 +165,8 @@ def report(skills: dict) -> None:
         print("tactics: level 200+ and within 35 to 45 of parrying")
 
 
-def take_pennies() -> None:
-    """Move backpack money into the purse before paying the Trainer."""
-    reply = h.plain(h.send("get money from bp", timeout=25))
-    print("MONEY", " ".join(reply.split())[-160:])
-
-
 def advance(skill: str) -> str:
-    take_pennies()
+    """Advance one skill. Training uses money already held."""
     reply = h.plain(h.send("advance " + skill, timeout=25))
     return reply
 

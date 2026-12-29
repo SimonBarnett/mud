@@ -1,0 +1,832 @@
+DONE reset
+19:44:42 START hunt 8948
+19:45:27 DONE hunt
+19:46:46 START hunt 15664
+19:46:47 FAULT hunt exited before it finished
+19:46:48 WAKE hunt FAULT no path
+19:58:19 START hunt 16196
+20:02:03 WAKE hunt ritual crashed or stopped without finishing
+20:02:45 START mount 9872
+20:02:46 WAKE mount 19:46:47 FAULT hunt exited before it finished
+20:02:49 FAULT mount exited before it finished
+20:07:23 START mount 7732
+20:07:46 DONE mount
+20:10:31 START hunt 14812
+20:13:46 DONE hunt
+20:18:38 START hunt 14204
+20:22:49 DONE hunt
+20:51:59 START hunt 12464
+20:53:30 DONE hunt
+20:54:01 START route 3348
+20:59:41 FAULT route exited before it finished
+20:59:43 WAKE route FAULT northeast not in ['northwest', 'north', 'east', 'west']
+21:02:34 START route 12888
+21:08:20 START route 5828
+21:26:21 START route 2152
+22:02:25 START route 7468
+22:17:57 FAULT route exited before it finished
+22:19:00 START route 14800
+23:01:47 FAULT route exited before it finished
+23:02:55 START route 3864
+23:04:28 START mount 14144
+23:04:50 DONE mount
+23:07:49 START mount 1780
+23:08:10 DONE mount
+23:12:35 START route 11552
+23:22:46 FAULT route exited before it finished
+23:28:00 START route 9156
+00:03:07 FAULT route exited before it finished
+00:05:29 START route 15472
+00:08:53 DONE route
+00:08:56 START reset 10744
+00:14:00 FAULT reset exited before it finished
+00:14:00 WAKE reset 00:14:00 FAULT reset exited before it finished
+00:14:57 START reset 11812
+00:15:43 FAULT reset exited before it finished
+00:15:43 WAKE reset 00:15:43 FAULT reset exited before it finished
+00:16:24 START reset 15236
+00:17:29 FAULT reset exited before it finished
+00:17:29 WAKE reset 00:17:29 FAULT reset exited before it finished
+00:17:42 START reset 11820
+00:20:12 DONE reset
+00:23:34 START route 10624
+01:01:19 FAULT route exited before it finished
+01:01:25 WAKE route ritual crashed or stopped without finishing
+01:14:08 START route 13184
+02:25:26 FAULT route exited before it finished
+02:25:27 WAKE route FAULT southeast not in ['north']
+02:28:17 START route 15684
+03:24:28 START route 14016
+04:14:41 FAULT route exited before it finished
+04:14:42 WAKE route FAULT southeast not in ['northeast', 'southwest']
+04:18:52 START route 8104
+04:45:05 WAKE route unexpected wait of 120s
+04:46:27 START route 14212
+05:27:30 DONE route
+05:27:31 START reset 11444
+05:33:34 FAULT reset exited before it finished
+05:33:35 WAKE reset 05:33:34 FAULT reset exited before it finished
+05:50:19 START reset 13704
+05:59:26 DONE reset
+09:25:28 START mount 11580
+09:25:58 DONE mount
+09:33:45 START speedwalk 8900
+09:35:20 DONE speedwalk
+09:39:03 START speedwalk 300
+09:40:34 DONE speedwalk
+09:44:56 START speedwalk 3756
+09:45:05 DONE speedwalk
+09:45:47 START route 7820
+11:27:52 START speedwalk 1796
+11:28:05 FAULT speedwalk exited before it finished
+11:28:06 WAKE speedwalk FAULT no path
+11:32:10 START speedwalk 14728
+11:35:23 FAULT speedwalk exited before it finished
+11:35:24 WAKE speedwalk FAULT speedwalk did not arrive
+11:39:12 START speedwalk 14296
+11:39:31 DONE speedwalk
+11:43:26 START speedwalk 15396
+11:43:54 WAKE minimap missing minimap image
+11:43:54 DONE speedwalk
+11:43:56 WAKE speedwalk missing minimap image
+11:44:27 WAKE minimap missing minimap image
+11:45:40 START speedwalk 9576
+11:46:13 DONE speedwalk
+11:46:20 WAKE speedwalk exits and map exits mismatch: live n,u map n,u Nella's vault
+11:46:49 WAKE minimap missing minimap image
+11:58:49 START mount 10428
+12:01:29 DONE mount
+12:02:21 START speedwalk 13928
+12:02:42 WAKE exits exits and map exits mismatch: live e,sw,w map n,u Nella's vault
+12:02:54 WAKE exits exits and map exits mismatch: live nw,s map n,u Nella's vault
+12:03:01 WAKE speedwalk exits and map exits mismatch: live n,se,w map n,se Gods' Collar
+12:03:05 WAKE exits exits and map exits mismatch: live nw,s,w map n,se Gods' Collar
+12:03:16 WAKE exits exits and map exits mismatch: live n,s map n,se Gods' Collar
+12:03:27 WAKE exits exits and map exits mismatch: live n,s map n,se Gods' Collar
+12:03:38 WAKE exits exits and map exits mismatch: live n,sw map n,se,w Gods' Collar
+12:03:49 WAKE exits exits and map exits mismatch: live n,s map n,se,w Gods' Collar
+12:04:00 DONE speedwalk
+12:04:00 WAKE exits exits and map exits mismatch: live n map n,se,w Gods' Collar
+12:04:11 WAKE exits exits and map exits mismatch: live n map n,se,w Gods' Collar
+12:04:22 WAKE exits exits and map exits mismatch: live n map n,se,w Gods' Collar
+12:04:33 WAKE exits exits and map exits mismatch: live n map n,s King's Down
+12:04:44 WAKE exits exits and map exits mismatch: live n map n,s King's Down
+12:04:54 WAKE exits exits and map exits mismatch: live n map n,s King's Down
+12:05:05 WAKE exits exits and map exits mismatch: live n map n,s King's Down
+12:05:16 WAKE exits exits and map exits mismatch: live n map n,s King's Down
+12:05:26 WAKE exits exits and map exits mismatch: live n map n,s King's Down
+12:05:29 START speedwalk 14072
+12:05:37 WAKE exits exits and map exits mismatch: live n map n,s King's Down
+12:06:05 WAKE exits exits and map exits mismatch: live e,s,w map n,s King's Down
+12:06:14 WAKE speedwalk exits and map exits mismatch: live se,w map n,s King's Down
+12:06:15 WAKE exits exits and map exits mismatch: live e,s,w map n,s King's Down
+12:06:26 DONE speedwalk
+12:06:26 WAKE exits exits and map exits mismatch: live n map e,w Seven Sleepers
+12:06:37 WAKE exits exits and map exits mismatch: live n map e,w Seven Sleepers
+12:06:52 START speedwalk 13828
+12:07:09 WAKE exits exits and map exits mismatch: live e,n,s map n Bing's First Bank on Brookless Lane
+12:07:10 WAKE speedwalk exits and map exits mismatch: live ne,s,w map n Bing's First Bank on Brookless Lane
+12:07:20 WAKE exits exits and map exits mismatch: live e,w map n Bing's First Bank on Brookless Lane
+12:07:31 WAKE exits exits and map exits mismatch: live n,s map se,w Brookless Lane
+12:07:42 WAKE exits exits and map exits mismatch: live n map se,w Brookless Lane
+12:07:44 DONE speedwalk
+12:07:53 WAKE exits exits and map exits mismatch: live n map se,w Brookless Lane
+12:08:04 WAKE exits exits and map exits mismatch: live n map e,s,w draughty stable
+12:09:38 START hunt 13796
+12:10:56 WAKE hunt missing minimap image
+12:10:58 WAKE minimap missing minimap image
+12:11:10 WAKE minimap missing minimap image
+12:11:15 WAKE exits exits and map exits mismatch: live n,s,w map n,s King's Down, outside the Traversham family house
+12:11:32 WAKE exits exits and map exits mismatch: live n,sw map n,s King's Down, outside the Traversham family house
+12:11:44 WAKE exits exits and map exits mismatch: live n,ne,s map n,s King's Way
+12:30:51 START hunt 1796
+12:34:36 WAKE exits exits and map exits mismatch: live n,s,se map e,n,s,w junction of Phedre Road with King's Way and King's Bridge
+12:34:36 WAKE hunt exits and map exits mismatch: live n,s,se map e,n,s,w junction of Phedre Road with King's Way and King's Bridge
+12:34:47 WAKE exits exits and map exits mismatch: live n,s,se map e,n,s,w junction of Phedre Road with King's Way and King's Bridge
+12:35:25 WAKE exits exits and map exits mismatch: live n,s,se map e,n,s,w junction of Phedre Road with King's Way and King's Bridge
+12:35:36 WAKE exits exits and map exits mismatch: live n,s,se map e,n,s,w junction of Phedre Road with King's Way and King's Bridge
+12:36:12 WAKE exits exits and map exits mismatch: live n,s,se map e,n,s,w junction of Phedre Road with King's Way and King's Bridge
+12:59:11 START hunt 2244
+13:03:23 DONE hunt
+13:05:29 WAKE exits exits and map exits mismatch: live n map e,n,s,w Filigree Street between two shops
+13:05:40 WAKE exits exits and map exits mismatch: live n map e,n,s,w Filigree Street between two shops
+13:05:51 WAKE exits exits and map exits mismatch: live n map e,n,s,w Filigree Street between two shops
+13:06:02 WAKE exits exits and map exits mismatch: live n map e,n,s,w Filigree Street between two shops
+13:11:04 START speedwalk 9324
+13:12:12 FAULT speedwalk exited before it finished
+13:12:13 WAKE speedwalk FAULT speedwalk did not arrive
+13:22:38 START hunt 12660
+13:22:43 FAULT hunt exited before it finished
+13:22:43 WAKE hunt FAULT south not in ['backward']
+13:29:19 START hunt 12364
+13:30:40 DONE hunt
+13:32:27 START repair 14292
+13:32:29 FAULT not at the Trainer
+13:32:29 FAULT repair exited before it finished
+13:32:30 WAKE repair 13:32:29 FAULT not at the Trainer
+13:33:08 START repair 436
+13:33:11 FAULT not at the Trainer
+13:33:11 FAULT repair exited before it finished
+13:33:12 WAKE repair 13:33:11 FAULT not at the Trainer
+13:33:13 START repair 12032
+13:33:17 FAULT not at the Trainer
+13:33:17 FAULT repair exited before it finished
+13:33:17 WAKE repair 13:33:17 FAULT not at the Trainer
+13:34:12 START repair 2716
+13:34:32 WAKE exits exits and map exits mismatch: live nw,se map ne,nw,sw lobby of the Palace Guard
+13:35:24 WAKE exits exits and map exits mismatch: live ne,nw,sw map nw,se Palace Guard smithy
+13:35:25 DONE repair
+13:46:43 START repair 1536
+13:46:53 DONE repair
+14:21:23 START train 9792
+14:21:23 TRAIN research and purchase the best skills at Palace Guard, Robert Hatchett
+14:21:23 WAKE train research and purchase the best skills at Palace Guard, Robert Hatchett
+14:21:23 DONE train requested
+15:44:18 START itemhunt 15812
+15:45:01 FAULT no room fix
+15:45:01 FAULT itemhunt exited before it finished
+15:45:01 WAKE itemhunt 15:45:01 FAULT no room fix
+15:49:02 START itemhunt 12676
+15:49:03 ITEM HUNT start Steel greaves
+15:49:13 FAULT no room fix
+15:49:13 FAULT itemhunt exited before it finished
+15:49:15 WAKE itemhunt 15:49:13 FAULT no room fix
+15:57:55 START itemhunt 12960
+15:57:56 ITEM HUNT start Steel greaves
+15:58:53 SKIP unreachable 7
+15:58:53 ITEM HUNT Steel greaves city=Ankh-Morpork shops=42
+15:58:53 WAKE itemhunt looking for Steel greaves in Ankh-Morpork. 42 stores might stock them
+15:58:53 WAIT agent plan
+15:59:23 GO plan
+15:59:24 HUNT Palace Guard smithy steps=3
+15:59:24 PLAN southwest southwest northwest
+15:59:26 HORSE lead
+15:59:28 1 southwest
+15:59:31 2 southwest
+15:59:33 3 northwest
+15:59:34 ARRIVED Palace Guard smithy
+15:59:34 SHOP Palace Guard smithy
+15:59:34 WAKE itemshop search Palace Guard smithy for Steel greaves
+15:59:34 WAIT agent shop
+15:59:54 SEARCH shop
+15:59:56 LIST saved Palace Guard smithy items=1
+15:59:56 MISSING Steel greaves
+15:59:57 GO shop
+15:59:57 LEFT Steel greaves
+15:59:58 HUNT Embroidery Shop steps=10
+15:59:58 PLAN southeast northeast southeast southeast southeast southeast southeast southeast southwest north
+16:00:01 1 southeast
+16:00:04 2 northeast
+16:00:07 3 southeast
+16:00:09 4 southeast
+16:00:09 FAULT southeast not in ['northeast', 'northwest', 'southwest']
+16:00:09 FAULT itemhunt exited before it finished
+16:00:11 WAKE itemhunt 16:00:09 FAULT southeast not in ['northeast', 'northwest', 'southwest']
+16:13:02 START itemhunt 15664
+16:13:03 ITEM HUNT start Steel greaves
+16:13:58 SKIP unreachable 7
+16:13:59 ITEM HUNT Steel greaves city=Ankh-Morpork shops=42
+16:13:59 WAKE itemhunt looking for Steel greaves in Ankh-Morpork. 42 stores might stock them
+16:13:59 WAIT agent plan
+16:14:08 GO plan
+16:14:08 SKIP visited Palace Guard smithy
+16:14:09 HUNT Embroidery Shop steps=11
+16:14:09 PLAN northwest northeast northeast southeast southeast southeast southeast southeast southeast southwest north
+16:14:12 1 northwest
+16:14:16 2 northeast
+16:14:18 3 northeast
+16:14:20 4 southeast
+16:14:22 5 southeast
+16:14:24 6 southeast
+16:15:47 7 southeast
+16:16:17 8 southeast
+16:17:33 9 southeast
+16:17:36 10 southwest
+16:18:21 11 north
+16:18:22 ARRIVED Embroidery Shop
+16:18:22 SHOP Embroidery Shop
+16:18:22 WAKE itemshop search Embroidery Shop for Steel greaves
+16:18:22 WAIT agent shop
+16:18:33 SEARCH shop
+16:18:35 LIST saved Embroidery Shop items=1
+16:18:35 MISSING Steel greaves
+16:18:36 GO shop
+16:18:36 LEFT Steel greaves
+16:18:38 HUNT workshop of a translator steps=6
+16:18:38 PLAN south northeast southeast south southeast west
+16:18:41 1 south
+16:18:44 2 northeast
+16:18:47 3 southeast
+16:18:49 4 south
+16:19:21 5 southeast
+16:19:25 6 west
+16:19:26 ARRIVED workshop of a translator
+16:19:26 SHOP workshop of a translator
+16:19:26 WAKE itemshop search workshop of a translator for Steel greaves
+16:19:26 WAIT agent shop
+16:19:45 SEARCH shop
+16:19:48 LIST saved workshop of a translator items=1
+16:19:48 MISSING Steel greaves
+16:19:49 GO shop
+16:19:49 LEFT Steel greaves
+16:19:51 HUNT [player shop] steps=19
+16:19:51 PLAN east northwest north northwest northwest northwest northwest northeast north northeast northeast north northeast north north north northeast southeast east
+16:19:54 1 east
+16:19:57 2 northwest
+16:19:59 3 north
+16:20:01 4 northwest
+16:20:04 5 northwest
+16:20:06 6 northwest
+16:20:08 7 northwest
+16:20:10 8 northeast
+16:20:13 9 north
+16:20:16 10 northeast
+16:20:19 11 northeast
+16:20:21 12 north
+16:20:59 13 northeast
+16:23:49 14 north
+16:23:52 15 north
+16:25:51 16 north
+16:25:54 17 northeast
+16:25:55 18 southeast
+16:25:58 19 east
+16:25:58 ARRIVED [player shop]
+16:25:58 SHOP [player shop]
+16:25:58 WAKE itemshop search [player shop] for Steel greaves
+16:25:58 WAIT agent shop
+16:26:06 SEARCH shop
+16:26:08 LIST saved shop items=14
+16:26:09 MISSING Steel greaves
+16:26:09 GO shop
+16:26:09 LEFT Steel greaves
+16:26:11 leave backward
+16:26:13 HUNT stall steps=9
+16:26:13 PLAN northwest northwest north northeast northwest north northeast northeast east
+16:26:14 1 northwest
+16:26:16 2 northwest
+16:26:18 3 north
+16:26:21 4 northeast
+16:26:24 5 northwest
+16:26:27 6 north
+16:26:59 HALT cancel
+16:26:59 FAULT itemhunt exited before it finished
+16:28:21 START itemhunt 6620
+16:28:21 ITEM HUNT start Steel greaves
+16:29:17 SKIP unreachable 6
+16:29:17 ITEM HUNT Steel greaves city=Ankh-Morpork shops=38
+16:29:17 WAKE itemhunt looking for Steel greaves in Ankh-Morpork. 38 stores might stock them
+16:29:17 WAIT agent plan
+16:29:32 GO plan
+16:29:34 HUNT stall steps=3
+16:29:34 PLAN northeast northeast east
+16:29:37 1 northeast
+16:29:41 2 northeast
+16:30:11 3 east
+16:30:12 ARRIVED stall
+16:30:12 SHOP stall
+16:30:12 WAKE itemshop search stall for Steel greaves
+16:30:13 WAIT agent shop
+16:30:20 SEARCH shop
+16:30:22 LIST saved stall items=1
+16:30:22 MISSING Steel greaves
+16:30:23 GO shop
+16:30:23 LEFT Steel greaves
+16:30:24 HUNT magical transport stall steps=4
+16:30:24 PLAN west north north enter stall
+16:30:26 1 west
+16:30:29 2 north
+16:30:31 3 north
+16:30:34 4 enter stall
+16:30:34 FAULT enter stall not in ['southeast', 'southwest', 'south', 'east', 'west']
+16:30:34 FAULT itemhunt exited before it finished
+16:30:35 WAKE itemhunt 16:30:34 FAULT enter stall not in ['southeast', 'southwest', 'south', 'east', 'west']
+16:33:57 START itemhunt 12448
+16:33:57 ITEM HUNT start Steel greaves
+16:34:56 SKIP unreachable 6
+16:34:57 ITEM HUNT Steel greaves city=Ankh-Morpork shops=38
+16:34:57 WAKE itemhunt looking for Steel greaves in Ankh-Morpork. 38 stores might stock them
+16:34:57 WAIT agent plan
+16:37:42 HALT cancel
+16:37:42 FAULT itemhunt exited before it finished
+16:40:02 START itemhunt 10272
+16:40:03 ITEM HUNT start Steel greaves
+16:40:52 SKIP unreachable 6
+16:40:52 ITEM HUNT Steel greaves city=Ankh-Morpork shops=37
+16:40:52 WAKE itemhunt looking for Steel greaves in Ankh-Morpork. 37 stores might stock them
+16:40:52 WAIT agent plan
+16:41:25 GO plan
+16:41:25 SKIP visited stall
+16:41:26 HUNT entrance hall of the Magical Supplies Emporium steps=3
+16:41:26 PLAN southeast east east
+16:41:30 1 southeast
+16:41:32 STALL lost horse
+16:41:34 HORSE lead
+16:41:35 HORSE recovered
+16:41:37 2 east
+16:41:39 STALL lost horse
+16:41:41 HORSE lead
+16:41:42 HORSE recovered
+16:41:43 3 east
+16:41:45 STALL lost horse
+16:41:47 HORSE lead
+16:41:48 HORSE recovered
+16:41:48 ARRIVED entrance hall of the Magical Supplies Emporium
+16:41:48 SHOP entrance hall of the Magical Supplies Emporium
+16:41:48 WAKE itemshop search entrance hall of the Magical Supplies Emporium for Steel greaves
+16:41:48 WAIT agent shop
+16:41:54 SEARCH shop
+16:41:57 LIST saved entrance hall of the Magical Supplies Emporium items=1
+16:41:57 MISSING Steel greaves
+16:41:58 GO shop
+16:41:58 LEFT Steel greaves
+16:41:59 HUNT behind the counter of Tarnach's shop steps=4
+16:41:59 PLAN east up northeast east
+16:42:03 1 east
+16:42:05 STALL lost horse
+16:42:07 HORSE lead
+16:42:08 HORSE recovered
+16:42:10 2 up
+16:42:12 STALL lost horse
+16:42:14 HORSE lead
+16:42:15 HORSE recovered
+16:42:17 3 northeast
+16:42:19 STALL lost horse
+16:42:21 HORSE lead
+16:42:22 HORSE recovered
+16:42:22 4 east
+16:42:22 FAULT east not in ['southwest']
+16:42:23 FAULT itemhunt exited before it finished
+16:42:24 WAKE itemhunt 16:42:22 FAULT east not in ['southwest']
+16:42:29 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:42:40 SEARCH shop
+16:42:40 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:42:42 LIST saved Tarnach Fendertwin's Quality Consumables (Ankh-Morpork) items=1
+16:42:42 MISSING Steel greaves
+16:42:51 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:43:01 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:43:12 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:43:23 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:43:33 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:43:44 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:43:54 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:44:05 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:44:15 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:44:26 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:44:36 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:44:37 START itemhunt 11768
+16:44:38 ITEM HUNT start Steel greaves
+16:44:48 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:44:51 WAKE itemhunt exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:44:59 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:45:10 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:45:20 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:45:31 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:45:38 SKIP unreachable 6
+16:45:38 ITEM HUNT Steel greaves city=Ankh-Morpork shops=36
+16:45:38 WAKE itemhunt looking for Steel greaves in Ankh-Morpork. 36 stores might stock them
+16:45:38 WAIT agent plan
+16:45:42 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:45:52 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:46:03 WAKE exits exits and map exits mismatch: live sw map e,sw Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:46:43 GO plan
+16:46:43 SKIP visited Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)
+16:46:44 SKIP visited stall
+16:46:45 HUNT [player shop] steps=15
+16:46:45 PLAN southwest down west west west southwest southwest southwest southeast southwest southeast southwest southeast southeast east
+16:46:46 1 southwest
+16:46:49 STALL lost horse
+16:46:51 HORSE lead
+16:46:52 HORSE recovered
+16:46:54 2 down
+16:47:00 3 west
+16:47:39 4 west
+16:47:43 5 west
+16:47:44 STALL lost horse
+16:47:45 HORSE lead
+16:47:46 HORSE recovered
+16:47:50 6 southwest
+16:47:54 7 southwest
+16:47:57 8 southwest
+16:49:40 FAULT lost horse
+16:49:40 FAULT itemhunt exited before it finished
+16:49:41 WAKE itemhunt 16:49:40 FAULT lost horse
+16:54:04 WAKE exits exits and map exits mismatch: live n,ne,nw,s,sw,w map e,n,ne,nw,s,sw,w southern edge of Sator Square
+16:54:14 WAKE exits exits and map exits mismatch: live n,ne,nw,s,sw,w map e,n,ne,nw,s,sw,w southern edge of Sator Square
+16:54:25 WAKE exits exits and map exits mismatch: live n,ne,nw,s,sw,w map e,n,ne,nw,s,sw,w southern edge of Sator Square
+16:54:35 WAKE exits exits and map exits mismatch: live n,ne,nw,s,sw,w map e,n,ne,nw,s,sw,w southern edge of Sator Square
+16:54:45 WAKE exits exits and map exits mismatch: live n,ne,nw,s,sw,w map e,n,ne,nw,s,sw,w southern edge of Sator Square
+16:54:55 WAKE exits exits and map exits mismatch: live n,ne,nw,s,sw,w map e,n,ne,nw,s,sw,w southern edge of Sator Square
+16:55:06 WAKE exits exits and map exits mismatch: live n,ne,nw,s,sw,w map e,n,ne,nw,s,sw,w southern edge of Sator Square
+16:55:16 WAKE exits exits and map exits mismatch: live n,ne,nw,s,sw,w map e,n,ne,nw,s,sw,w southern edge of Sator Square
+16:55:26 WAKE exits exits and map exits mismatch: live n,ne,nw,s,sw,w map e,n,ne,nw,s,sw,w southern edge of Sator Square
+16:55:36 WAKE exits exits and map exits mismatch: live n,ne,nw,s,sw,w map e,n,ne,nw,s,sw,w southern edge of Sator Square
+17:01:02 START hunt 7724
+17:03:59 DONE hunt
+17:04:00 START reset 2504
+17:04:04 FAULT reset exited before it finished
+17:04:04 WAKE reset 17:04:04 FAULT reset exited before it finished
+17:08:14 START mount 7544
+17:10:53 DONE mount
+17:14:24 WAKE exits exits and map exits mismatch: live nw,s map ne,nw,se,sw intersection of Lower Broadway and Gods' Collar
+17:17:28 START hunt 9016
+17:18:50 FAULT hunt exited before it finished
+17:19:21 START hunt 3192
+17:20:54 WAKE exits exits and map exits mismatch: live n,s,w map n,s King's Down
+17:20:55 WAKE hunt exits and map exits mismatch: live n,s,w map n,s King's Down
+17:21:14 FAULT hunt exited before it finished
+17:22:37 START hunt 13264
+17:41:19 WAKE exits exits and map exits mismatch: live d,nw,s map nw,s northern part of the Brass Bridge
+17:41:19 WAKE hunt exits and map exits mismatch: live d,nw,s map nw,s northern part of the Brass Bridge
+17:42:51 WAKE minimap missing minimap image
+17:43:50 DONE hunt
+17:43:51 START reset 10128
+17:43:55 FAULT reset exited before it finished
+17:43:56 WAKE reset 17:43:55 FAULT reset exited before it finished
+17:49:55 START speedwalk 2504
+17:50:20 DONE speedwalk
+17:52:06 START hunt 16116
+17:52:11 FAULT hunt exited before it finished
+17:54:44 START speedwalk 3416
+17:54:57 WAKE exits exits and map exits mismatch: live n,ne,s,w map e,n,sw Street of Bookkeepers
+17:54:59 WAKE speedwalk exits and map exits mismatch: live e,sw map e,n,sw Street of Bookkeepers
+17:55:08 WAKE exits exits and map exits mismatch: live ne,nw,se map e,n,sw Street of Bookkeepers
+17:55:19 DONE speedwalk
+17:57:40 START speedwalk 7912
+17:57:51 DONE speedwalk
+17:58:48 START train 6136
+17:58:48 TRAIN research and purchase the best skills at Palace Guard, Robert Hatchett
+17:58:48 WAKE train research and purchase the best skills at Palace Guard, Robert Hatchett
+17:58:48 DONE train requested
+18:06:49 START speedwalk 11020
+18:07:16 DONE speedwalk
+18:16:35 WAKE exits exits and map exits mismatch: live s,w map e,n,s,w Filigree Street between two shops
+18:16:46 WAKE exits exits and map exits mismatch: live s,w map e,n,s,w Filigree Street between two shops
+18:16:56 WAKE exits exits and map exits mismatch: live s,w map e,n,s,w Filigree Street between two shops
+18:17:06 WAKE exits exits and map exits mismatch: live s,w map e,n,s,w Filigree Street between two shops
+18:17:17 WAKE exits exits and map exits mismatch: live s,w map e,n,s,w Filigree Street between two shops
+18:17:27 WAKE exits exits and map exits mismatch: live s,w map e,n,s,w Filigree Street between two shops
+18:17:37 WAKE exits exits and map exits mismatch: live s,w map e,n,s,w Filigree Street between two shops
+18:17:48 WAKE exits exits and map exits mismatch: live s,w map e,n,s,w Filigree Street between two shops
+18:17:58 WAKE exits exits and map exits mismatch: live s,w map e,n,s,w Filigree Street between two shops
+18:18:08 WAKE exits exits and map exits mismatch: live s,w map e,n,s,w Filigree Street between two shops
+18:18:18 WAKE exits exits and map exits mismatch: live s,w map e,n,s,w Filigree Street between two shops
+18:18:29 WAKE exits exits and map exits mismatch: live s,w map e,n,s,w Filigree Street between two shops
+18:18:39 WAKE exits exits and map exits mismatch: live s,w map e,n,s,w Filigree Street between two shops
+18:18:49 WAKE exits exits and map exits mismatch: live s,w map e,n,s,w Filigree Street between two shops
+18:21:38 START speedwalk 11260
+18:21:43 DONE speedwalk
+18:23:31 START speedwalk 11168
+18:24:37 FAULT speedwalk exited before it finished
+18:24:37 WAKE speedwalk FAULT speedwalk did not arrive
+18:37:34 START speedwalk 10528
+18:38:25 DONE speedwalk
+18:43:52 START speedwalk 13500
+18:43:55 FAULT speedwalk exited before it finished
+18:43:57 WAKE speedwalk FAULT no path
+18:46:26 START speedwalk 10404
+18:46:50 DONE speedwalk
+18:47:16 START speedwalk 12300
+18:47:35 WAKE exits exits and map exits mismatch: live e,n map e,s,w 37 The Ridings, towards the east end
+18:47:38 DONE speedwalk
+18:49:45 START speedwalk 15880
+18:50:12 DONE speedwalk
+19:00:01 START hunt 10700
+19:00:24 FAULT hunt exited before it finished
+19:00:25 WAKE hunt FAULT west not in ['east']
+19:06:05 START hunt 7072
+19:12:18 WAKE exits exits and map exits mismatch: live n,s,w map n,s King's Way
+19:13:54 FAULT hunt exited before it finished
+19:25:26 START hunt 14420
+19:42:02 DONE hunt
+19:42:03 START reset 11800
+19:42:06 FAULT reset exited before it finished
+19:42:34 START mount 15424
+19:42:58 DONE mount
+19:50:54 START hunt 10260
+19:50:57 FAULT hunt exited before it finished
+19:50:58 WAKE hunt FAULT no path
+19:52:56 START hunt 3340
+19:57:19 DONE hunt
+19:57:20 START reset 3152
+19:57:24 FAULT reset exited before it finished
+19:57:25 WAKE reset 19:57:24 FAULT reset exited before it finished
+19:57:50 START route 6608
+20:00:39 START speedwalk 8472
+20:00:46 DONE speedwalk
+20:01:20 START reset 9780
+20:05:38 WAKE exits exits and map exits mismatch: live s map n,u Nella's vault
+20:06:28 DONE reset
+20:06:29 START route 15688
+20:17:13 WAKE route exits and map exits mismatch: live e,n,ne,nw,s,se,w map e,n,ne,nw,s,se,sw,w west part of the centre of Sator Square
+20:17:14 WAKE exits exits and map exits mismatch: live e,n,ne,nw,s,se,w map e,n,ne,nw,s,se,sw,w west part of the centre of Sator Square
+20:17:39 WAKE exits exits and map exits mismatch: live n,ne,nw,sw,w map e,n,ne,nw,sw,w eastern edge of the centre of Sator Square
+20:17:50 WAKE exits exits and map exits mismatch: live n,ne,nw,sw,w map e,n,ne,nw,sw,w eastern edge of the centre of Sator Square
+20:18:00 WAKE exits exits and map exits mismatch: live n,ne,nw,sw,w map e,n,ne,nw,sw,w eastern edge of the centre of Sator Square
+20:18:11 WAKE exits exits and map exits mismatch: live n,ne,nw,sw,w map e,n,ne,nw,sw,w eastern edge of the centre of Sator Square
+20:18:21 WAKE exits exits and map exits mismatch: live n,ne,nw,sw,w map e,n,ne,nw,sw,w eastern edge of the centre of Sator Square
+20:18:31 WAKE exits exits and map exits mismatch: live n,ne,nw,sw,w map e,n,ne,nw,sw,w eastern edge of the centre of Sator Square
+20:18:41 WAKE exits exits and map exits mismatch: live n,ne,nw,sw,w map e,n,ne,nw,sw,w eastern edge of the centre of Sator Square
+20:18:42 FAULT route exited before it finished
+20:18:51 WAKE exits exits and map exits mismatch: live n,ne,nw,sw,w map e,n,ne,nw,sw,w eastern edge of the centre of Sator Square
+20:19:02 WAKE exits exits and map exits mismatch: live n,ne,nw,sw,w map e,n,ne,nw,sw,w eastern edge of the centre of Sator Square
+20:19:12 WAKE exits exits and map exits mismatch: live n,ne,nw,sw,w map e,n,ne,nw,sw,w eastern edge of the centre of Sator Square
+20:19:22 WAKE exits exits and map exits mismatch: live n,ne,nw,sw,w map e,n,ne,nw,sw,w eastern edge of the centre of Sator Square
+20:19:49 START route 15408
+20:27:35 WAKE minimap missing minimap image
+20:36:46 WAKE exits exits and map exits mismatch: live e,n,ne,nw,s,se,w map e,n,ne,nw,s,se,w Green Lumpy Bit
+20:36:57 WAKE exits exits and map exits mismatch: live e,n,ne,nw,s,se,w map e,n,ne,nw,s,se,w Green Lumpy Bit
+20:51:51 START route 15404
+20:52:57 FAULT route exited before it finished
+20:52:59 WAKE route ritual crashed or stopped without finishing
+20:53:58 START route 5444
+21:01:09 WAKE route exits and map exits mismatch: live e,sw,w map e,ne,nw,w western end of Vagabond Street
+21:01:15 WAKE exits exits and map exits mismatch: live n,s map e,ne,nw,w western end of Vagabond Street
+21:01:26 WAKE exits exits and map exits mismatch: live n,s map e,ne,nw,w western end of Vagabond Street
+21:01:37 WAKE exits exits and map exits mismatch: live n,s map e,ne,nw,w western end of Vagabond Street
+21:01:47 WAKE exits exits and map exits mismatch: live n,s map e,ne,nw,w western end of Vagabond Street
+21:07:24 WAKE exits exits and map exits mismatch: live e,n,se,sw map e,n Euphrasy Street
+21:07:35 WAKE exits exits and map exits mismatch: live e,ne,nw,w map e,n Euphrasy Street
+21:07:45 WAKE exits exits and map exits mismatch: live ne,nw,s,se map e,n Euphrasy Street
+21:07:56 WAKE exits exits and map exits mismatch: live e,n,s,w map n,s Esoteric Street
+21:08:06 WAKE exits exits and map exits mismatch: live e,n,s,w map n,s Esoteric Street
+21:08:17 WAKE exits exits and map exits mismatch: live e,n,s,w map n,s Esoteric Street
+21:08:27 WAKE exits exits and map exits mismatch: live n,s,sw map n,s Esoteric Street
+21:08:38 WAKE exits exits and map exits mismatch: live s,se,w map n,s Esoteric Street
+21:08:49 WAKE exits exits and map exits mismatch: live ne,s,se,sw,w map n,s Esoteric Street
+21:09:01 WAKE exits exits and map exits mismatch: live ne,nw,se,sw map n,s Esoteric Street
+21:09:11 WAKE exits exits and map exits mismatch: live ne,nw,se,sw map n,s,sw Esoteric Street
+21:09:21 WAKE exits exits and map exits mismatch: live ne,nw,se,sw map n,s,sw Esoteric Street
+21:09:32 WAKE exits exits and map exits mismatch: live ne,nw,se,sw map n,s,sw Esoteric Street
+21:10:27 WAKE exits exits and map exits mismatch: live e,w map ne,w Street of Small Gods
+21:10:37 WAKE exits exits and map exits mismatch: live e,n,sw map ne,w Street of Small Gods
+21:10:47 WAKE exits exits and map exits mismatch: live ne,s map e,nw,w Street of Small Gods outside a shop
+21:11:43 WAKE exits exits and map exits mismatch: live e,w map ne,s Street of Bookkeepers
+21:11:53 WAKE exits exits and map exits mismatch: live e,w map ne,s Street of Bookkeepers
+21:12:04 WAKE exits exits and map exits mismatch: live e,w map ne,s Street of Bookkeepers
+21:12:14 WAKE exits exits and map exits mismatch: live ne,s,w map ne,s Street of Bookkeepers
+21:12:24 WAKE exits exits and map exits mismatch: live ne,se,w map e,w The Street of Cunning Artificers
+21:12:34 WAKE exits exits and map exits mismatch: live e,n,sw map e,w The Street of Cunning Artificers
+21:12:44 WAKE exits exits and map exits mismatch: live e,n,sw map e,w The Street of Cunning Artificers
+21:13:50 WAKE exits exits and map exits mismatch: live ne,nw,s map e,n,sw The Street of Cunning Artificers
+21:14:11 WAKE exits exits and map exits mismatch: live nw,se map ne,se,sw junction of Esoteric Street and Zephire Street
+21:14:21 WAKE exits exits and map exits mismatch: live nw,se map ne,se,sw junction of Esoteric Street and Zephire Street
+21:14:31 WAKE exits exits and map exits mismatch: live nw,se map ne,se,sw junction of Esoteric Street and Zephire Street
+21:14:42 WAKE exits exits and map exits mismatch: live nw,se map ne,se,sw junction of Esoteric Street and Zephire Street
+21:15:21 WAKE exits exits and map exits mismatch: live e,nw,s map nw,se Zephire Street
+21:15:31 WAKE exits exits and map exits mismatch: live e,nw,s map nw,se Zephire Street
+21:15:41 WAKE exits exits and map exits mismatch: live e,nw,s map nw,se Zephire Street
+21:15:51 WAKE exits exits and map exits mismatch: live e,nw,s map nw,se Zephire Street
+21:16:26 WAKE exits exits and map exits mismatch: live n,s map e,nw,s Zephire Street outside W&B Chocolatiers
+21:16:36 WAKE exits exits and map exits mismatch: live n,s map e,nw,s Zephire Street outside W&B Chocolatiers
+21:16:47 WAKE exits exits and map exits mismatch: live e,n map e,nw,s Zephire Street outside W&B Chocolatiers
+21:16:57 WAKE exits exits and map exits mismatch: live nw,se map e,nw,s Zephire Street outside W&B Chocolatiers
+21:17:08 WAKE exits exits and map exits mismatch: live n map e,nw,s Zephire Street outside W&B Chocolatiers
+21:20:27 FAULT route exited before it finished
+21:21:44 START route 9808
+21:24:02 WAKE exits exits and map exits mismatch: live n,s,w map n,s Lobbin Clout
+21:42:02 WAKE exits exits and map exits mismatch: live s map n,s,u living room
+21:42:03 WAKE route exits and map exits mismatch: live s map n,s,u living room
+21:42:13 WAKE exits exits and map exits mismatch: live s map n,s,u living room
+21:42:23 WAKE exits exits and map exits mismatch: live s map n,s,u living room
+22:03:33 FAULT route exited before it finished
+22:04:15 START speedwalk 8440
+22:06:36 DONE speedwalk
+22:13:39 WAKE exits exits and map exits mismatch: live e,s,w map e,n,s,w intersection with King's Way, Seven Sleepers and Speedwell Street
+22:13:49 WAKE exits exits and map exits mismatch: live e,s,w map e,n,s,w intersection with King's Way, Seven Sleepers and Speedwell Street
+22:13:59 WAKE exits exits and map exits mismatch: live e,s,w map e,n,s,w intersection with King's Way, Seven Sleepers and Speedwell Street
+22:14:09 WAKE exits exits and map exits mismatch: live e,s,w map e,n,s,w intersection with King's Way, Seven Sleepers and Speedwell Street
+22:14:19 WAKE exits exits and map exits mismatch: live e,s,w map e,n,s,w intersection with King's Way, Seven Sleepers and Speedwell Street
+22:14:29 WAKE exits exits and map exits mismatch: live e,s,w map e,n,s,w intersection with King's Way, Seven Sleepers and Speedwell Street
+22:14:40 WAKE exits exits and map exits mismatch: live e,s,w map e,n,s,w intersection with King's Way, Seven Sleepers and Speedwell Street
+22:14:50 WAKE exits exits and map exits mismatch: live e,s,w map e,n,s,w intersection with King's Way, Seven Sleepers and Speedwell Street
+22:15:00 WAKE exits exits and map exits mismatch: live e,s,w map e,n,s,w intersection with King's Way, Seven Sleepers and Speedwell Street
+22:16:51 START hunt 1000
+22:31:13 START hunt 5260
+22:34:56 START hunt 10852
+22:40:35 START hunt 2044
+22:50:10 DONE hunt
+22:50:11 START reset 2588
+22:50:17 FAULT reset exited before it finished
+22:50:22 START train 1864
+22:50:22 TRAIN research and purchase the best skills at Palace Guard, Robert Hatchett
+22:50:22 WAKE train research and purchase the best skills at Palace Guard, Robert Hatchett
+22:50:22 DONE train requested
+22:59:03 START mount 13408
+22:59:33 DONE mount
+23:03:18 START repair 12444
+23:03:46 DONE repair
+23:09:30 START speedwalk 3120
+23:09:35 DONE speedwalk
+23:12:40 START speedwalk 11956
+23:12:49 DONE speedwalk
+23:14:22 START hunt 11760
+23:14:49 FAULT hunt exited before it finished
+23:14:49 WAKE hunt ritual crashed or stopped without finishing
+23:14:55 START hunt 11896
+23:16:12 DONE hunt
+23:16:13 START reset 10664
+23:16:19 FAULT reset exited before it finished
+23:23:09 START hunt 15984
+23:24:31 DONE hunt
+23:24:32 START reset 9088
+23:24:38 FAULT reset exited before it finished
+23:27:17 START speedwalk 14072
+23:27:21 DONE speedwalk
+23:28:21 START route 7476
+23:53:57 WAKE exits exits and map exits mismatch: live n,sw map ne,s Endless Street
+23:57:44 WAKE exits exits and map exits mismatch: live ne,nw,s,se map ne,nw,s Esoteric Street
+23:57:44 WAKE route exits and map exits mismatch: live ne,nw,s,se map ne,nw,s Esoteric Street
+23:57:55 WAKE exits exits and map exits mismatch: live ne,nw,s,se map ne,nw,s Esoteric Street
+23:58:05 WAKE exits exits and map exits mismatch: live ne,nw,s,se map ne,nw,s Esoteric Street
+23:58:22 WAKE exits exits and map exits mismatch: live e,n,s,w map n,s Esoteric Street
+23:58:33 WAKE exits exits and map exits mismatch: live e,n,s,w map n,s Esoteric Street
+23:58:44 WAKE exits exits and map exits mismatch: live e,n,s,w map n,s Esoteric Street
+00:07:59 WAKE exits exits and map exits mismatch: live e,n,s map e,w Endless Street
+00:08:14 WAKE exits exits and map exits mismatch: live e,nw map n,s Short Street
+00:08:24 WAKE exits exits and map exits mismatch: live e,nw map n,s Short Street
+00:30:56 FAULT route exited before it finished
+00:30:57 WAKE route FAULT southwest not in []
+00:32:07 WAKE exits exits and map exits mismatch: live n map e,n,w Losing Street
+00:32:18 WAKE exits exits and map exits mismatch: live n map e,n,w Losing Street
+00:32:28 WAKE exits exits and map exits mismatch: live n map e,n,w Losing Street
+00:32:38 WAKE exits exits and map exits mismatch: live n map e,n,w Losing Street
+00:32:48 WAKE exits exits and map exits mismatch: live n map e,n,w Losing Street
+00:32:58 WAKE exits exits and map exits mismatch: live n map e,n,w Losing Street
+00:33:09 WAKE exits exits and map exits mismatch: live n map e,n,w Losing Street
+00:33:19 WAKE exits exits and map exits mismatch: live n map e,n,w Losing Street
+00:33:29 WAKE exits exits and map exits mismatch: live n map e,n,w Losing Street
+00:33:39 WAKE exits exits and map exits mismatch: live n map e,n,w Losing Street
+00:33:49 WAKE exits exits and map exits mismatch: live n map e,n,w Losing Street
+00:33:59 WAKE exits exits and map exits mismatch: live n map e,n,w Losing Street
+00:34:10 WAKE exits exits and map exits mismatch: live n map e,n,w Losing Street
+00:37:29 START speedwalk 6380
+00:38:06 FAULT speedwalk exited before it finished
+00:38:53 WAKE exits exits and map exits mismatch: live ne,s map ne,sw The Hippo
+00:39:23 START hunt 8456
+00:41:13 FAULT hunt exited before it finished
+00:41:14 WAKE hunt FAULT down not in ['east', 'west']
+00:46:29 START hunt 8288
+00:50:37 DONE hunt
+00:50:38 START reset 8628
+00:50:45 FAULT reset exited before it finished
+01:16:03 START hunt 68
+01:16:47 DONE hunt
+01:16:49 START reset 7860
+01:16:55 FAULT reset exited before it finished
+01:17:52 START train 14036
+01:17:52 TRAIN research and purchase the best skills at Palace Guard, Robert Hatchett
+01:17:52 WAKE train research and purchase the best skills at Palace Guard, Robert Hatchett
+01:17:52 DONE train requested
+01:27:10 START speedwalk 3084
+01:27:20 DONE speedwalk
+01:37:52 START speedwalk 15800
+01:38:02 DONE speedwalk
+01:48:59 START mount 1228
+01:49:00 DONE mount
+01:49:16 START mount 11860
+01:49:17 DONE mount
+01:49:32 START mount 11276
+01:49:33 DONE mount
+01:51:21 START mount 13376
+01:53:57 DONE mount
+09:43:18 START route 10052
+10:03:01 WAKE exits exits and map exits mismatch: live e,n,s,w map n,s Esoteric Street
+10:03:02 WAKE route exits and map exits mismatch: live e,n,s,w map n,s Esoteric Street
+10:03:12 WAKE exits exits and map exits mismatch: live e,n,s,w map n,s Esoteric Street
+10:03:22 WAKE exits exits and map exits mismatch: live e,n,s,w map n,s Esoteric Street
+10:31:43 FAULT route exited before it finished
+10:42:51 START route 10936
+10:45:46 WAKE exits exits and map exits mismatch: live e,nw,s,se map ne,s,sw,w northeast corner of Parsnip Place
+11:57:55 WAKE route exits and map exits mismatch: live e,s,w map e,n,s,w junction of Holofernes Street and Pleaders Row
+11:57:57 WAKE exits exits and map exits mismatch: live e,s,w map e,n,s,w junction of Holofernes Street and Pleaders Row
+11:58:07 WAKE exits exits and map exits mismatch: live e,s,w map e,n,s,w junction of Holofernes Street and Pleaders Row
+11:58:18 WAKE exits exits and map exits mismatch: live e,s,w map e,n,s,w junction of Holofernes Street and Pleaders Row
+12:03:08 WAKE exits exits and map exits mismatch: live e,n,s,w map d,n,s north end of Contract Bridge
+12:13:22 DONE route
+12:13:23 START reset 16344
+12:18:46 DONE reset
+12:18:47 START route 10728
+12:28:18 WAKE exits exits and map exits mismatch: live e,n,ne,nw,w map e,nw,se,w southeast corner of Unreal Estate
+12:32:50 WAKE exits exits and map exits mismatch: live e,w map e,n,ne,nw,s,se,sw,w part of the middle of the Plaza of Broken Moons
+12:32:52 WAKE route exits and map exits mismatch: live ne,w map e,n,ne,nw,w south side of the Plaza of Broken Moons
+12:33:08 WAKE exits exits and map exits mismatch: live e,nw,w map e,n,ne,nw,w south side of the Plaza of Broken Moons
+12:34:43 WAKE exits exits and map exits mismatch: live e,n,se,w map e,sw,w Vagabond Street east of Euphrasy Street
+12:35:26 WAKE minimap missing minimap image
+12:38:28 START route 13520
+12:41:32 FAULT route exited before it finished
+12:41:33 WAKE route FAULT east not in ['northeast', 'west']
+12:43:08 START route 3756
+12:46:37 FAULT route exited before it finished
+12:46:37 WAKE route FAULT lost horse
+12:50:30 START route 11088
+12:54:02 WAKE exits exits and map exits mismatch: live e,nw map s,se,w centre of Market Street
+12:57:12 FAULT route exited before it finished
+12:57:52 START route 15852
+13:02:19 WAKE exits exits and map exits mismatch: live ne,s,w map e,n,sw outside the Small Gods Cemetery
+13:02:29 WAKE exits exits and map exits mismatch: live ne,s,w map e,n,sw outside the Small Gods Cemetery
+13:02:31 WAKE route exits and map exits mismatch: live ne,s,w map e,n,sw outside the Small Gods Cemetery
+13:02:39 WAKE exits exits and map exits mismatch: live ne,s,w map e,n,sw outside the Small Gods Cemetery
+13:17:15 WAKE sell backpack not empty: 8 sets of silk underwear, 4 pairs of pink and blue argyle knee socks, red and blue flannel shirt, 5 pairs of black suede boots
+13:19:54 WAKE sell backpack not empty: red and blue flannel shirt
+13:21:02 START route 12272
+13:29:11 WAKE exits exits and map exits mismatch: live n,s,w map n,s Short Street outside a gloomy house
+13:29:12 WAKE route exits and map exits mismatch: live n,s,w map n,s Short Street outside a gloomy house
+13:29:21 WAKE exits exits and map exits mismatch: live n,s,w map n,s Short Street outside a gloomy house
+13:29:31 WAKE exits exits and map exits mismatch: live n,s,w map n,s Short Street outside a gloomy house
+13:29:42 WAKE exits exits and map exits mismatch: live n,s,w map n,s Short Street outside a gloomy house
+13:29:52 WAKE exits exits and map exits mismatch: live n,s,w map n,s Short Street outside a gloomy house
+13:30:02 WAKE exits exits and map exits mismatch: live n,s,w map n,s Short Street outside a gloomy house
+13:31:40 WAKE exits exits and map exits mismatch: live e,n,s,w map n,s Short Street outside a gloomy house
+13:31:50 WAKE exits exits and map exits mismatch: live e,n,s,w map n,s Short Street outside a gloomy house
+13:32:00 WAKE exits exits and map exits mismatch: live e,n,s,w map n,s Short Street outside a gloomy house
+13:36:51 FAULT route exited before it finished
+13:41:21 START route 10044
+13:45:35 FAULT route exited before it finished
+13:45:37 WAKE route FAULT bail
+13:45:52 WAKE exits exits and map exits mismatch: live n map n,sw Kicklebury Street
+13:46:02 WAKE exits exits and map exits mismatch: live n map n,sw Kicklebury Street
+13:46:13 WAKE exits exits and map exits mismatch: live n map n,sw Kicklebury Street
+13:46:23 WAKE exits exits and map exits mismatch: live n map n,sw Kicklebury Street
+13:53:18 START speedwalk 1560
+13:54:20 WAKE speedwalk lost horse
+13:54:52 FAULT speedwalk exited before it finished
+13:59:56 WAKE exits exits and map exits mismatch: live e,n,s,sw,w map e,n,ne,s southwest corner of the Goose Gate
+14:29:08 START hunt 15556
+14:29:15 FAULT hunt exited before it finished
+14:29:16 WAKE hunt FAULT no path
+14:32:21 START hunt 1560
+14:40:01 DONE hunt
+14:40:04 START reset 14604
+14:40:06 START hunt 11136
+14:40:09 WAKE hunt ritual crashed or stopped without finishing
+14:40:15 FAULT reset exited before it finished
+14:40:20 FAULT hunt exited before it finished
+14:41:18 START route 9724
+14:55:46 START route 12048
+15:05:28 FAULT route exited before it finished
+15:05:45 START route 7628
+15:19:05 WAKE minimap missing minimap image
+15:27:31 WAKE sell backpack not empty: 3 Mister Hunghung t-shirts, 4 cutlasses
+15:31:09 START route 14796
+15:40:40 FAULT route exited before it finished
+15:40:42 WAKE route FAULT lost horse
+15:43:10 START route 13552
+15:46:20 FAULT route exited before it finished
+15:46:22 WAKE route FAULT lost horse
+15:47:24 START route 9788
+15:59:34 WAKE exits next hunt direction east missing: live w map w Holbrook's General Shop
+16:00:28 START itemhunt 16332
+16:00:29 ITEM HUNT start sack of hay
+16:01:25 SKIP unreachable 6
+16:01:25 ITEM HUNT sack of hay city=Ankh-Morpork shops=39
+16:01:25 WAKE itemhunt looking for sack of hay in Ankh-Morpork. 39 stores might stock them
+16:01:25 WAIT agent plan
+16:01:42 HALT cancel
+16:01:42 FAULT itemhunt exited before it finished
+16:03:06 START route 13032
+16:12:06 START speedwalk 1884
+16:14:12 WAKE speedwalk lost horse
+16:14:20 DONE speedwalk
+16:15:37 START mount 8200
+16:15:49 DONE mount
+16:19:15 START hunt 12740

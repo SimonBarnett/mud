@@ -1,0 +1,121 @@
+query: Which Discworld MUD skills should Barleyfold advance next at Robert Hatchett, and in what order, until experience runs out?
+
+context:
+Barleyfold, Ankh-Morpork Palace Guard level 91, is standing with Robert Hatchett at the Palace Guard headquarters entrance.
+Current experience is 351083. The purse contains only moths. The large backpack is empty. Dobin's saddlebags hold some Ankh-Morpork dollars, 4 half-dollars, some ten-pence, and some pence.
+
+Latest skills fighting, level/bonus:
+fighting 81/207
+melee 53/187
+sword 206/282
+mace 157/247
+defence 102/208
+parrying 246/287
+dodging 53/178
+special 146/228
+special.weapon 221/262
+special.unarmed 86/192
+tactics 254/242
+points 174/258
+mounted 26/122
+
+Gaps from those bonuses:
+parrying is 5 ahead of sword.
+special.weapon is 20 behind sword.
+tactics bonus is 45 behind parrying, and tactics level is 254.
+mace bonus is 35 behind sword.
+
+Standing Palace Guard training rules used at Hatchett:
+fighting.defence.parrying stays 5 to 10 ahead of fighting.melee.sword.
+fighting.special.weapon stays within 15 to 20 of sword.
+fighting.special.tactics stays within 35 to 45 of parrying and at least level 200.
+fighting.melee.mace is left to combat teaching and is not advanced with experience.
+When those gaps are already met, training continues until experience or money runs out.
+fighting.points and adventuring.health are not part of the standing raise list unless they are the better purchase.
+Spend the available experience. Name the next skill and the order to keep buying.
+
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Which Discworld MUD skills should Barleyfold advance next at Robert Hatchett, and in what order, until experience runs out? Barleyfold, Ankh-Morpork Palace Guard level 91, is standing with Robert Hatchett at the Palace Guard headquarters entrance. Current experience is 351083. The purse contains only moths. The large backpack is empty. Dobin's saddlebags hold some Ankh-Morpork dollars, 4 half-dollars, some ten-pence, and some pence. Latest skills fighting, level/bonus: fighting 81/207 melee 53/187 sword 206/282 mace 157/247 defence 102/208 parrying 246/287 dodging 53/178 special 146/228 special.weapon 221/262 special.unarmed 86/192 tactics 254/242 points 174/258 mounted 26/122 Gaps from those bonuses: parrying is 5 ahead of sword. special.weapon is 20 behind sword. tactics bonus is 45 behind parrying, and tactics level is 254. mace bonus is 35 behind sword. Standing Palace Guard training rules used at Hatchett: fighting.defence.parrying stays 5 to 10 ahead of fighting.melee.sword. fighting.special.weapon stays within 15 to 20 of sword. fighting.special.tactics stays within 35 to 45 of parrying and at least level 200. fighting.melee.mace is left to combat teaching and is not advanced with experience. When those gaps are already met, training continues until experience or money runs out. fighting.points and adventuring.health are not part of the standing raise list unless they are the better purchase. Spend the available experience. Name the next skill and the order to keep
+Which Discworld MUD skills should Barleyfold advance next at Robert Hatchett, and in what order, until experience runs out?
+
+Barleyfold, Ankh-Morpork Palace Guard level 91, is standing with Robert Hatchett at the Palace Guard headquarters entrance.
+Current experience is 351083. The purse contains only moths. The large backpack is empty. Dobin's saddlebags hold some Ankh-Morpork dollars, 4 half-dollars, some ten-pence, and some pence.
+
+Latest skills fighting, level/bonus:
+fighting 81/207
+melee 53/187
+sword 206/282
+mace 157/247
+defence 102/208
+parrying 246/287
+dodging 53/178
+special 146/228
+special.weapon 221/262
+special.unarmed 86/192
+tactics 254/242
+points 174/258
+mounted 26/122
+
+Gaps from those bonuses:
+parrying is 5 ahead of sword.
+special.weapon is 20 behind sword.
+tactics bonus is 45 behind parrying, and tactics level is 254.
+mace bonus is 35 behind sword.
+
+Standing Palace Guard training rules used at Hatchett:
+fighting.defence.parrying stays 5 to 10 ahead of fighting.melee.sword.
+fighting.special.weapon stays within 15 to 20 of sword.
+fighting.special.tactics stays within 35 to 45 of parrying and at least level 200.
+fighting.melee.mace is left to combat teaching and is not advanced with experience.
+When those gaps are already met, training continues until experience or money runs out.
+fighting.points and adventuring.health are not part of the standing raise list unless they are the better purchase.
+Spend the available experience. Name the next skill and the order to keep
+AI Mode reply for Which Discworld MUD skills should Barleyfold advance next at Robert Hatchett, and in what order, until experience runs out? Barleyfold, Ankh-Morpork Palace Guard level 91, is standing with Robert Hatchett at the Palace Guard headquarters entrance. Current experience is 351083. The purse contains only moths. The large backpack is empty. Dobin's saddlebags hold some Ankh-Morpork dollars, 4 half-dollars, some ten-pence, and some pence. Latest skills fighting, level/bonus: fighting 81/207 melee 53/187 sword 206/282 mace 157/247 defence 102/208 parrying 246/287 dodging 53/178 special 146/228 special.weapon 221/262 special.unarmed 86/192 tactics 254/242 points 174/258 mounted 26/122 Gaps from those bonuses: parrying is 5 ahead of sword. special.weapon is 20 behind sword. tactics bonus is 45 behind parrying, and tactics level is 254. mace bonus is 35 behind sword. Standing Palace Guard training rules used at Hatchett: fighting.defence.parrying stays 5 to 10 ahead of fighting.melee.sword. fighting.special.weapon stays within 15 to 20 of sword. fighting.special.tactics stays within 35 to 45 of parrying and at least level 200. fighting.melee.mace is left to combat teaching and is not advanced with experience. When those gaps are already met, training continues until experience or money runs out. fighting.points and adventuring.health are not part of the standing raise list unless they are the better purchase. Spend the available experience. Name the next skill and the order to keep
+First, move coins from Dobin's saddlebags into your inventory—guild advancement costs AM$ 12.50 per 100k XP, so your 351,083 XP requires roughly AM$ 43.89, and your purse currently holds only moths. 
+Which Discworld MUD skills should Barleyfold advance next at Robert Hatchett, and in what order, until experience runs out?
+
+Barleyfold, Ankh-Morpork Palace Guard level 91, is standing with Robert Hatchett at the Palace Guard headquarters entrance.
+Current experience is 351083. The purse contains only moths. The large backpack is empty. Dobin's saddlebags hold some Ankh-Morpork dollars, 4 half-dollars, some ten-pence, and some pence.
+
+Latest skills fighting, level/bonus:
+fighting 81/207
+melee 53/187
+sword 206/282
+mace 157/247
+defence 102/208
+parrying 246/287
+dodging 53/178
+special 146/228
+special.weapon 221/262
+special.unarmed 86/192
+tactics 254/242
+points 174/258
+mounted 26/122
+
+Gaps from those bonuses:
+parrying is 5 ahead of sword.
+special.weapon is 20 behind sword.
+tactics bonus is 45 behind parrying, and tactics level is 254.
+mace bonus is 35 behind sword.
+
+Standing Palace Guard training rules used at Hatchett:
+fighting.defence.parrying stays 5 to 10 ahead of fighting.melee.sword.
+fighting.special.weapon stays within 15 to 20 of sword.
+fighting.special.tactics stays within 35 to 45 of parrying and at least level 200.
+fighting.melee.mace is left to combat teaching and is not advanced with experience.
+When those gaps are already met, training continues until experience or money runs out.
+fighting.points and adventuring.health are not part of the standing raise list unless they are the better purchase.
+Spend the available experience. Name the next skill and the order to keep buying.
+Searching 
+AI Mode reply for Which Discworld MUD skills should Barleyfold advance next at Robert Hatchett, and in what order, until experience runs out? Barleyfold, Ankh-Morpork Palace Guard level 91, is standing with Robert Hatchett at the Palace Guard headquarters entrance. Current experience is 351083. The purse contains only moths. The large backpack is empty. Dobin's saddlebags hold some Ankh-Morpork dollars, 4 half-dollars, some ten-pence, and some pence. Latest skills fighting, level/bonus: fighting 81/207 melee 53/187 sword 206/282 mace 157/247 defence 102/208 parrying 246/287 dodging 53/178 special 146/228 special.weapon 221/262 special.unarmed 86/192 tactics 254/242 points 174/258 mounted 26/122 Gaps from those bonuses: parrying is 5 ahead of sword. special.weapon is 20 behind sword. tactics bonus is 45 behind parrying, and tactics level is 254. mace bonus is 35 behind sword. Standing Palace Guard training rules used at Hatchett: fighting.defence.parrying stays 5 to 10 ahead of fighting.melee.sword. fighting.special.weapon stays within 15 to 20 of sword. fighting.special.tactics stays within 35 to 45 of parrying and at least level 200. fighting.melee.mace is left to combat teaching and is not advanced with experience. When those gaps are already met, training continues until experience or money runs out. fighting.points and adventuring.health are not part of the standing raise list unless they are the better purchase. Spend the available experience. Name the next skill and the order to keep buying.
+Skip to previous prompt
+AI Mode is thinking about your query 

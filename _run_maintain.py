@@ -1,4 +1,4 @@
-"""Repair damaged kept items and return to Robert Hatchett."""
+"""Repair every damaged kept item and return to Robert Hatchett."""
 import reset
 
 reset.maintain()

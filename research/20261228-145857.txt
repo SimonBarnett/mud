@@ -1,0 +1,50 @@
+query: List the Discworld MUD player vault use fee in Ankh-Morpork, Bes Pelargic, Genua, Ephebe, Djelibeybi, and Ohulan Cutash, and the withdraw command for that fee in each city's local coins.
+
+context:
+Ankh-Morpork vaults charge 30p. Bank syntax is withdraw amount type. Ankh-Morpork example: withdraw 30 pence. Sto Lat has no player vault.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: List the Discworld MUD player vault use fee in Ankh-Morpork, Bes Pelargic, Genua, Ephebe, Djelibeybi, and Ohulan Cutash, and the withdraw command for that fee in each city's local coins. Ankh-Morpork vaults charge 30p. Bank syntax is withdraw amount type. Ankh-Morpork example: withdraw 30 pence. Sto Lat has no player vault.
+List the Discworld MUD player vault use fee in Ankh-Morpork, Bes Pelargic, Genua, Ephebe, Djelibeybi, and Ohulan Cutash, and the withdraw command for that fee in each city's local coins.
+
+Ankh-Morpork vaults charge 30p. Bank syntax is withdraw amount type. Ankh-Morpork example: withdraw 30 pence. Sto Lat has no player vault.
+AI Mode reply for List the Discworld MUD player vault use fee in Ankh-Morpork, Bes Pelargic, Genua, Ephebe, Djelibeybi, and Ohulan Cutash, and the withdraw command for that fee in each city's local coins. Ankh-Morpork vaults charge 30p. Bank syntax is withdraw amount type. Ankh-Morpork example: withdraw 30 pence. Sto Lat has no player vault.
+Player vault use fees and bank withdrawal commands vary by city in Discworld MUD: 
+List the Discworld MUD player vault use fee in Ankh-Morpork, Bes Pelargic, Genua, Ephebe, Djelibeybi, and Ohulan Cutash, and the withdraw command for that fee in each city's local coins.
+
+Ankh-Morpork vaults charge 30p. Bank syntax is withdraw amount type. Ankh-Morpork example: withdraw 30 pence. Sto Lat has no player vault.
+AI Mode reply for List the Discworld MUD player vault use fee in Ankh-Morpork, Bes Pelargic, Genua, Ephebe, Djelibeybi, and Ohulan Cutash, and the withdraw command for that fee in each city's local coins. Ankh-Morpork vaults charge 30p. Bank syntax is withdraw amount type. Ankh-Morpork example: withdraw 30 pence. Sto Lat has no player vault.
+In Discworld MUD, player vault access fees and the corresponding bank withdraw commands in each city's local coins are as follows: 
+City	Local Currency	Vault Use Fee (In-Game Notation)	Bank Withdraw Command
+Ankh-Morpork	Ankh-Morpork	30p (30 pence)	withdraw 30 pence
+Bes Pelargic	Agatean	50s (50 saveloy-rhinu)	withdraw 50 saveloy-rhinu (or withdraw 1 quarter-rhinu, 20 saveloy-rhinu)
+Genua	Genuan	66Gc (66 Genua cents)	withdraw 66 cents (or withdraw 3 vingt-cents, 6 cents)
+Ephebe	Ephebian	50de (50 derechmus)	withdraw 50 derechmus (or withdraw 3 oboli, 2 derechmus)
+Djelibeybi	Djelian	DjToon 0.50 (50 ptascps / 5 talons)	withdraw 50 ptascps (or withdraw 5 talons)
+Ohulan Cutash	Lancre	Lp 10 (10 Lancre pennies)	withdraw 10 pennies (or withdraw 1 sixpence, 1 thruppence, 1 penny)
+Notes on Bank Syntax
+Coin names: In Discworld MUD banks, withdrawing by the base coin denomination (such as 50 saveloy-rhinu or 66 cents) automatically dispenses the fewest coins needed to make that value using local coinage.
+Multi-region banks: If you are using a bank branch that holds accounts in multiple currencies (such as a multi-currency branch in Ankh-Morpork), append the region name if needed (e.g., withdraw 10 lancre pennies). 
+Would you like the one-time account opening fees and corresponding withdraw commands for each of these vaults, or the directions from each city's bank to the vault?
+AI responses may include mistakes. Learn more
++4
+Discworld MUD Wiki
+Arcane transport NPC - Discworld MUD Wiki
+30 Nov 2020 — Locations. Ankh-Morpork. A magical transport stall on the northern edge of Sator Square. Destinations: Bes Pelargic: Middle Bridge...
+Discworld MUD Wiki
+Vault
+17 Jun 2023 — A vault is somewhere you can store your. With normal vaults, there's a one-time fee to open an account, and a smaller fee every ti...
+Discworld MUD Wiki
+Currency/Big Table of Coins - Discworld MUD Wiki
+10 Jun 2022 — | Coin | Region | Wichit beads | Special notation | | --- | --- | --- | --- | | Pumpkin penny | Pumpkin Town | &&&&&&&&&&&&&&+4 4 ...
+Show all
+Skip to previous prompt
+AI Mode response is ready

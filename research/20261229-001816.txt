@@ -1,0 +1,39 @@
+query: Where does the south exit from the southeast corner of the Goose Gate in Ankh-Morpork lead, and which exits does that room print?
+
+context:
+Live look: This busy market is known as the Goose Gate. There is a doorway in the south wall leading into a curious shop. Obvious exits: north, northwest, west, east, enter stall and south. Quow room southeast corner of the Goose Gate at 536,1012 records e, n, nw, w, enter stall and omits south.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Where does the south exit from the southeast corner of the Goose Gate in Ankh-Morpork lead, and which exits does that room print? Live look: This busy market is known as the Goose Gate. There is a doorway in the south wall leading into a curious shop. Obvious exits: north, northwest, west, east, enter stall and south. Quow room southeast corner of the Goose Gate at 536,1012 records e, n, nw, w, enter stall and omits south.
+Where does the south exit from the southeast corner of the Goose Gate in Ankh-Morpork lead, and which exits does that room print?
+
+Live look: This busy market is known as the Goose Gate. There is a doorway in the south wall leading into a curious shop. Obvious exits: north, northwest, west, east, enter stall and south. Quow room southeast corner of the Goose Gate at 536,1012 records e, n, nw, w, enter stall and omits south.
+AI Mode reply for Where does the south exit from the southeast corner of the Goose Gate in Ankh-Morpork lead, and which exits does that room print? Live look: This busy market is known as the Goose Gate. There is a doorway in the south wall leading into a curious shop. Obvious exits: north, northwest, west, east, enter stall and south. Quow room southeast corner of the Goose Gate at 536,1012 records e, n, nw, w, enter stall and omits south.
+I cannot confirm where the south exit from the southeast corner of the Goose Gate leads or which exits that room prints, as this specific room connection in Discworld MUD is not documented in my available search results.
+Missing map data. Public Discworld MUD map databases and wikis (such as Kefka's Discworld MUD Maps and the Discworld MUD Wiki) do not index the exact room output for the doorway at coordinates 536,1012.
+Player shop omission. Because Quow's mapper omits the south exit, the doorway in the south wall likely leads into a player shop or a recently added room that was excluded from Quow's static map data. 
+If you step through the south exit and share the room's title and description, I can help you identify the shop or update your mapping notes.
+AI responses may include mistakes. Learn more
+The L-Space Web
+Goose Gate - Discworld & Terry Pratchett Wiki
+17 Feb 2022 — A street and the small square at its end half-way from the river to Limping Gate in Widdershins Morpork. Its lower end is one bran...
+Discworld MUD Wiki
+Player shops - Discworld MUD Wiki
+31 Dec 2025 — Player shops are a type of real estate that can be rented by players. A list of player shops on the Disc.
+dw.daftjunk.com
+Kefka's Discworld MUD Maps
+Found an error or something not on the map? Hidden exits will only be marked if they are not quest related or explicitily secret.
+Where does the south exit from the southeast corner of the Goose Gate in Ankh-Morpork lead, and which exits does that room print?
+
+Live look: This busy market is known as the Goose Gate. There is a doorway in the south wall leading into a curious shop. Obvious exits: north, northwest, west, east, enter stall and south. Quow room southeast corner of the Goose Gate at 536,1012 records e, n, nw, w, enter stall and omits south.
+AI Mode reply for Where does the south exit from the southeast corner of the Goose Gate in Ankh-Morpork lead, and which exits does that room print? Live look: This busy market is known as the Goose Gate. There is a doorway in the south wall leading into a curious shop. Obvious exits: north, northwest, west, east, enter stall and south. Quow room southeast corner of the Goose Gate at 536,1012 records e, n, nw, w, enter stall and omits south.
+Skip to previous prompt
+AI Mode response is ready

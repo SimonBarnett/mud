@@ -5,12 +5,13 @@ When kept-item condition is read, update:
   dmgleather damaged leather repaired with the heavy-duty needle and sinew spool
   dmgsmith   damaged metal that needs a smithy
 
-Cloth and leather are mended at the current location. Reset repairs only
-damaged kept items, then reads condition again and refreshes the nicknames.
+Cloth and leather are mended at the current location. Reset repairs every
+damaged kept item, then reads condition again and refreshes the nicknames.
 """
 from __future__ import annotations
 
 import re
+import time
 
 import hunt_loop as h
 
@@ -21,7 +22,8 @@ NICKS = ("dmgcloth", "dmgleather", "dmgsmith")
 # command name, class, phrases that identify the kept item
 KEPT = (
     ("durable loose-fitting brown linen cloak", "cloth", ("linen cloak",)),
-    ("durable brown linen medium satchel", "cloth", ("linen medium satchel",)),
+    ("rain cloak", "cloth", ("rain cloak",)),
+    ("black silk backpack", "cloth", ("black silk backpack",)),
     ("large backpack", "cloth", ("large backpack",)),
     ("leggings", "leather", ("leggings",)),
     ("shirt", "leather", ("grflx leather shirt", "leather shirt")),
@@ -33,12 +35,24 @@ KEPT = (
     ("light brown waterskin", "leather", ("waterskin",)),
     ("sabre scabbard", "leather", ("sabre scabbard",)),
     ("belt loop", "leather", ("belt loop",)),
+    ("saddlebags", "leather", ("saddlebags",)),
     ("sabre", "smith", ("cavalry sabre", "sabre")),
     ("club", "smith", ("klatchian steel club", "steel club")),
     ("crested steel helm", "smith", ("steel helm", "crested steel helm")),
     ("steel breastplate", "smith", ("steel breastplate", "breastplate")),
+    ("steel greaves", "smith", ("steel greaves",)),
     ("mail hauberk", "smith", ("mail hauberk", "hauberk")),
 )
+
+# Items that are kept off the body. Mend them in hand, then put them back.
+STOWED = {
+    "rain cloak": ("get rain cloak from sa", "put rain cloak in sa"),
+    "saddlebags": (
+        "get pair of brown leather saddlebags from dobin",
+        "dress dobin with saddlebags",
+    ),
+}
+BAG_COND = re.compile(r"It is in (.+?) condition\.", re.I)
 
 COND_LINE = re.compile(
     r"^(?:The|A|An)\s+(.+?)\s+(?:\(\d+\)\s+)?is\s+(?:in\s+(.+?)\s+condition|a complete wreck)\.?$",
@@ -149,16 +163,88 @@ def update_nicknames(groups: dict[str, list[str]]) -> None:
             raise SystemExit(2)
 
 
+def _wait_text(mark: int, needles: tuple[str, ...], timeout: float = 20) -> str:
+    """Wait until console text after mark contains one of the expected replies."""
+    deadline = time.time() + timeout
+    last = ""
+    while time.time() < deadline:
+        last = h.plain(h.console()[mark:])
+        low = last.lower()
+        if any(needle in low for needle in needles):
+            return last
+        time.sleep(0.3)
+    return last
+
+
+def _sabre_condition_rows() -> list[dict]:
+    """Read the cavalry sabre. The scabbard form often fails, so draw if needed."""
+    text = reply_text("cond sabre in scabbard", timeout=20)
+    rows = parse_conditions(text)
+    if rows:
+        return rows
+    drawn_ok = False
+    try:
+        mark = len(h.console())
+        drawn = reply_text("draw sabre", timeout=20)
+        low = drawn.lower()
+        if "you draw" not in low and "already" not in low:
+            drawn = _wait_text(mark, ("you draw a cavalry sabre", "you draw the cavalry sabre"), timeout=20)
+            low = drawn.lower()
+        if "you draw" not in low and "already" not in low:
+            if "cannot find" in low or "can't find" in low or "don't have any sheathed" in low:
+                return []
+            print("FAULT draw sabre", " ".join(drawn.split())[-160:])
+            raise SystemExit(2)
+        drawn_ok = True
+        mark = len(h.console())
+        text = reply_text("cond sabre", timeout=20)
+        rows = parse_conditions(text)
+        if not rows:
+            waited = _wait_text(mark, ("cavalry sabre is in", "cavalry sabre is a complete wreck"), timeout=15)
+            rows = parse_conditions(waited)
+        return rows
+    finally:
+        if drawn_ok:
+            mark = len(h.console())
+            sheathed = reply_text("sheathe sabre", timeout=20)
+            if "you sheathe" not in sheathed.lower():
+                sheathed = _wait_text(mark, ("you sheathe the cavalry sabre",), timeout=15)
+            if "you sheathe" not in sheathed.lower():
+                print("FAULT sheathe sabre", " ".join(sheathed.split())[-160:])
+                raise SystemExit(2)
+
+
+def _saddlebag_condition_rows() -> list[dict]:
+    """Read the horse saddlebags. They are not in cond all while worn by dobin."""
+    text = reply_text("check dobin saddlebags", timeout=20)
+    low = text.lower()
+    if "cannot find" in low or "can't find" in low or "no match" in low:
+        held = reply_text("cond saddlebags", timeout=20)
+        return parse_conditions(held)
+    match = BAG_COND.search(text)
+    if not match:
+        return []
+    return [{"name": "pair of brown leather saddlebags", "condition": match.group(1).strip().lower()}]
+
+
 def read_kept_condition() -> tuple[list[dict], dict[str, list[str]]]:
-    """Read kept-item condition, including sheathed weapons, and classify damage."""
+    """Read every kept item, including the rain cloak, sabre, club, and saddlebags."""
+    h.dismiss_pager()
+    opened = reply_text("open sa", timeout=15)
+    if "cannot find" in opened.lower() and "you open" not in opened.lower():
+        print("FAULT open sa")
+        raise SystemExit(2)
     chunks = [
         reply_text("cond all sorting down", timeout=25),
-        reply_text("cond sabre in scabbard", timeout=20),
+        reply_text("cond rain cloak in sa", timeout=20),
         reply_text("cond club in belt loop", timeout=20),
     ]
     rows = []
     for chunk in chunks:
         rows.extend(parse_conditions(chunk))
+    rows.extend(_sabre_condition_rows())
+    rows.extend(_saddlebag_condition_rows())
+    reply_text("close sa", timeout=15)
     groups = damaged_groups(rows)
     print(
         "DAMAGE",
@@ -190,9 +276,21 @@ def _need_mend(reply: str) -> bool:
 
 def _item_condition(command: str) -> str:
     if command == "sabre":
-        text = reply_text("cond sabre in scabbard", timeout=20)
-    elif command == "club":
+        rows = _sabre_condition_rows()
+        return rows[-1]["condition"] if rows else ""
+    if command == "club":
         text = reply_text("cond club in belt loop", timeout=20)
+    elif command == "saddlebags":
+        rows = _saddlebag_condition_rows()
+        if rows:
+            return rows[-1]["condition"]
+        text = reply_text("cond saddlebags", timeout=20)
+    elif command == "rain cloak":
+        text = reply_text("cond rain cloak", timeout=20)
+        rows = parse_conditions(text)
+        if rows:
+            return rows[-1]["condition"]
+        text = reply_text("cond rain cloak in sa", timeout=20)
     else:
         text = reply_text(f"cond {command}", timeout=20)
     rows = parse_conditions(text)
@@ -208,21 +306,54 @@ def _restore_worn(command: str) -> None:
         raise SystemExit(2)
 
 
+def _take_for_mend(command: str) -> None:
+    """Get a stowed kept item, or remove a worn one, so it can be mended."""
+    if command in STOWED:
+        held = reply_text(f"cond {command}", timeout=20)
+        if parse_conditions(held):
+            return
+        if command == "rain cloak":
+            reply_text("open sa", timeout=15)
+        taken = ""
+        for _ in range(6):
+            taken = reply_text(STOWED[command][0], timeout=20)
+            low = taken.lower()
+            if "you get" in low or "you remove" in low or "you are already" in low:
+                return
+            if "kicked" not in low:
+                break
+        print("FAULT get", command, " ".join(taken.split())[-160:])
+        raise SystemExit(2)
+    removed = reply_text(f"remove {command}", timeout=20)
+    if "you remove" not in removed.lower() and "not wearing" not in removed.lower():
+        print("FAULT remove", command, " ".join(removed.split())[-160:])
+        raise SystemExit(2)
+
+
+def _restore_after_mend(command: str) -> None:
+    """Wear a mended item again, or put a stowed kept item back."""
+    if command in STOWED:
+        put = reply_text(STOWED[command][1], timeout=20)
+        low = put.lower()
+        if "you put" in low or "you dress" in low or "already" in low:
+            return
+        print("FAULT restore", command, " ".join(put.split())[-160:])
+        raise SystemExit(2)
+    _restore_worn(command)
+
+
 def mend_item(command: str, needle: str, spool: str) -> None:
-    """Mend one worn kept item here, rethreading before each attempt."""
+    """Mend one kept cloth or leather item, rethreading before each attempt."""
     for _ in range(6):
         threaded = reply_text(f"thread {needle} from {spool}", timeout=20)
         low = threaded.lower()
         if "thread" not in low and "already threaded" not in low:
             print("FAULT thread", needle, " ".join(threaded.split())[-160:])
             raise SystemExit(2)
-        removed = reply_text(f"remove {command}", timeout=20)
-        if "you remove" not in removed.lower() and "not wearing" not in removed.lower():
-            print("FAULT remove", command, " ".join(removed.split())[-160:])
-            raise SystemExit(2)
+        _take_for_mend(command)
         mended = reply_text(f"mend {command} with {needle}", timeout=25)
         print("MEND", command, " ".join(mended.split())[-160:])
-        _restore_worn(command)
+        _restore_after_mend(command)
         low = mended.lower()
         if "too tired" in low or "cannot find" in low or "can't find" in low:
             print("FAULT mend", command)
@@ -310,6 +441,7 @@ def repair_smith(groups: dict[str, list[str]]) -> None:
         "club": ("draw club", "sheathe club"),
         "crested steel helm": ("remove crested steel helm", "wear crested steel helm"),
         "steel breastplate": ("remove steel breastplate", "wear steel breastplate"),
+        "steel greaves": ("remove steel greaves", "wear steel greaves"),
         "mail hauberk": ("remove mail hauberk", "wear mail hauberk"),
     }
     for command in smith:

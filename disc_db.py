@@ -146,6 +146,24 @@ def ensure() -> None:
             IF COL_LENGTH('dbo.room_map', 'is_street') IS NULL
                 ALTER TABLE dbo.room_map ADD is_street bit NOT NULL
                     CONSTRAINT DF_room_map_is_street DEFAULT 0;
+            IF OBJECT_ID('dbo.shop_list') IS NULL
+            CREATE TABLE dbo.shop_list (
+                shop_list_id int IDENTITY PRIMARY KEY,
+                city nvarchar(40) NOT NULL,
+                room_id nvarchar(64) NOT NULL,
+                shop_name nvarchar(200) NOT NULL,
+                shop_kind nvarchar(20) NOT NULL,
+                source nvarchar(20) NOT NULL,
+                list_text nvarchar(max) NULL,
+                listed_at datetime2 NOT NULL DEFAULT sysdatetime()
+            );
+            IF OBJECT_ID('dbo.shop_list_item') IS NULL
+            CREATE TABLE dbo.shop_list_item (
+                shop_list_id int NOT NULL REFERENCES dbo.shop_list(shop_list_id),
+                item_name nvarchar(400) NOT NULL,
+                item_count int NULL,
+                price_text nvarchar(80) NULL
+            );
             """
         )
         con.commit()
@@ -263,6 +281,127 @@ def save_sale_price(item_name: str, item_count: int, total_pence: int | None, pr
             text[:300],
         )
         con.commit()
+
+
+def save_shop_list(
+    city: str,
+    room_id: str,
+    shop_name: str,
+    shop_kind: str,
+    source: str,
+    items: list[tuple[str, int | None, str]],
+    list_text: str = "",
+) -> int:
+    """Replace a catalog snapshot, or append a live shop list, for later search."""
+    ensure()
+    with connect() as con:
+        cur = con.cursor()
+        if source == "quow":
+            cur.execute(
+                """
+                SELECT shop_list_id FROM dbo.shop_list
+                WHERE room_id = ? AND source = 'quow'
+                """,
+                room_id,
+            )
+            old = [row[0] for row in cur.fetchall()]
+            for shop_list_id in old:
+                cur.execute("DELETE FROM dbo.shop_list_item WHERE shop_list_id = ?", shop_list_id)
+                cur.execute("DELETE FROM dbo.shop_list WHERE shop_list_id = ?", shop_list_id)
+        cur.execute(
+            """
+            INSERT INTO dbo.shop_list (city, room_id, shop_name, shop_kind, source, list_text)
+            OUTPUT INSERTED.shop_list_id
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            city[:40],
+            room_id[:64],
+            shop_name[:200],
+            shop_kind[:20],
+            source[:20],
+            list_text or None,
+        )
+        shop_list_id = int(cur.fetchone()[0])
+        for item_name, item_count, price_text in items:
+            name = (item_name or "").strip()
+            if not name:
+                continue
+            cur.execute(
+                """
+                INSERT INTO dbo.shop_list_item (shop_list_id, item_name, item_count, price_text)
+                VALUES (?, ?, ?, ?)
+                """,
+                shop_list_id,
+                name[:400],
+                item_count,
+                (price_text or "")[:80] or None,
+            )
+        con.commit()
+        return shop_list_id
+
+
+def search_shop_lists(needle: str, city: str = "") -> list[dict]:
+    """Latest saved shop-list rows whose item name contains needle."""
+    ensure()
+    text = (needle or "").strip()
+    if not text:
+        return []
+    with connect() as con:
+        cur = con.cursor()
+        cur.execute(
+            """
+            SELECT l.city, l.room_id, l.shop_name, l.shop_kind, l.source, l.listed_at,
+                   i.item_name, i.item_count, i.price_text
+            FROM dbo.shop_list_item i
+            JOIN dbo.shop_list l ON l.shop_list_id = i.shop_list_id
+            WHERE i.item_name LIKE ?
+              AND (? = '' OR l.city = ?)
+            ORDER BY l.listed_at DESC, l.shop_name, i.item_name
+            """,
+            "%" + text + "%",
+            city or "",
+            city or "",
+        )
+        found = []
+        for row in cur.fetchall():
+            found.append(
+                {
+                    "city": row[0],
+                    "room_id": row[1],
+                    "shop_name": row[2],
+                    "shop_kind": row[3],
+                    "source": row[4],
+                    "listed_at": str(row[5]),
+                    "item_name": row[6],
+                    "item_count": row[7],
+                    "price_text": row[8] or "",
+                }
+            )
+        return found
+
+
+def latest_shop_items(room_id: str) -> list[str]:
+    """Item names from the newest saved list for one shop."""
+    ensure()
+    with connect() as con:
+        cur = con.cursor()
+        cur.execute(
+            """
+            SELECT TOP 1 shop_list_id
+            FROM dbo.shop_list
+            WHERE room_id = ? AND source = 'live'
+            ORDER BY listed_at DESC
+            """,
+            room_id,
+        )
+        row = cur.fetchone()
+        if not row:
+            return []
+        cur.execute(
+            "SELECT item_name FROM dbo.shop_list_item WHERE shop_list_id = ?",
+            row[0],
+        )
+        return [item[0] for item in cur.fetchall()]
 
 
 def load_shop_refuse(shop_kind: str = "general store") -> list[str]:

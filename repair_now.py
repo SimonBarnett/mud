@@ -1,17 +1,17 @@
-"""Kept-item repair from the Trainer.
+"""Kept-item repair in the current room.
 
 No argument runs the Repair tab ticks. One argument runs that type:
-weapons, armor, leather, or cloth.
+weapons, armor, leather, or cloth. This ritual does not walk.
+Reset walks from the Trainer to the smithy and back.
 """
 import sys
 
-import hatchett_train
 import reset
+import ritual_stall
 
-if not hatchett_train.at_hatchett():
-    print("FAULT not at the Trainer")
-    raise SystemExit(2)
+ritual_stall.begin("repair")
 only = sys.argv[1] if len(sys.argv) > 1 else None
 print("REPAIR start", only or "selected")
-reset.maintain(only)
+reset.maintain(only, walk=False)
 print("DONE repair")
+ritual_stall.finish("DONE repair")

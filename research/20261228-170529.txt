@@ -1,0 +1,75 @@
+query: What language do Hublandish barbarians speak in Discworld MUD, and how does a player return from Ohulan-Cutash to Ankh-Morpork?
+
+context:
+Retry because the previous lookup saved only the thinking page. Barleyfold speaks Morporkian.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: What language do Hublandish barbarians speak in Discworld MUD, and how does a player return from Ohulan-Cutash to Ankh-Morpork? Retry because the previous lookup saved only the thinking page. Barleyfold speaks Morporkian.
+What language do Hublandish barbarians speak in Discworld MUD, and how does a player return from Ohulan-Cutash to Ankh-Morpork?
+
+Retry because the previous lookup saved only the thinking page. Barleyfold speaks Morporkian.
+AI Mode reply for What language do Hublandish barbarians speak in Discworld MUD, and how does a player return from Ohulan-Cutash to Ankh-Morpork? Retry because the previous lookup saved only the thinking page. Barleyfold speaks Morporkian.
+In Discworld MUD, Hublandish barbarians speak Morporkian (as do players who start in Barleyfold or the Ramtops), and a player can return from 
+[Highlight start]
+Ohulan-Cutash to Ankh-Morpork via the Mail Carriage or by combining the Ramtops and Ankh River Road carriages
+[Highlight end]
+. 
+Hublandish Barbarian Language
+Spoken Language: Players starting in the Ramtops (including Barleyfold and the Hublandish Barbarian camps) speak Morporkian.
+Lore Distinction: While Hublandish is referenced in Terry Pratchett's novels as a Scandinavian-equivalent language, it is not implemented as a separate player language on the MUD.
+Fallback Language: All characters also know Grunt, which is a universal fallback language that everyone can speak but no one can understand.⁠
+Discworld Mud
+ 
++3
+What language do Hublandish barbarians speak in Discworld MUD, and how does a player return from Ohulan-Cutash to Ankh-Morpork?
+
+Retry because the previous lookup saved only the thinking page. Barleyfold speaks Morporkian.
+AI Mode reply for What language do Hublandish barbarians speak in Discworld MUD, and how does a player return from Ohulan-Cutash to Ankh-Morpork? Retry because the previous lookup saved only the thinking page. Barleyfold speaks Morporkian.
+In Discworld MUD, Hublandish barbarians speak Morporkian (just like players who start in Barleyfold), and you can return from 
+[Highlight start]
+Ohulan-Cutash to Ankh-Morpork via the Mail Carriage or by combining the Ramtops and Ankh River Road carriages
+[Highlight end]
+. 
+Hublandish Barbarian Language
+Spoken Language. While Hublandish exists in Terry Pratchett's books as a Scandinavian-style tongue, it is not a separate player language on the MUD. Players starting in the Ramtops—including Barleyfold and the Hublandish Barbarian areas—start with Morporkian.
+Fallback Language. Every character also starts with Grunt, a universal fallback language that everyone can speak but no one can understand.⁠
+Discworld Mud
+ 
++2
+Returning from Ohulan-Cutash to Ankh-Morpork
+You can travel back to Ankh-Morpork for free using the inter-city carriage network on the Discworld MUD Wiki: 
+Board the Mail Carriage (Direct Route). Go to the Ohulan-Cutash Post Office and type enter carriage when the Mail Carriage arrives. It travels onward through Brass Neck, Bad Ass, Lancre Town, and Escrow before returning directly to Ankh-Morpork.
+Transfer via Rham Nitz (Alternative Route). Board the Ramtops Carriage in Ohulan-Cutash and ride it to Rham Nitz. At Rham Nitz, switch to the Ankh River Road Carriage, which travels through the Sto Plains and drops you at Ankh-Morpork's Least Gate. 
+(Tip: Some carriage routes allow you to queue your exit using leave carriage at [stop], though others require you to type leave carriage manually when the carriage announces your stop.) 
+Quick questions if you have time:
+Did this answer both parts of your question?
+Needed exact post office directions
+Wanted walking route instead
+Ask about a different language
+Yes, completely helpful
+Was the carriage route guide clear?
+Needed carriage commands
+Missing stop details
+Yes, easy to follow
+AI responses may include mistakes. Learn more
++2
+Discworld MUD Wiki
+Travel - Discworld MUD Wiki
+3 Apr 2021 — Legion, Djelibeybi, Ephebe, Istanzia River, Smarl, Ankh- Morpork, Holy Wood, Sto- Lat, Rham Nitz, Ohulan- Cutash, Mad Stoat, Brass...
+Discworld MUD Wiki
+Carriages - Discworld MUD Wiki
+25 Feb 2025 — Carriages are a free, though slow, type of transportation. Using a carriage is simple: just go to a carriage stop, then enter carr...
+Discworld Mud
+Discworld MUD
+Grunt is a special language. It is a language everyone can speak but no one can understand. So, if you speak grunt no one else wil...
+Show all
+Skip to previous prompt
+AI Mode response is ready

@@ -1,17 +1,23 @@
-import datetime
+"""Check resumed hunt progress. No commands."""
+import ctypes
+import re
+import time
 from pathlib import Path
 
-print("now", datetime.datetime.now().strftime("%H:%M:%S"))
-for name in ("mapgo.log", "cmds.txt", "play-console.txt", "disc-agent.log"):
-    p = Path(r"C:\mud") / name
-    st = p.stat()
-    print(name, datetime.datetime.fromtimestamp(st.st_mtime).strftime("%H:%M:%S"), st.st_size)
-print("=== mapgo ===")
-print("\n".join(Path(r"C:\mud\mapgo.log").read_text(encoding="utf-8", errors="replace").splitlines()[-12:]))
-print("=== cmds ===")
-print("\n".join(Path(r"C:\mud\cmds.txt").read_text(encoding="utf-8", errors="replace").splitlines()[-6:]))
-raw = Path(r"C:\mud\play-console.txt").read_bytes()[-1800:].decode("utf-8", "replace")
-print("=== console ===")
-print(raw)
-print("=== agent log ===")
-print(Path(r"C:\mud\disc-agent.log").read_text(encoding="utf-8", errors="replace"))
+pid_text = Path(r"C:\mud\mapgo.pid").read_text(encoding="utf-8").strip() if Path(r"C:\mud\mapgo.pid").exists() else ""
+print("pid", pid_text)
+alive = False
+if pid_text.isdigit():
+    handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, int(pid_text))
+    if handle:
+        code = ctypes.c_ulong()
+        ok = ctypes.windll.kernel32.GetExitCodeProcess(handle, ctypes.byref(code))
+        ctypes.windll.kernel32.CloseHandle(handle)
+        alive = bool(ok) and code.value == 259
+print("alive", alive)
+print("LOG")
+print(Path(r"C:\mud\mapgo.log").read_text(encoding="utf-8", errors="replace"))
+raw = Path(r"C:\mud\play-console.txt").read_bytes()[-4000:].decode("utf-8", errors="replace")
+plain = re.sub(r"\x1b\[[0-9;]*m", "", raw)
+print("--- console ---")
+print(plain[-1200:])

@@ -1,0 +1,55 @@
+query: Discworld MUD: best Palace Guard skills to advance with Robert Hatchett. Finished recommendation required.
+
+context:
+sword bonus 285, parrying bonus 290, special.weapon bonus 264, tactics bonus 245, mace bonus 247. XP 326996. Train special.weapon if more than 20 behind sword. Do not train mace with experience.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Discworld MUD: best Palace Guard skills to advance with Robert Hatchett. Finished recommendation required. sword bonus 285, parrying bonus 290, special.weapon bonus 264, tactics bonus 245, mace bonus 247. XP 326996. Train special.weapon if more than 20 behind sword. Do not train mace with experience.
+Discworld MUD: best Palace Guard skills to advance with Robert Hatchett. Finished recommendation required.
+
+sword bonus 285, parrying bonus 290, special.weapon bonus 264, tactics bonus 245, mace bonus 247. XP 326996. Train special.weapon if more than 20 behind sword. Do not train mace with experience.
+AI Mode reply for Discworld MUD: best Palace Guard skills to advance with Robert Hatchett. Finished recommendation required. sword bonus 285, parrying bonus 290, special.weapon bonus 264, tactics bonus 245, mace bonus 247. XP 326996. Train special.weapon if more than 20 behind sword. Do not train mace with experience.
+Discworld MUD: best Palace Guard skills to advance with Robert Hatchett. Finished recommendation required.
+
+sword bonus 285, parrying bonus 290, special.weapon bonus 264, tactics bonus 245, mace bonus 247. XP 326996. Train special.weapon if more than 20 behind sword. Do not train mace with experience.
+AI Mode reply for Discworld MUD: best Palace Guard skills to advance with Robert Hatchett. Finished recommendation required. sword bonus 285, parrying bonus 290, special.weapon bonus 264, tactics bonus 245, mace bonus 247. XP 326996. Train special.weapon if more than 20 behind sword. Do not train mace with experience.
+I recommend advancing fighting.special.tactics first, then putting the rest of your 326,996 XP into fighting.defence.parrying (or fighting.melee.sword).
+With Robert Hatchett in the Ankh-Morpork Palace Guard, your current bonuses put you in a great position to build up your core melee defense and combat awareness without wasting XP.
+1. Check Your special.weapon Rule
+Current Gap: Sword (285) minus special.weapon (264) = 21 behind.
+Action: Since it is 1 point past your 20-point threshold, advance fighting.special.weapon by 1–2 levels first to bring it to ~266–267 and stay safely within your rule.
+2. Primary Focus: fighting.special.tactics (245)
+Why: At 245, tactics is lagging 40–45 points behind your main offense and defense. In Discworld MUD, fighting.special.tactics governs your ability to control combat positioning, switch focus, and execute tactics reliably.
+Cost Efficiency: Because its bonus (and underlying skill level) is substantially lower than your sword and parrying skills, advancing it costs significantly less XP per level, giving you the biggest immediate return on your 326,996 XP.
+Target: Advance fighting.special.tactics until it reaches around 265–270 (or until single-level costs start climbing steeply). 
+3. Dump Remaining XP into fighting.defence.parrying (290)
+Why: Survival is king for a Palace Guard. Keeping parrying slightly ahead of or equal to your primary weapon (sword at 285) ensures you deflect incoming hits while your specials recharge.
+Alternative: If you prefer faster kills over extra mitigation, split the remaining XP evenly between fighting.defence.parrying and fighting.melee.sword.
+Summary of Commands at Robert Hatchett
+cost fighting.special.weapon → advance fighting.special.weapon (1–2 levels to close the 21-point gap)
+cost fighting.special.tactics → advance fighting.special.tactics (bring it up toward ~265+)
+cost fighting.defence.parrying → advance fighting.defence.parrying (spend remaining XP)
+(Skip fighting.melee.mace entirely per your rule—rely on TMs or passive combat to raise it.) 
+If you share your exact skill levels (from cost primaries) and stat distribution, I can calculate the exact number of levels your 326,996 XP will buy.
+AI responses may include mistakes. Learn more
++1
+Discworld MUD Wiki
+Developer Blogs - Discworld MUD Wiki
+5 Oct 2026 — You can find them in the armouries of the Ankh-Morpork Palace Guard, Hublandish Barbarians, and the Lancre Highland Regiment. - Th...
+Discworld MUD Wiki
+Introduction to skills - Discworld MUD Wiki
+22 Aug 2022 — Skills form the foundation of your character's abilities in the game. Commands, spells, rituals, activities like swimming, even sp...
+dwwiki.clacks.fyi
+Skills - Discworld MUD Wiki
+24 Dec 2026 — Cost: Advancing within your guild is the second cheapest in terms of XP cost after taskmaster skill increases, and costs AM$ 12.50...
+Show all
+Skip to previous prompt
+AI Mode response is ready

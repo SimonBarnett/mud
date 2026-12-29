@@ -1,0 +1,55 @@
+query: Discworld MUD nickname and alias syntax: can a nickname expand inside an alias, and how do I store a warcry shout so I can change it quickly? Include warcry syntax.
+
+context:
+Barleyfold currently uses alias clubiai: draw club into left hand;warcry choo looking at?;iai $*$ with sabre. Nickname syntax seen in play is nickname backpack as bp. Need a nickname or alias that holds the warcry text so clubiai can shout it, and a short command to change that text.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Discworld MUD nickname and alias syntax: can a nickname expand inside an alias, and how do I store a warcry shout so I can change it quickly? Include warcry syntax. Barleyfold currently uses alias clubiai: draw club into left hand;warcry choo looking at?;iai $*$ with sabre. Nickname syntax seen in play is nickname backpack as bp. Need a nickname or alias that holds the warcry text so clubiai can shout it, and a short command to change that text.
+Discworld MUD nickname and alias syntax: can a nickname expand inside an alias, and how do I store a warcry shout so I can change it quickly? Include warcry syntax.
+
+Barleyfold currently uses alias clubiai: draw club into left hand;warcry choo looking at?;iai $*$ with sabre. Nickname syntax seen in play is nickname backpack as bp. Need a nickname or alias that holds the warcry text so clubiai can shout it, and a short command to change that text.
+AI Mode reply for Discworld MUD nickname and alias syntax: can a nickname expand inside an alias, and how do I store a warcry shout so I can change it quickly? Include warcry syntax. Barleyfold currently uses alias clubiai: draw club into left hand;warcry choo looking at?;iai $*$ with sabre. Nickname syntax seen in play is nickname backpack as bp. Need a nickname or alias that holds the warcry text so clubiai can shout it, and a short command to change that text.
+[Highlight start]
+Yes, a nickname expands inside an alias in Discworld MUD, though using a nested alias is cleaner and safer for multi-word warcries.
+[Highlight end]
+ 
+Nickname vs. Nested Alias Expansion
+How nicknames expand inside aliases. Discworld MUD expands nicknames when an alias runs, allowing you to use a nickname token (e.g., wc) as a variable inside your command string.
+Nickname syntax. Use nickname <full text> as <short_name> (or nickname <full text> <short_name>) to set a nickname, and dnickname <short_name> or unnickname <short_name> to remove it.
+Why a nested alias is better. Nicknames match individual words in your input, meaning a nickname with spaces or punctuation can misbehave or accidentally trigger when you type that word in normal speech. A nested alias only triggers as a command. 
+Warcry Command Syntax
+Basic shout. warcry <message> prepares or shouts your battle cry (costs 10 GP, requires 25 levels in fighting.special.tactics, and has a 100-character limit).
+Randomised shouts. warcry random pulls a random message from a special .warcries alias formatted as alias .warcries <message1>;<message2>;<message3>. 
+Recommended Setup for clubiai
+Instead of a nickname, store your warcry in a sub-alias (such as _wc) and call it inside clubiai: 
+Create the warcry sub-alias.
+alias _wc warcry choo looking at?
+Update your clubiai alias to call _wc.
+alias clubiai draw club into left hand;_wc;iai $*$ with sabre
+Create a short setter alias (setwc) to swap the text anytime.
+alias setwc alias _wc warcry $*$  
+How to use it: Whenever you want to change your shout, type setwc <new message> (for example, setwc Spoon!). The next time you run clubiai <target>, it will draw your club, use the updated warcry, and execute iai. 
+(If you still prefer using a nickname, set nickname choo looking at? as wc, set alias clubiai draw club into left hand;warcry wc;iai $*$ with sabre, and make a setter alias with alias setwc nickname $*$ as wc.) 
+Would you like to set up a rotating list of random warcries using the .warcries alias instead, or keep a single changeable shout?
+AI responses may include mistakes. Learn more
++3
+Discworld MUD Wiki
+Idlechasing aliases - Discworld MUD Wiki
+30 Nov 2020 — Nesting Nested aliases (combined with nicknames) provide another way to tweak your aliases. here's a potential set of aliases and ...
+Discworld MUD Wiki
+Alias - Discworld MUD Wiki
+23 May 2024 — Alias is a command to set up aliases for arbitrary commands. For basic alias creation, simply type 'alias '.
+discworld.atuin.net
+Discworld MUD
+$*$ This function is used to mean "all arguments following an alias command". This alias is designed to make other aliases. To use...
+Show all
+Skip to previous prompt
+AI Mode response is ready

@@ -1,0 +1,50 @@
+query: Discworld MUD consider command: list every possible consider result message in order from easiest to hardest, including the exact wording.
+
+context:
+Need the complete consider scale for a Targets tab that ticks which consider results may be attacked.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Discworld MUD consider command: list every possible consider result message in order from easiest to hardest, including the exact wording. Need the complete consider scale for a Targets tab that ticks which consider results may be attacked.
+Discworld MUD consider command: list every possible consider result message in order from easiest to hardest, including the exact wording.
+
+Need the complete consider scale for a Targets tab that ticks which consider results may be attacked.
+AI Mode reply for Discworld MUD consider command: list every possible consider result message in order from easiest to hardest, including the exact wording. Need the complete consider scale for a Targets tab that ticks which consider results may be attacked.
+The complete Discworld MUD consider scale consists of 13 distinct messages, ordered below from easiest to hardest according to the Discworld MUD Wiki. 
+Discworld MUD consider command: list every possible consider result message in order from easiest to hardest, including the exact wording.
+
+Need the complete consider scale for a Targets tab that ticks which consider results may be attacked.
+AI Mode reply for Discworld MUD consider command: list every possible consider result message in order from easiest to hardest, including the exact wording. Need the complete consider scale for a Targets tab that ticks which consider results may be attacked.
+The 13-tier consider scale in Discworld MUD ranks targets from weakest to strongest using relative combat assessments. 
+Scale Overview (Easiest to Hardest)
+The full 13-step progression on the Consider wiki page spans three groups around an equal baseline: 
+Weakest tier (6 levels): Starts at the bottom with <target> is too weak to bother attacking and <target> is someone you look down on, stepping up through four progressively closer weakness ratings ending just below equal.
+Equal baseline (1 level): Sits in the middle at <target> is about equal with you.
+Stronger tier (6 levels): Scales upward through four intermediate toughness levels and peaks at <target> is into the don't think about it region and <target> would have to be utterly insane to attack. 
+Implementation Notes for a Targets Tab
+Covert phrasing. Using consider covert inserts , considered covertly, right after the target name in the output string, so regex or trigger matching should strip or allow for that clause.
+Weapon readiness. Unarmed NPCs often rate one or two steps easier until they draw weapons, which can cause false positives if a target tab auto-attacks on initial entry.
+Magic and special attacks. The check only weighs physical gear, hit points, and basic combat skills, ignoring spells, rituals, and special commands.⁠
+Discworld Mud
+ 
++2
+If you share which MUD client (e.g., MUSHclient, Mudlet, TinTin++) you are building the Targets tab for, I can write the exact trigger pattern or script snippet for matching these lines.
+AI responses may include mistakes. Learn more
+Discworld MUD Wiki
+Consider - Discworld MUD Wiki
+14 Jan 2024 — The consider command attempts to measure your combat ability against that of a potential foe. As players get stronger, the command...
+Discworld Mud
+doc/helpdir/consider
+The merchant, considered covertly, is a lot tougher than you.
+Fandom
+Introduction to Commands | Discworld MUD Wiki
+Note that this command only takes physical things- weapons, armour, hit points, and so on- into account.
+Skip to previous prompt
+AI Mode response is ready

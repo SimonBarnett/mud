@@ -1,0 +1,105 @@
+query: How do I repair steel greaves, a rain cloak, leather saddlebags, a pack saddle, and a cracked ocarina in Discworld MUD?
+
+context:
+Barleyfold currently keeps these items:
+worn: sturdy black grflx leather gloves, jagged grflx leather bevor, crested steel helm, durable loose-fitting brown linen cloak, dark grflx hide boots
+under: steel greaves, gleaming grflx leather leggings, mail hauberk, steel breastplate, soft grflx leather shirt, brown leather shoulder pouch, light brown waterskin, large backpack, sabre scabbard, belt loop, black silk backpack
+in black silk backpack: gold rings, topaz earring, cracked ocarina, sturdy brown rain cloak
+sheathed: cavalry sabre, Klatchian steel club
+horse: brown leather saddlebags currently in good condition, pack saddle, huge brown towel, grooming kit, burlap sacks
+pouch tools: silver needle, thread spool, heavy-duty needle, sinew spool
+
+The current maintenance list still names leather greaves and does not name steel greaves, the rain cloak, or the saddlebags.
+
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: How do I repair steel greaves, a rain cloak, leather saddlebags, a pack saddle, and a cracked ocarina in Discworld MUD? Barleyfold currently keeps these items: worn: sturdy black grflx leather gloves, jagged grflx leather bevor, crested steel helm, durable loose-fitting brown linen cloak, dark grflx hide boots under: steel greaves, gleaming grflx leather leggings, mail hauberk, steel breastplate, soft grflx leather shirt, brown leather shoulder pouch, light brown waterskin, large backpack, sabre scabbard, belt loop, black silk backpack in black silk backpack: gold rings, topaz earring, cracked ocarina, sturdy brown rain cloak sheathed: cavalry sabre, Klatchian steel club horse: brown leather saddlebags currently in good condition, pack saddle, huge brown towel, grooming kit, burlap sacks pouch tools: silver needle, thread spool, heavy-duty needle, sinew spool The current maintenance list still names leather greaves and does not name steel greaves, the rain cloak, or the saddlebags.
+How do I repair steel greaves, a rain cloak, leather saddlebags, a pack saddle, and a cracked ocarina in Discworld MUD?
+
+Barleyfold currently keeps these items:
+worn: sturdy black grflx leather gloves, jagged grflx leather bevor, crested steel helm, durable loose-fitting brown linen cloak, dark grflx hide boots
+under: steel greaves, gleaming grflx leather leggings, mail hauberk, steel breastplate, soft grflx leather shirt, brown leather shoulder pouch, light brown waterskin, large backpack, sabre scabbard, belt loop, black silk backpack
+in black silk backpack: gold rings, topaz earring, cracked ocarina, sturdy brown rain cloak
+sheathed: cavalry sabre, Klatchian steel club
+horse: brown leather saddlebags currently in good condition, pack saddle, huge brown towel, grooming kit, burlap sacks
+pouch tools: silver needle, thread spool, heavy-duty needle, sinew spool
+
+The current maintenance list still names leather greaves and does not name steel greaves, the rain cloak, or the saddlebags.
+AI Mode reply for How do I repair steel greaves, a rain cloak, leather saddlebags, a pack saddle, and a cracked ocarina in Discworld MUD? Barleyfold currently keeps these items: worn: sturdy black grflx leather gloves, jagged grflx leather bevor, crested steel helm, durable loose-fitting brown linen cloak, dark grflx hide boots under: steel greaves, gleaming grflx leather leggings, mail hauberk, steel breastplate, soft grflx leather shirt, brown leather shoulder pouch, light brown waterskin, large backpack, sabre scabbard, belt loop, black silk backpack in black silk backpack: gold rings, topaz earring, cracked ocarina, sturdy brown rain cloak sheathed: cavalry sabre, Klatchian steel club horse: brown leather saddlebags currently in good condition, pack saddle, huge brown towel, grooming kit, burlap sacks pouch tools: silver needle, thread spool, heavy-duty needle, sinew spool The current maintenance list still names leather greaves and does not name steel greaves, the rain cloak, or the saddlebags.
+In Discworld MUD, items are repaired according to their material, using specific commands, locations, or tools. Also, note that the cracked ocarina is named that way by default—the crack is part of its standard item description rather than actual damage. 
+1. Steel Greaves (Metal)
+Take off the greaves. You cannot repair armour while wearing it (remove steel greaves).
+Go to a smithy. Travel to any smithy with a forge (such as on Cable Street, Easy Street, or Elm Street in Ankh-Morpork).
+Check the repair cost. Run fix cost steel greaves to verify they are damaged enough to repair.
+Repair the item. Run fix steel greaves using 35 crafts GP, some local currency, and your crafts.smithing.* skill. 
+2. Sturdy Brown Rain Cloak (Cloth / Oilskin)
+Take the cloak out of your backpack. Items generally need to be in your main inventory rather than inside a container (get rain cloak from black silk backpack).
+Use your pouch sewing tools. Since you already carry a silver needle and thread spool, hold the needle and use the sew command (e.g.,
+How do I repair steel greaves, a rain cloak, leather saddlebags, a pack saddle, and a cracked ocarina in Discworld MUD?
+
+Barleyfold currently keeps these items:
+worn: sturdy black grflx leather gloves, jagged grflx leather bevor, crested steel helm, durable loose-fitting brown linen cloak, dark grflx hide boots
+under: steel greaves, gleaming grflx leather leggings, mail hauberk, steel breastplate, soft grflx leather shirt, brown leather shoulder pouch, light brown waterskin, large backpack, sabre scabbard, belt loop, black silk backpack
+in black silk backpack: gold rings, topaz earring, cracked ocarina, sturdy brown rain cloak
+sheathed: cavalry sabre, Klatchian steel club
+horse: brown leather saddlebags currently in good condition, pack saddle, huge brown towel, grooming kit, burlap sacks
+pouch tools: silver needle, thread spool, heavy-duty needle, sinew spool
+
+The current maintenance list still names leather greaves and does not name steel greaves, the rain cloak, or the saddlebags.
+AI Mode reply for How do I repair steel greaves, a rain cloak, leather saddlebags, a pack saddle, and a cracked ocarina in Discworld MUD? Barleyfold currently keeps these items: worn: sturdy black grflx leather gloves, jagged grflx leather bevor, crested steel helm, durable loose-fitting brown linen cloak, dark grflx hide boots under: steel greaves, gleaming grflx leather leggings, mail hauberk, steel breastplate, soft grflx leather shirt, brown leather shoulder pouch, light brown waterskin, large backpack, sabre scabbard, belt loop, black silk backpack in black silk backpack: gold rings, topaz earring, cracked ocarina, sturdy brown rain cloak sheathed: cavalry sabre, Klatchian steel club horse: brown leather saddlebags currently in good condition, pack saddle, huge brown towel, grooming kit, burlap sacks pouch tools: silver needle, thread spool, heavy-duty needle, sinew spool The current maintenance list still names leather greaves and does not name steel greaves, the rain cloak, or the saddlebags.
+In Discworld MUD, item maintenance depends on the underlying material of each object (checked with appraise <item>), and each of Barleyfold's five items uses a different repair method:
+1. Steel Greaves (Metal Armour)
+Because your old maintenance list tracked leather greaves, you cannot sew or leatherwork these. Metal armour must be repaired in a smithy.⁠
+Discworld Mud
+Preparation: Remove the greaves (remove steel greaves) and carry them in your inventory.
+Location: Go to any smithy (such as Cable Street, Easy Street, or Elm Street in Ankh-Morpork) or a Thieves' Guild launder room.
+Command: Type fix steel greaves (or fix cost steel greaves first to check the fee). This requires 10 levels in crafts.smithing, costs about 35 craft GP per attempt, and charges a small local currency fee. 
+2. Sturdy Brown Rain Cloak (Cloth / Oilskin Clothing)
+Unlike your grflx leather gear, the rain cloak is treated as non-leather clothing (though you can run appraise rain cloak to confirm if it is cloth or leather).
+DIY Sewing (You already have the tools): Pull the cloak out of your black silk backpack (get rain cloak from black silk backpack), hold your silver needle, thread it from the thread spool (thread silver needle from thread spool), and run sew rain cloak with silver needle (uses crafts.materials.needlework and 25 craft GP). (Note: If appraise shows it is made of leather, use the heavy-duty needle and sinew spool instead).
+Free Faith Option: Place the cloak on Gapp's low altar on the Street of Small Gods in Ankh-Morpork (put rain cloak on altar). This restores clothing condition for free using faith GP.
+NPC Mending: Ask an NPC mender such as Old Gammer Crowface in Blackglass, Quig-leh-vihk in Djelibeybi, or Sty Chin Chyne in Bes Pelargic to mend it for a small fee. 
+3. Brown Leather Saddlebags (Leather)
+Your saddlebags are currently in good condition, so they do not need immediate work, though they should be added to your maintenance routine. You must retrieve them from your horse (retrieve saddlebags from <horse>) before repairing them. 
+Tannery Method (Best for heavier wear): Take them to a tannery or Thieves' Guild launder room and type leatherwork saddlebags (costs ~35 craft GP and a small fee; requires crafts.materials at level 10+).
+DIY Sewing Method (Light wear): Hold your heavy-duty needle, thread it from your sinew spool (thread heavy-duty needle from sinew spool), and type sew saddlebags with heavy-duty needle. (Note: Make sure your spool is the standard spool of sinew from Nicolette Leveaux rather than the buggy spool of strong sinew thread, which fails to sew). 
+4. Pack Saddle (Wood & Leather Straps)
+Although a pack saddle has leather straps, Discworld MUD classifies it primarily as a wooden frame. 
+Preparation: Unload and remove the pack saddle from your horse (retrieve pack saddle from <horse>).
+Location: Take it to a woodworking shop (such as Tony Dorf's in Ankh-Morpork or the Woodcutters' Guild in Bois) or a Thieves' Guild launder room.
+Command: Type repair pack saddle (or repair cost pack saddle). This uses crafts.carpentry (level 10+ required), costs 35 craft GP, and charges a small fee. 
+5. Cracked Ocarina (Ceramic — Cannot Be Repaired)
+"Cracked" is the permanent base name of this item, not a condition state. It is a ceramic wind instrument (a quest/special item that summons a mount when played), and there is no smithing, carpentry, sewing, or NPC command to fix cracked ceramic instruments. 
+Summary Checklist for Barleyfold
+Item	Material	Command	Where / Tools Needed
+Steel greaves	Steel	fix	Smithy or Launder room
+Rain cloak	Cloth	sew / put	Silver needle + thread spool (or Gapp's altar)
+Leather saddlebags	Leather	leatherwork / sew	Tannery (or heavy-duty needle + sinew spool)
+Pack saddle	Wood	repair	Woodworking shop or Launder room
+Cracked ocarina	Ceramic	None	Permanent name; cannot be repaired
+Would you like to share:
+Your current city or location (e.g., Ankh-Morpork, Bes Pelargic, Djelibeybi)
+Whether Barleyfold has crafts skills trained or relies on NPCs/Thieves' Guild launder rooms
+I can give you exact directions to the nearest repair rooms or update your maintenance checklist.
+AI responses may include mistakes. Learn more
++10
+Discworld MUD Wiki
+Repair - Discworld MUD Wiki
+17 Aug 2026 — Command details. The repair command requires 10 levels of crafts.carpentry to learn, and is usually taught by other players. It ca...
+Discworld MUD Wiki
+Sew - Discworld MUD Wiki
+17 Aug 2026 — Each sewing attempt costs 25 craft GP and requires a thread. The thread is consumed on either success or failure. Now you don't ha...
+Discworld Mud
+Discworld MUD
+If you are competent enough in smithing you can make use of the facilities in this room to repair your weapons, armours and other ...
+Show all
+Skip to previous prompt
+AI Mode response is ready

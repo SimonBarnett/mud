@@ -1,0 +1,204 @@
+{
+  "items": [
+    "sack of hay"
+  ],
+  "city": "Ankh-Morpork",
+  "start": "5d9424fdf6460e22b40dc8effd4840d03abc9599",
+  "shops": [
+    {
+      "room_id": "f72aef39ee3c0c41b5becd07cd0e22ef27d7c00d",
+      "name": "stables",
+      "kind": "npc"
+    },
+    {
+      "room_id": "d4fc5cb1b2639bc3205b3e5329d92c5a68d24dcd",
+      "name": "horse stall",
+      "kind": "npc"
+    },
+    {
+      "room_id": "34ee866fa8613beaf8121d2b7f5d54ccb9ec47ae",
+      "name": "stall",
+      "kind": "npc"
+    },
+    {
+      "room_id": "bb67d6d34d73cd58b0675335e48fbc2b23be4a85",
+      "name": "back room of the shop",
+      "kind": "npc"
+    },
+    {
+      "room_id": "e022fca0f33e416d597fd8cf7cfff4e74b4050f1",
+      "name": "smithy",
+      "kind": "npc"
+    },
+    {
+      "room_id": "9b6d71905d26207047fa50d60353dbbb24210cb1",
+      "name": "Shonky Shop",
+      "kind": "npc"
+    },
+    {
+      "room_id": "2ea08e6d7aa5d6c6afca275ddaa1ae45ad9121d4",
+      "name": "second hand weapons shop",
+      "kind": "npc"
+    },
+    {
+      "room_id": "e932fb2c675d244559a737bdc1745378b8bea729",
+      "name": "[player shop]",
+      "kind": "player"
+    },
+    {
+      "room_id": "57981abe779a28f1e8b003732eb35430854670e4",
+      "name": "[player shop]",
+      "kind": "player"
+    },
+    {
+      "room_id": "a5846b0acd26afec87c2dc20daa7ccadecc94cff",
+      "name": "Job Market centre",
+      "kind": "npc"
+    },
+    {
+      "room_id": "f32f1edac88adfd1a0ff65c4a4450d8b82849f44",
+      "name": "Job Market's Cafe Lounge",
+      "kind": "npc"
+    },
+    {
+      "room_id": "26a79fa779221c335e38e4f90bf297f1527b9bb3",
+      "name": "Jorodin's small and rather friendly-looking shop",
+      "kind": "npc"
+    },
+    {
+      "room_id": "1d9b770ce1ceaa4b73efb68713947486171ee3d0",
+      "name": "[player shop]",
+      "kind": "player"
+    },
+    {
+      "room_id": "28f0e3db1fc3f170ea444fb13b034663a6a3578b",
+      "name": "Engraving Shop",
+      "kind": "npc"
+    },
+    {
+      "room_id": "b8dd66acb1884fe07b7414ad3a2e29aabddd7f3c",
+      "name": "flooring shop",
+      "kind": "npc"
+    },
+    {
+      "room_id": "7ee0b29ed3f90ec0dba692d18b02a69341510c54",
+      "name": "Embroidery Shop",
+      "kind": "npc"
+    },
+    {
+      "room_id": "6159fbd9e5f18945824a54fbd11d5d1239818c19",
+      "name": "Palace Guard smithy",
+      "kind": "npc"
+    },
+    {
+      "room_id": "50193d819d63ff2a6060b8b55659760683cc930b",
+      "name": "[player shop]",
+      "kind": "player"
+    },
+    {
+      "room_id": "5a8f4c2b8e51434372f8fb681c0a200673f8b983",
+      "name": "stall",
+      "kind": "npc"
+    },
+    {
+      "room_id": "b85fd0acbc6f39f1a94c5d066b5704dbfd0e2fa4",
+      "name": "Tarnach Fendertwin's Quality Consumables (Ankh-Morpork)",
+      "kind": "npc"
+    },
+    {
+      "room_id": "53ad9ac8b582dbb423a955a7dd395ce111636388",
+      "name": "[player shop]",
+      "kind": "player"
+    },
+    {
+      "room_id": "de58e8bd3157654fdbc22b37e44c5c8c88b82506",
+      "name": "Filigree Street General Store",
+      "kind": "npc"
+    },
+    {
+      "room_id": "d52ec6afe68916e46ae5ec40fa7a97e5198931f2",
+      "name": "Assassins' Embroidery Shoppe",
+      "kind": "npc"
+    },
+    {
+      "room_id": "4ca3eace56fabd9b7e389e1e06cf456d4bbc47a7",
+      "name": "Plumbers' Guild shop",
+      "kind": "npc"
+    },
+    {
+      "room_id": "2acb72bf9c57f9fc413fdf284b8c7b3d3c7af9b8",
+      "name": "[player shop]",
+      "kind": "player"
+    },
+    {
+      "room_id": "0f86278e418b8475036ed189582f8a2f77585f6f",
+      "name": "temple shop",
+      "kind": "npc"
+    },
+    {
+      "room_id": "aa771f716e0adf0125bea44c03ee175ebb7e7d7f",
+      "name": "[player shop]",
+      "kind": "player"
+    },
+    {
+      "room_id": "d864bb147ebbe312510642504ae99d37d7972e06",
+      "name": "[player shop]",
+      "kind": "player"
+    },
+    {
+      "room_id": "528b8255c811cb593ab80cf037d1b69ab5ae4b76",
+      "name": "job shop",
+      "kind": "npc"
+    },
+    {
+      "room_id": "2686328aa9565c6118e159487bf1379435841838",
+      "name": "armoury",
+      "kind": "npc"
+    },
+    {
+      "room_id": "506cf7c5be93e3189f3b1c96b45c308a358548d3",
+      "name": "old armoury",
+      "kind": "npc"
+    },
+    {
+      "room_id": "7e10a3a8f12eb899235bd16c360e514501675a20",
+      "name": "watch house armoury",
+      "kind": "npc"
+    },
+    {
+      "room_id": "271ca7f16fc1e8eabcb1855adce972e291671c76",
+      "name": "draughty stable",
+      "kind": "npc"
+    },
+    {
+      "room_id": "64cf3a63acc600a922c3978a40217e495a10df2a",
+      "name": "Radua Monev's Picture Shop",
+      "kind": "npc"
+    },
+    {
+      "room_id": "200698a4efab7e9d28838c0045b9b76e2f9a44b8",
+      "name": "[player shop]",
+      "kind": "player"
+    },
+    {
+      "room_id": "97e939fcfe5886747ab6c96cbc7e4b7f39406bfd",
+      "name": "Baguette's Shop",
+      "kind": "npc"
+    },
+    {
+      "room_id": "305627fd4ae44deb99a08820224b4a7acc719b8b",
+      "name": "Weapon Masters' Court smithy",
+      "kind": "npc"
+    },
+    {
+      "room_id": "ec13e2aac3a7629bef2a22ca757e3f8f81ab6140",
+      "name": "business card printer's shop",
+      "kind": "npc"
+    },
+    {
+      "room_id": "1389cfbf61f10e196a5218ed856b554032de4257",
+      "name": "rickety old stable",
+      "kind": "npc"
+    }
+  ]
+}

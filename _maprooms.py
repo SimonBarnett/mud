@@ -1,27 +1,20 @@
-"""Match the live Vagabond room and time a spectator event."""
-import time
+import sqlite3
 from pathlib import Path
 
 import quow_map
 
-quow_map.load()
-print("ZEPHIRE 1096 956")
-for room_id, room in quow_map._rooms.items():
-    if room["map_id"] == 1 and room["x"] == 1096 and room["y"] == 956:
-        print(room["name"], sorted(quow_map._exits.get(room_id, {})))
-print("VAGABOND four exits")
-for room_id, room in quow_map._rooms.items():
-    if room["map_id"] != 1:
-        continue
-    name = room["name"] or ""
-    if "Vagabond" not in name:
-        continue
-    exits = sorted(quow_map._exits.get(room_id, {}))
-    if set(exits) >= {"n", "e", "w", "sw"} or "bad place" in name.lower():
-        print(room["x"], room["y"], name, exits)
+quow_map.load() if hasattr(quow_map, "load") else None
+# rooms dict
+rooms = getattr(quow_map, "_rooms", {})
+print("rooms", len(rooms))
+for room_id, room in rooms.items():
+    if room.get("map_id") == 10 and abs(int(room.get("x", -999)) - 916) <= 2 and abs(int(room.get("y", -999)) - 78) <= 2:
+        print("temples", room_id, room)
+    if room.get("map_id") != 10 and abs(int(room.get("x", -999)) - 886) <= 2 and abs(int(room.get("y", -999)) - 928) <= 2:
+        print("city", room_id, room.get("map_id"), room.get("x"), room.get("y"), room.get("short"), room.get("kind"))
 
-t0 = time.perf_counter()
-import urllib.request
-# raw events timing is done by the caller separately
-print("IMPORT", round(time.perf_counter() - t0, 3))
-print("LOG", Path(r"C:\mud\morpork.log").read_text(encoding="utf-8", errors="replace").splitlines()[-2:])
+# also search short names
+for room_id, room in rooms.items():
+    short = (room.get("short") or "").lower()
+    if "small gods" in short and ("shop" in short or "priest" in short or "ordinary" in short):
+        print("name", room.get("map_id"), room.get("x"), room.get("y"), room.get("short"))

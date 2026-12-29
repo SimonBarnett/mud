@@ -1,0 +1,62 @@
+query: What colours does Discworld MUD use for each consider result, from too weak to bother attacking through utterly insane to attack?
+
+context:
+Live console: easy target, a lot weaker, and weaker are ANSI 32 green. Slightly weaker, about equal, and slightly tougher are ANSI 36 cyan. Tougher, a lot tougher, and pretty nasty are ANSI 31 red. don't-even-think-about-it is bold ANSI 1;31. Need colours for too weak, look down on, and utterly insane.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: What colours does Discworld MUD use for each consider result, from too weak to bother attacking through utterly insane to attack? Live console: easy target, a lot weaker, and weaker are ANSI 32 green. Slightly weaker, about equal, and slightly tougher are ANSI 36 cyan. Tougher, a lot tougher, and pretty nasty are ANSI 31 red. don't-even-think-about-it is bold ANSI 1;31. Need colours for too weak, look down on, and utterly insane.
+What colours does Discworld MUD use for each consider result, from too weak to bother attacking through utterly insane to attack?
+
+Live console: easy target, a lot weaker, and weaker are ANSI 32 green. Slightly weaker, about equal, and slightly tougher are ANSI 36 cyan. Tougher, a lot tougher, and pretty nasty are ANSI 31 red. don't-even-think-about-it is bold ANSI 1;31. Need colours for too weak, look down on, and utterly insane.
+AI Mode reply for What colours does Discworld MUD use for each consider result, from too weak to bother attacking through utterly insane to attack? Live console: easy target, a lot weaker, and weaker are ANSI 32 green. Slightly weaker, about equal, and slightly tougher are ANSI 36 cyan. Tougher, a lot tougher, and pretty nasty are ANSI 31 red. don't-even-think-about-it is bold ANSI 1;31. Need colours for too weak, look down on, and utterly insane.
+Discworld MUD's official help files list the exact order of all 13 consider responses, though they do not document the specific default ANSI colour codes assigned to each individual tier.⁠
+Discworld Mud
+What colours does Discworld MUD use for each consider result, from too weak to bother attacking through utterly insane to attack?
+
+Live console: easy target, a lot weaker, and weaker are ANSI 32 green. Slightly weaker, about equal, and slightly tougher are ANSI 36 cyan. Tougher, a lot tougher, and pretty nasty are ANSI 31 red. don't-even-think-about-it is bold ANSI 1;31. Need colours for too weak, look down on, and utterly insane.
+AI Mode reply for What colours does Discworld MUD use for each consider result, from too weak to bother attacking through utterly insane to attack? Live console: easy target, a lot weaker, and weaker are ANSI 32 green. Slightly weaker, about equal, and slightly tougher are ANSI 36 cyan. Tougher, a lot tougher, and pretty nasty are ANSI 31 red. don't-even-think-about-it is bold ANSI 1;31. Need colours for too weak, look down on, and utterly insane.
+I could not find official documentation or wiki sources confirming the exact default ANSI colour codes for "too weak to bother attacking", "someone you look down on", and "utterly insane to attack" in Discworld MUD. 
+Confirmed Consider Messages
+The Discworld MUD Wiki lists all 13 consider difficulty tiers in order, though it does not specify their ANSI colour codes: 
+Tier	Consider Message	User-Observed ANSI
+Easiest	<target> is too weak to bother attacking	Unconfirmed
+2	<target> is someone you look down on	Unconfirmed
+3	<target> would be an easy target	32 (Green)
+4	<target> is a lot weaker than you are	32 (Green)
+5	<target> is weaker than you are	32 (Green)
+6	<target> is slightly weaker than you are	36 (Cyan)
+Equal	<target> is about equal with you	36 (Cyan)
+8	<target> is slightly tougher than you are	36 (Cyan)
+9	<target> is tougher than you	31 (Red)
+10	<target> is a lot tougher than you	31 (Red)
+11	<target> looks pretty nasty	31 (Red)
+12	<target> is into the don't think about it region	1;31 (Bold Red)
+Hardest	You would have to be utterly insane to attack <target>	Unconfirmed
+Standard ANSI Palette: Discworld MUD's term ansi mode supports eight basic colours (Black, Red, Green, Icterine/Yellow, Blue, Magenta, Cyan, White) and their bold variants.
+In-Game Check: Because consider output colours can be customized or verified directly on your character, you can check your active mappings in-game by running options colour or colours.⁠
+Discworld Mud
+ 
++2
+If you're building client triggers or highlights (such as in Mudlet, MUSHclient, or Tintin++), let me know which MUD client you use and I can help write the matching patterns for all 13 tiers.
+AI responses may include mistakes. Learn more
++2
+discworld.atuin.net
+Ten Commandments Of Descriptions - Discworld Mud
+Better. Welcome To Bing's Bank! We Give You More Bang For Your Buck! Apply For An Account Today! We charge a low, low 10% on all d...
+Discworld MUD Wiki
+Consider - Discworld MUD Wiki
+14 Jan 2024 — The consider command attempts to measure your combat ability against that of a potential foe. As players get stronger, the command...
+Discworld Mud
+Discworld MUD - /doc/helpdir/colours
+Modifiers and colours can be combined, most clients allow the use of background colours. These can be addressed as b_red, b_magent...
+Show all
+Skip to previous prompt
+AI Mode response is ready

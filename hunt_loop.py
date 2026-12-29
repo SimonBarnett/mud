@@ -1,4 +1,5 @@
 """Fixed-route hunt. One command at a time via cmds.txt. No model calls."""
+import json
 import re
 import sys
 import threading
@@ -76,7 +77,7 @@ def hard_name(name: str) -> bool:
 KEEP = (
     "short sword", "knobbly mace", "metal helm", "suede", "dark cloak", "sabre",
     "wooden bracelet", "scabbard", "backpack", "hauberk", "torch",
-    "creator collector", "slip of paper", "turquoise",
+    "creator collector", "slip of paper", "turquoise", "ocarina",
 )
 SELL_KIND = (
     "shirt", "skirt", "trouser", "dress", "gown", "tunic", "boot", "shoe",
@@ -147,9 +148,16 @@ def pager_open(text: str) -> bool:
     return not re.search(r"(?m)^>", text[at:])
 
 
+def send_stopped() -> bool:
+    """True while the emergency stop is holding every sender."""
+    return (ROOT / "send.stop").exists()
+
+
 def dismiss_pager() -> None:
     """Advance a pager that stayed open after the session's short command read."""
     for _ in range(6):
+        if send_stopped():
+            return
         if not pager_open(plain(console_tail())):
             return
         with CMDS.open("a", encoding="utf-8", newline="\n") as handle:
@@ -165,8 +173,47 @@ def is_room_look(cmd: str) -> bool:
     return cmd.strip().lower() in ("look", "l")
 
 
+STASH_TIRED = "don't feel up to stashing anything"
+STASH_TRIES = 2
+
+
+def stash_tired(text: str) -> bool:
+    """True when the horse refused a stash because the attempt is not ready yet."""
+    return STASH_TIRED in plain(text or "").lower()
+
+
+def stash_retry_command(cmd: str, reply: str) -> str:
+    """Command to repeat after a saddlebags stash refusal."""
+    if not stash_tired(reply):
+        return ""
+    low = (cmd or "").strip().lower()
+    if low.startswith("stash ") or low.startswith("sta "):
+        return cmd.strip()
+    if low in ("loot", "shloot") or low.startswith("loot ") or "sta coins" in low:
+        return "sta coins"
+    return ""
+
+
 def send(cmd: str, timeout: float = 40) -> str:
+    """Append one command. A tired stash waits 10 seconds and retries."""
+    chunk = _send_once(cmd, timeout)
+    retry = stash_retry_command(cmd, chunk)
+    latest = chunk
+    tries = 0
+    while retry and stash_tired(latest) and tries < STASH_TRIES:
+        tries += 1
+        status("stash wait")
+        time.sleep(3)
+        latest = _send_once(retry, max(timeout, 20))
+        chunk = (chunk or "") + "\n" + (latest or "")
+    return chunk
+
+
+def _send_once(cmd: str, timeout: float = 40) -> str:
     """Append one command. A queued prompt is not the result."""
+    if send_stopped():
+        status("send stopped")
+        raise SystemExit(0)
     if is_room_look(cmd) and still_fighting(plain(console_tail())):
         status("skip look during combat")
         return console()[max(0, len(console()) - 4000) :]
@@ -201,6 +248,11 @@ def send(cmd: str, timeout: float = 40) -> str:
         if cmd in DIRS and arrived < 0 and "can't" not in low and "cannot" not in low and "what?" not in low and "doesn't work" not in low and "try something else" not in low:
             time.sleep(0.3)
             continue
+        # Inventory queued behind loot can show a prompt before the carrying line.
+        if cmd in ("inv", "i"):
+            if "you are" not in low:
+                time.sleep(0.2)
+                continue
         # A look queued behind loot prints a prompt before the room text.
         if cmd == "look":
             if arrived >= 0 and arrived > queued:
@@ -209,6 +261,21 @@ def send(cmd: str, timeout: float = 40) -> str:
                 return console()[mark:]
             time.sleep(0.3)
             continue
+        # clubiai queues the warcry and iai. The first prompt is not the fight.
+        if cmd.lower().startswith("clubiai "):
+            low_after = after.lower()
+            failed = (
+                "syntax" in low_after
+                or "what?" in low_after
+                or "cannot find any living" in low_after
+                or "can't muster the energy" in low_after
+                or "cannot muster the energy" in low_after
+                or "you cannot attack" in low_after
+                or 'cannot find "sabre"' in low_after
+            )
+            if not failed and not iai_started(after) and not fight_won(after):
+                time.sleep(0.2)
+                continue
         # Shoe chatter keeps printing after the prompt. A prompt already seen is enough.
         if not re.search(r"(?m)^>", after):
             time.sleep(0.2)
@@ -230,14 +297,69 @@ def send(cmd: str, timeout: float = 40) -> str:
             if not rest_lines:
                 time.sleep(0.2)
                 continue
-        if cmd in ("loot", "sellloot", "sh", "shloot", "sellbp", "stats") or cmd.startswith("sellbp ") or ";" in cmd:
+        # An alias definition stores semicolon steps. It does not run them.
+        alias_def = cmd.lower().startswith("alias ") or cmd.lower().startswith("unalias ")
+        # dgroom and vittle expand into queued horse-care steps. The first
+        # prompt is not the end of that alias.
+        horse_alias = cmd.lower() == "dgroom" or cmd.lower().startswith("vittle")
+        sharpen_alias = cmd.lower() == "sharpen"
+        if not alias_def and (cmd in ("loot", "sellloot", "sh", "shloot", "sellbp", "stats") or cmd.startswith("sellbp ") or ";" in cmd or horse_alias or sharpen_alias):
             if fight_bail_now():
                 status(f"bail during {cmd}")
                 return console()[mark:]
-            before = len(console())
-            time.sleep(2.5)
-            if len(console()) != before:
-                continue
+            # Discworld prints the queued steps, then a prompt, then runs the
+            # rest. That first prompt is not the end of dgroom or sharpen.
+            if horse_alias or sharpen_alias:
+                recent = low[-500:]
+                queued_left = recent.rfind("queued command") > recent.rfind(">")
+                if cmd.lower() == "dgroom":
+                    # Hay or oats stash the sacks before grooming starts.
+                    # A groom run is finished only when the towel goes back.
+                    grooming = (
+                        "grooming kit" in low
+                        or "huge brown towel" in low
+                        or "curry comb" in low
+                        or "dandy brush" in low
+                        or "preparing to groom" in low
+                    )
+                    if grooming:
+                        finished = (
+                            "you stash the huge brown towel" in low
+                            and not queued_left
+                        )
+                    else:
+                        finished = (
+                            "you stash" in low
+                            and "sacks" in low
+                            and not queued_left
+                        )
+                elif sharpen_alias:
+                    # Hone prints before the alias puts the oilstone back.
+                    # Returning on the hone line leaves the next command queued.
+                    finished = (
+                        "you put the oil can" in low
+                        or "you put the oilstone" in low
+                    ) and not queued_left
+                    if not finished and not queued_left and (
+                        "cannot find" in low or "can't find" in low or "no match" in low
+                    ):
+                        finished = True
+                else:
+                    finished = (
+                        "you stash" in low and "sacks" in low and not queued_left
+                    )
+                if not finished:
+                    time.sleep(0.3)
+                    continue
+            else:
+                # Horse and street chatter keep the console growing. A finished
+                # alias has no queued step left, so silence is not required.
+                recent = low[-800:]
+                queued_at = recent.rfind("queued command")
+                prompt_at = recent.rfind(">")
+                if queued_at > prompt_at:
+                    time.sleep(0.3)
+                    continue
         elif cmd.startswith("consider "):
             if not any(
                 word in low
@@ -290,7 +412,7 @@ def close_fight() -> None:
 def combat_after_kill(text: str) -> bool:
     """True when combat lines continue after the latest kill."""
     low = plain(text).lower()
-    kill_at = low.rfind("you kill")
+    kill_at = max(low.rfind("you kill"), low.rfind("deals the death blow"))
     if kill_at < 0:
         return False
     after = low[kill_at:]
@@ -309,10 +431,13 @@ def combat_after_kill(text: str) -> bool:
 def remaining_foe(text: str, fallback: str) -> str:
     """Last opponent still hitting after a kill, or the original target."""
     low = plain(text).lower()
-    kill_at = low.rfind("you kill")
+    kill_at = max(low.rfind("you kill"), low.rfind("deals the death blow"))
     tail = low[kill_at:] if kill_at >= 0 else low[-2000:]
     killed = ""
-    dead = re.search(r"you kill (?:the |a |an )?([a-z][a-z0-9' \-]{1,40})", tail)
+    dead = re.search(
+        r"(?:you kill|deals the death blow to) (?:the |a |an )?([a-z][a-z0-9' \-]{1,40})",
+        tail,
+    )
     if dead:
         killed = dead.group(1).strip().split()[-1]
     hits = re.findall(
@@ -352,6 +477,7 @@ def still_fighting(text: str) -> bool:
             return False
     kill_at = max(
         low.rfind("you kill"),
+        low.rfind("deals the death blow"),
         low.rfind("you stop hunting"),
         low.rfind("your feet run away"),
         low.rfind("cannot find any living"),
@@ -412,7 +538,11 @@ def still_fighting(text: str) -> bool:
 
     if quiet > busy:
         after = low[quiet:]
-        ended = max(low.rfind("you kill"), low.rfind("you are not fighting"))
+        ended = max(
+            low.rfind("you kill"),
+            low.rfind("deals the death blow"),
+            low.rfind("you are not fighting"),
+        )
         return combat_bits(after) and ended < quiet
     if moved > busy:
         after = low[moved:]
@@ -632,10 +762,16 @@ def shake_follower(chunk: str) -> None:
     send(nxt[0])
 
 
+def fight_won(text: str) -> bool:
+    """True when this fight ended in a kill, including a horse death blow."""
+    low = plain(text).lower()
+    return "you kill" in low or "deals the death blow" in low
+
+
 def target_lost(chunk: str, idword: str) -> bool:
     """True when the fight target has left and combat has stopped."""
     low = chunk.lower()
-    if "you kill" in low:
+    if fight_won(chunk):
         return False
     lost_at = max(
         low.rfind("someone leaves"),
@@ -705,7 +841,7 @@ def wait_kill(idword: str, started: str) -> str:
         if below_70(pair):
             status(f"hp under 70 {pair[0]}/{pair[1]}")
             return "BAIL"
-        if "you kill" in low:
+        if fight_won(chunk):
             time.sleep(1.6)
             text = console()
             chunk = text[mark:]
@@ -717,7 +853,7 @@ def wait_kill(idword: str, started: str) -> str:
                 continue
             status(f"killed {idword}")
             return chunk
-        if "you are not fighting" in low and "you kill" not in low:
+        if "you are not fighting" in low and not fight_won(chunk):
             # The target left or the fight never started. An old Hp line must
             # not keep the hunt standing here.
             status(f"fight ended {idword}")
@@ -740,7 +876,7 @@ def wait_kill(idword: str, started: str) -> str:
         text = console()
         chunk = text[mark:]
         low = chunk.lower()
-        if "you kill" in low:
+        if fight_won(chunk):
             if still_fighting(chunk) or combat_after_kill(chunk):
                 idword = next_fight_target(chunk, idword)
                 _fight_pulled = idword
@@ -1013,28 +1149,107 @@ def try_special(idword: str, low: str = "") -> None:
         status("drop " + template.split()[0])
 
 
-def consider_ok(text: str) -> bool:
-    """Attack weaker and easy targets. Leave equal, tougher, and deadly."""
+TARGETS_PATH = ROOT / "targets.json"
+
+# Display order is easiest to hardest. Match longer phrases before shorter ones.
+CONSIDER_MATCH = (
+    ("utterly_insane", ("utterly insane",)),
+    ("dont_think", ("don't-even-think-about-it", "don't even think", "don't think about it")),
+    ("pretty_nasty", ("pretty nasty",)),
+    ("lot_tougher", ("a lot tougher",)),
+    ("slightly_tougher", ("slightly tougher",)),
+    ("tougher", ("tougher than you",)),
+    ("equal", ("about equal", "equal with you")),
+    ("slightly_weaker", ("slightly weaker",)),
+    ("lot_weaker", ("a lot weaker",)),
+    ("weaker", ("weaker than you",)),
+    ("easy", ("easy target",)),
+    ("look_down", ("look down on",)),
+    ("too_weak", ("too weak to bother",)),
+)
+
+CONSIDER_DEFAULTS = {
+    "too_weak": False,
+    "look_down": False,
+    "easy": True,
+    "lot_weaker": True,
+    "weaker": True,
+    "slightly_weaker": True,
+    "equal": False,
+    "slightly_tougher": False,
+    "tougher": False,
+    "lot_tougher": False,
+    "pretty_nasty": False,
+    "dont_think": False,
+    "utterly_insane": False,
+}
+
+
+def consider_key(text: str) -> str:
+    """Consider-result key for a consider reply, or empty when none match."""
     low = plain(text).lower()
-    if any(
-        bad in low
-        for bad in (
-            "deadly",
-            "stronger",
-            "tougher",
-            "equal",
-            "pretty nasty",
-            "don't even think",
-            "don't-even-think",
-        )
-    ):
+    for key, markers in CONSIDER_MATCH:
+        if any(marker in low for marker in markers):
+            return key
+    return ""
+
+
+def target_ticks() -> dict[str, bool]:
+    """Ticked consider results. Missing file or key keeps the default."""
+    ticks = dict(CONSIDER_DEFAULTS)
+    try:
+        raw = TARGETS_PATH.read_text(encoding="utf-8")
+    except OSError:
+        return ticks
+    try:
+        import json
+
+        data = json.loads(raw)
+    except ValueError:
+        return ticks
+    if not isinstance(data, dict):
+        return ticks
+    for key in CONSIDER_DEFAULTS:
+        if key in data:
+            ticks[key] = bool(data[key])
+    return ticks
+
+
+def warcry_text() -> str:
+    """Warcry shout from the Targets tab. Semicolons would break the clubiai alias."""
+    text = "choo looking at?"
+    try:
+        import json
+
+        data = json.loads(TARGETS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return text
+    if isinstance(data, dict):
+        saved = str(data.get("warcry") or "").replace(";", " ").replace('"', "").strip()
+        if saved:
+            return saved
+    return text
+
+
+def apply_warcry() -> None:
+    """Set the cry alias to the Targets warcry. Leave clubiai unchanged."""
+    send("alias cry warcry " + warcry_text())
+
+
+def consider_ok(text: str) -> bool:
+    """Attack only consider results ticked on the Targets tab."""
+    key = consider_key(text)
+    if not key:
         return False
-    return "weaker" in low or "easy" in low
+    return target_ticks().get(key, False)
 
 
 def plain(text: str) -> str:
     # Some room lines end a colour with a broken tail such as ESC[39;49m0m.
-    return re.sub(r"\x1b\[[0-9;]*m(?:\d+m)?", "", text)
+    text = re.sub(r"\x1b\[[0-9;]*m(?:\d+m)?", "", text)
+    # A wrapped exit line can lose the escape and leave 39;49m in front of
+    # the next direction. The leftover m hides east from a word match.
+    return re.sub(r"(?<![\d;])\d{1,3}(?:;\d{1,3})+m", "", text)
 
 
 def after_exits(room: str) -> str:
@@ -1503,6 +1718,46 @@ def is_junk(name: str) -> bool:
     return any(word in low for word in trash)
 
 
+_TRASH_KEYS: set[str] | None = None
+_TRASH_LISTS: list[tuple[str, list[str]]] | None = None
+_TRASH_MAX: dict | None = None
+TRASH_MAX_PATH = ROOT / "trashloot-max.json"
+
+
+def trash_nicknames() -> list[str]:
+    """trashloot and the overflow nicknames up to the recorded current number.
+
+    Loot uses the saved number only. It does not read the nickname expansions.
+    """
+    last = _TRASH_DROP_LAST
+    if last < 2:
+        try:
+            saved = json.loads(TRASH_MAX_PATH.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            saved = {}
+        last = trash_nick_number(str(saved.get("nick") or "trashloot2"))
+    return ["trashloot"] + [f"trashloot{n}" for n in range(2, last + 1)]
+
+
+def is_trashloot_name(name: str) -> bool:
+    """True when the carried name is on the recorded trashloot names.
+
+    Loot does not query nickname expansions. The recorded list is updated
+    only when a general store refuses an item.
+    """
+    key = loot_key(name)
+    if not key:
+        return False
+    try:
+        saved = json.loads(TRASH_MAX_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        saved = {}
+    names = [loot_key(str(item)) for item in (saved.get("names") or [])]
+    if key in names:
+        return True
+    return any(part and part in key for part in names if part)
+
+
 def item_cmd_name(name: str) -> str:
     """'worn' is a MUD keyword. Use 'cotton trousers', not 'worn cotton trousers'."""
     return re.sub(r"^worn\s+", "", name, flags=re.I)
@@ -1528,12 +1783,14 @@ def pack(name: str) -> None:
     if gold_thing_name(name):
         stow_gold_things()
         return
-    send(f"put {label} in backpack")
+    send(f"put {label} in bp")
 
 
 def loot_blocked() -> bool:
     """Loot and sales wait until combat is over."""
-    text = console()
+    # The full console is tens of megabytes. Lowercasing it made a sale sit
+    # idle before the first inventory command.
+    text = console_tail()
     if fight_bail_now():
         status("bail, not handling loot")
         return True
@@ -2009,7 +2266,7 @@ def loot_precious(room: str) -> None:
             if gold_thing_name(label):
                 stow_gold_things()
             else:
-                send(f"put {label} in backpack")
+                send(f"put {label} in bp")
             if "you drop" in console()[before:].lower():
                 dropped = True
             status(f"loot {label}")
@@ -2080,10 +2337,21 @@ def _pack_carried_now() -> None:
         if gold_thing_name(name):
             stow_gold_things()
             continue
-        send(f"put {label} in backpack")
+        send(f"put {label} in bp")
     stow_gold_things()
     if dropped:
         bury_dropped()
+
+
+def opener_reply() -> str:
+    """Text after the latest clubiai echo. Older failures stay out of this slice."""
+    text = console_tail()
+    at = text.lower().rfind(">> 'clubiai ")
+    if at < 0:
+        at = text.lower().rfind('>> "clubiai ')
+    if at < 0:
+        return ""
+    return text[at:]
 
 
 def iai_started(chunk: str) -> bool:
@@ -2091,7 +2359,7 @@ def iai_started(chunk: str) -> bool:
     low = chunk.lower()
     if "can't muster the energy" in low or "cannot muster the energy" in low:
         return False
-    if "you kill" in low:
+    if "you kill" in low or "deals the death blow" in low:
         return True
     if (
         "you draw the sabre" in low
@@ -2155,21 +2423,39 @@ def score_vitals(text: str) -> tuple[int, int, int, int] | None:
     return int(hit.group(1)), int(hit.group(2)), int(hit.group(3)), int(hit.group(4))
 
 
-def wait_for_gp(minimum: int = 100) -> tuple[int, int, int, int] | None:
-    """Score, and keep scoring every 15 seconds until guild points reach minimum."""
+def latest_gp(text: str) -> int | None:
+    """Guild points from the latest score line or combat Hp line."""
+    low = plain(text).lower()
+    hp_at = low.rfind("gp:")
+    score_at = low.rfind("guild points")
+    if hp_at < 0 and score_at < 0:
+        return None
+    if hp_at > score_at:
+        match = re.search(r"gp:\s*(\d+)\s*\((\d+)\)", low[hp_at:])
+        return int(match.group(1)) if match else None
+    vitals = score_vitals(text)
+    return vitals[2] if vitals else None
+
+
+def wait_for_gp(minimum: int = 80) -> tuple[int, int, int, int] | None:
+    """Use the guild points already printed. Score only when those are short."""
+    known = latest_gp(console_tail())
+    if known is not None and known >= minimum:
+        status(f"gp {known} ready")
+        return None
     while True:
         chunk = send("score")
         vitals = score_vitals(chunk) or score_vitals(console_tail())
         if not vitals:
             status("score missed")
-            time.sleep(15)
+            time.sleep(5)
             continue
         hp, hp_max, gp, gp_max = vitals
         status(f"score hp {hp}/{hp_max} gp {gp}/{gp_max}")
         if gp >= minimum:
             return vitals
-        status(f"gp {gp} under {minimum}, wait 15")
-        time.sleep(15)
+        status(f"gp {gp} under {minimum}, wait 5")
+        time.sleep(5)
 
 
 def start_fight(idword: str, room: str = "") -> str:
@@ -2210,10 +2496,15 @@ def start_fight(idword: str, room: str = "") -> str:
             status("sabre sheathed for iai")
         # Score first so the minimap vitals are current, and hold the attack
         # until fighting guild points are at least 100.
-        wait_for_gp(100)
+        wait_for_gp(80)
         # clubiai runs the draw, warcry, and iai as one alias.
         chunk = send(f"clubiai {idword}")
         status("warcry")
+        # The opener can finish after the first prompt. Judge only this reply,
+        # not the long tail, which still holds older failure lines.
+        live = opener_reply()
+        if live and (iai_started(live) or fight_won(live)):
+            chunk = live
         low = chunk.lower()
         if (
             "syntax" in low
@@ -2229,12 +2520,16 @@ def start_fight(idword: str, room: str = "") -> str:
             send("sheathe sabre")
             status("sabre sheathed for iai")
             continue
-        if iai_started(chunk):
+        if iai_started(chunk) or fight_won(chunk):
             return chunk
         if "you cannot attack" in low:
             status(f"skip {idword}")
             club_sheathe()
             return chunk
+        # Combat may already be underway even when the opener reply returned early.
+        live = opener_reply()
+        if live and (iai_started(live) or fight_won(live)):
+            return live
         # Out of guild points: iai can print without starting the fight.
         status("iai no combat, wait 30")
         time.sleep(30)
@@ -2298,7 +2593,7 @@ def wait_out_of_combat() -> None:
                     draw_club_left()
                 if not sabre_held():
                     send("draw sabre")
-            elif "you kill" in plain(console()[-2500:]).lower():
+            elif fight_won(console()[-2500:]):
                 status("out of combat: kill already printed")
                 return
         time.sleep(0.25)
@@ -2322,16 +2617,137 @@ def sheathe_cutlasses() -> None:
     sheathe_sabres()
 
 
-def drop_held_loot() -> None:
-    """Drop leftover unkept loot only when something is still carried."""
-    listing = send("inv", timeout=20)
-    if not carried_items(listing):
+def inventory_listing() -> str:
+    """Inventory text after the latest inv, waiting until the carrying block arrives."""
+    listing = send("inv", timeout=25)
+    if "you are" in plain(listing).lower():
+        return listing
+    deadline = time.time() + 8
+    while time.time() < deadline:
+        text = console()
+        at = text.rfind(">> 'inv'")
+        fresh = text[at:] if at >= 0 else ""
+        if "you are" in plain(fresh).lower():
+            return fresh
+        time.sleep(0.2)
+    listing = send("inv", timeout=25)
+    return listing
+
+
+def loot_mount_wanted() -> bool:
+    """True when the Loot page Mount box is ticked, so the horse is in use."""
+    try:
+        data = json.loads((ROOT / "reset-steps.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    return bool(isinstance(data, dict) and data.get("sell_mount"))
+
+
+def horse_gear(name: str) -> bool:
+    """Saddlebag kit that must stay on the horse and must not be sold."""
+    low = (name or "").lower()
+    return "sack" in low or "towel" in low or "grooming kit" in low or low.endswith(" kit")
+
+
+def saddlebag_stacks(text: str) -> list[tuple[int, bool, str]]:
+    """Return (count, is_pair, name) from the latest saddlebag listing."""
+    blob = plain(text)
+    low = blob.lower()
+    at = low.rfind("full with:")
+    if at < 0:
+        at = low.rfind("contains:")
+    if at < 0:
+        return []
+    return backpack_stacks(blob[at:])
+
+
+_TRASH_DROP_LAST = 0
+
+
+def remember_trash_drop_last(body: str) -> None:
+    """Remember the highest trashloot number already named by the loot alias."""
+    global _TRASH_DROP_LAST
+    found = [int(num) for num in re.findall(r"trashloot(\d+)", body or "")]
+    if found:
+        _TRASH_DROP_LAST = max(found)
+
+
+def clean_loot_alias() -> None:
+    """Keep take and pack steps. Stash and drop happen after the guild-point check."""
+    body = loot_alias_body()
+    remember_trash_drop_last(body)
+    if not body:
         return
-    send("drop unkept all except worn things&coins&trinkets", timeout=20)
+    kept = []
+    for part in body.split(";"):
+        step = part.strip()
+        low = step.lower()
+        if not step:
+            continue
+        if low.startswith("sta ") or low.startswith("stash ") or low.startswith("drop "):
+            continue
+        kept.append(step)
+    cleaned = ";".join(kept)
+    last = _TRASH_DROP_LAST
+    if last < 2:
+        try:
+            saved = json.loads(TRASH_MAX_PATH.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            saved = {}
+        last = trash_nick_number(str(saved.get("nick") or "trashloot2"))
+    for number in range(2, last + 1):
+        nick = f"trashloot{number}"
+        if nick not in cleaned:
+            marker = "from every corpse"
+            at = cleaned.lower().find(marker)
+            if at >= 0:
+                cleaned = cleaned[:at].rstrip() + "&" + nick + " " + cleaned[at:]
+            pib = "pib unkept all except "
+            pib_at = cleaned.lower().find(pib)
+            if pib_at >= 0 and nick not in cleaned[pib_at:]:
+                cleaned = cleaned.rstrip() + "&" + nick
+    if cleaned and cleaned != body:
+        send("alias loot " + cleaned, timeout=20)
+        status("loot alias waits to stash")
+
+
+def stash_held_loot() -> None:
+    """Move the holding container to the saddlebags. Only when the horse tick is on."""
+    if not loot_mount_wanted():
+        status("skip horse stash, mount not ticked")
+        return
+    # Stash costs guild points. Hold the command until more than 150 remain.
+    wait_for_gp(151)
+    send("sta coins&not wearing&not kept", timeout=30)
+    status("stashed held loot")
+
+
+def drop_held_loot() -> None:
+    """Pack the backpack, stash overflow on the horse, then drop anything still held."""
+    listing = inventory_listing()
+    carried = carried_items(listing)
+    if carried:
+        send("put trinkets in sa", timeout=20)
+        listing = inventory_listing()
+        for name in carried_items(listing):
+            if is_coin(name):
+                continue
+            if is_ocarina(name):
+                stow_ocarina()
+                continue
+            if shop_refused(name):
+                continue
+            label = item_cmd_name(name)
+            send(f"put {label} in bp", timeout=20)
+    stash_held_loot()
+    # After the horse stash, drop anything that did not fit in the backpack
+    # or saddlebags. Kept items and coins stay.
+    send("drop all except kept&coins", timeout=20)
+    status("dropped leftover loot")
 
 
 def finish_loot() -> None:
-    """Pack via the loot alias, drop leftovers only if carrying, then bury once."""
+    """Loot, pack, stash the holding container after guild points recover, drop, then bury."""
     send("loot", timeout=60)
     drop_held_loot()
     send("bury all", timeout=20)
@@ -2386,9 +2802,12 @@ def finish_fight(idword: str, chunk: str):
         or "cannot find any living" in low
         or "can't muster the energy" in low
         or "cannot muster the energy" in low
-        or (not iai_started(chunk) and "you kill" not in low)
+        or (not iai_started(chunk) and not fight_won(chunk))
     ):
-        return None
+        live = opener_reply()
+        if not live or not (iai_started(live) or fight_won(live)):
+            return None
+        chunk = live
     chunk = wait_kill(idword, chunk)
     if chunk == "UNPROVOKED":
         return "unprovoked"
@@ -2413,7 +2832,7 @@ def finish_fight(idword: str, chunk: str):
             return "left"
         if "your feet run away" in chunk.lower():
             return "fled"
-    if "you kill" not in chunk.lower():
+    if not fight_won(chunk):
         sheathe_sabres()
         status(f"fight ended without kill {idword}")
         return "left"
@@ -2430,7 +2849,7 @@ def finish_fight(idword: str, chunk: str):
             if fight_bail_now() and unprovoked_damage(console()[-8000:], idword):
                 return "unprovoked"
             return "bail"
-        if "you kill" not in chunk.lower():
+        if not fight_won(chunk):
             sheathe_sabres()
             status(f"fight ended without kill {idword}")
             return "left"
@@ -2891,7 +3310,14 @@ def nickname_names(nick: str) -> list[str] | None:
         text = text[:prompt].strip()
     if text.endswith("."):
         text = text[:-1].strip()
-    return [part.strip() for part in text.split("&") if part.strip()]
+    names = []
+    for part in text.split("&"):
+        name = part.strip()
+        if ">" in name:
+            name = name.split(">", 1)[0].strip()
+        if name:
+            names.append(name)
+    return names
 
 
 def overflow_trash_nicks() -> list[tuple[str, list[str]]]:
@@ -2910,6 +3336,42 @@ def overflow_trash_nicks() -> list[tuple[str, list[str]]]:
         found.append((nick, names or []))
         n += 1
     return found
+
+
+def _trash_keys(lists: list[tuple[str, list[str]]]) -> set[str]:
+    keys: set[str] = set()
+    for _nick, names in lists:
+        for item in names:
+            key = loot_key(item)
+            if key:
+                keys.add(key)
+    return keys
+
+
+def load_trash_lists(force: bool = False) -> list[tuple[str, list[str]]]:
+    """Read trashloot and the overflow nicknames once, then reuse that list."""
+    global _TRASH_LISTS, _TRASH_KEYS
+    if _TRASH_LISTS is not None and not force:
+        return _TRASH_LISTS
+    lists = [("trashloot", nickname_names("trashloot") or [])]
+    lists.extend(overflow_trash_nicks())
+    _TRASH_LISTS = lists
+    _TRASH_KEYS = _trash_keys(lists)
+    return lists
+
+
+def remember_trash_nick(nick: str, names: list[str]) -> None:
+    """Keep the cached trash lists in step with the nickname just written."""
+    global _TRASH_LISTS, _TRASH_KEYS
+    lists = load_trash_lists()
+    for index, (held, _names) in enumerate(lists):
+        if held == nick:
+            lists[index] = (nick, list(names))
+            break
+    else:
+        lists.append((nick, list(names)))
+    _TRASH_LISTS = lists
+    _TRASH_KEYS = _trash_keys(lists)
 
 
 def loot_alias_body() -> str:
@@ -2945,6 +3407,14 @@ def except_loot_nick(nick: str) -> None:
         head = head.replace("&pennies", f"&{nick}&pennies", 1)
     else:
         head = head + "&" + nick
+    pib = "pib unkept all except "
+    pib_at = tail.lower().find(pib)
+    if pib_at >= 0:
+        pib_end = tail.find(";", pib_at)
+        clause = tail[pib_at:pib_end] if pib_end >= 0 else tail[pib_at:]
+        if nick not in clause:
+            grown = clause.rstrip() + "&" + nick
+            tail = tail[:pib_at] + grown + (tail[pib_end:] if pib_end >= 0 else "")
     send("alias loot " + head + " " + tail, timeout=20)
     again = loot_alias_body()
     if nick not in again:
@@ -2965,14 +3435,55 @@ def write_trash_nick(nick: str, names: list[str], added: list[str]) -> bool:
     return True
 
 
-def add_trashloot(new_names: list[str]) -> None:
-    """Add missing names to the highest trashloot nickname, trashloot<max>.
+def save_trash_open(nick: str, names: list[str]) -> None:
+    """Record the trashloot number currently being filled."""
+    global _TRASH_MAX
+    _TRASH_MAX = {"nick": nick, "names": list(names)}
+    try:
+        TRASH_MAX_PATH.write_text(
+            json.dumps({"nick": nick, "names": list(names)}),
+            encoding="utf-8",
+        )
+    except OSError:
+        pass
 
-    The long trashloot list is left unchanged. New names go on the last
-    existing overflow nickname, trashloot2 or later. A nickname is rewritten
-    only while the full nickname command stays within NICK_CMD_LIMIT. When
-    the next name would pass that limit, the following trashloot nickname is
-    created and the loot alias excepts it.
+
+def trash_nick_number(nick: str) -> int:
+    tail = nick.replace("trashloot", "")
+    return int(tail) if tail.isdigit() else 2
+
+
+def recorded_trash_current() -> tuple[str, list[str]]:
+    """The recorded trashloot number and its names. Does not search aliases."""
+    global _TRASH_MAX
+    if _TRASH_MAX and _TRASH_MAX.get("nick"):
+        return str(_TRASH_MAX["nick"]), list(_TRASH_MAX.get("names") or [])
+    saved = {}
+    try:
+        saved = json.loads(TRASH_MAX_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        saved = {}
+    nick = str(saved.get("nick") or "")
+    names = [str(item) for item in (saved.get("names") or []) if str(item).strip()]
+    if nick:
+        save_trash_open(nick, names)
+        return nick, names
+    # Record the current number once from the loot alias, then keep it.
+    body = loot_alias_body()
+    found = [int(num) for num in re.findall(r"trashloot(\d+)", body)]
+    number = max(found) if found else 2
+    nick = f"trashloot{number}"
+    names = nickname_names(nick) or []
+    save_trash_open(nick, names)
+    return nick, names
+
+
+def add_trashloot(new_names: list[str]) -> None:
+    """Add names to the recorded trashloot number until that nickname is full.
+
+    Call this only after a general store refuses an item. Looting does not
+    read or rewrite trashloot aliases. When the next name would pass
+    NICK_CMD_LIMIT, the next number is started and saved as current.
     """
     wanted = []
     for name in new_names:
@@ -2981,51 +3492,32 @@ def add_trashloot(new_names: list[str]) -> None:
             wanted.append(key)
     if not wanted:
         return
-    old = trashloot_text().lower()
-    lists = overflow_trash_nicks()
-    if not lists:
-        lists = [("trashloot2", [])]
-    known = {part.strip().lower() for part in old.split("&") if part.strip()}
-    for _nick, names in lists:
-        known.update(name.lower() for name in names)
-    pending = [name for name in wanted if name.lower() not in known]
-    if not pending:
-        return
-    nick, names = lists[-1]
-    created = False
-    while pending:
-        fit: list[str] = []
-        rest: list[str] = []
-        for name in pending:
-            candidate = names + fit + [name]
-            if len(nickname_command(nick, candidate)) <= NICK_CMD_LIMIT or not (names or fit):
-                fit.append(name)
-            else:
-                rest.append(name)
-        if fit:
-            if not write_trash_nick(nick, names + fit, fit):
-                return
-            if created:
-                except_loot_nick(nick)
-                created = False
-            names = names + fit
-        if not rest:
-            return
-        n = int(nick.replace("trashloot", "") or "1") + 1
-        nick = f"trashloot{n}"
-        names = []
-        created = True
-        pending = rest
+    nick, names = recorded_trash_current()
+    for name in wanted:
+        if name.lower() in {item.lower() for item in names}:
+            continue
+        created = False
+        if names and len(nickname_command(nick, names + [name])) > NICK_CMD_LIMIT:
+            number = trash_nick_number(nick) + 1
+            nick = f"trashloot{number}"
+            names = []
+            created = True
+        names = names + [name]
+        send(nickname_command(nick, names), timeout=20)
+        save_trash_open(nick, names)
+        status(f"{nick} added {name}")
+        if created:
+            except_loot_nick(nick)
 
 
 def note_unaccepted(name: str, reply: str = "") -> None:
-    """Add a shop-unaccepted item to trashloot<max> and remember the refusal."""
+    """Add a shop-unaccepted item to the first trashloot nickname that is not full."""
     remember_refuse(name, reply)
     add_trashloot([name] if name else refused_names(reply))
 
 
 def remember_store_refuse(text: str) -> None:
-    """If a store refused an item, add it to trashloot<max> when it is missing."""
+    """If a store refused an item, add it to the first trashloot nickname that is not full."""
     refused = refused_names(text)
     if not refused:
         return
@@ -3108,10 +3600,9 @@ def parse_sale_line(line: str) -> tuple[str, int, str, list[str]] | None:
 
 
 def record_loot_sale(text: str) -> None:
-    """Record each sold item price. Items under one dollar go on the trashloot overflow lists."""
+    """Record each sold item price. Trashloot aliases change only when a store refuses an item."""
     remember_store_refuse(text)
     blob = " ".join(plain(text).split())
-    cheap = []
     for line in re.findall(r"You sell .+? for .+?\.", blob, flags=re.I):
         parsed = parse_sale_line(line)
         if not parsed:
@@ -3125,11 +3616,6 @@ def record_loot_sale(text: str) -> None:
             status(f"sale price missed {name}: {exc}")
         shown = f"{total}p" if total is not None else price
         status(f"sale price {name} x{count if count else 1} {shown}")
-        # If the whole batch is under one dollar each, every piece is too.
-        if count and total is not None and total < 100 * count:
-            cheap.extend(names)
-    if cheap:
-        add_trashloot(cheap)
 
 
 SELL_KEEP = (
@@ -3138,15 +3624,22 @@ SELL_KEEP = (
     "collector", "torch", "lantern", "paper", "tea",
 )
 COIN_WORDS = (
-    "dollar", "pence", "penny", "coin", "money", "royal", "rhinu", "talent",
+    "dollar", "pence", "penny", "pennies", "coin", "money", "royal", "rhinu", "talent",
     "obol", "derech", "ducat", "forin", "livre", "guilder", "farthing",
-    "sovereign", "shilling", "florin",
+    "sovereign", "shilling", "florin", "sixpence", "thruppence", "tuppence",
+    "ha'penny", "halfpenny",
+)
+LANCRE_COIN = (
+    "crown", "shilling", "sixpence", "thruppence", "tuppence", "penny",
+    "pence", "penn", "farthing", "ha'penny", "half-penny", "halfpenny",
 )
 
 
 def is_coin(name: str) -> bool:
     """True for purse money. A sale must never offer coins."""
     low = name.lower().strip()
+    if "lancre" in low and any(bit in low for bit in LANCRE_COIN):
+        return True
     for word in COIN_WORDS:
         if word == "royal":
             # "Ankh-Morpork royal" is money. "royal blue" is a colour on loot.
@@ -3170,9 +3663,23 @@ def is_shrapnel(name: str) -> bool:
     return any(word in low for word in SHRAPNEL_WORDS)
 
 
+def is_ocarina(name: str) -> bool:
+    return "ocarina" in (name or "").lower()
+
+
+def stow_ocarina() -> None:
+    """Keep the cracked ocarina in the satchel, never the large backpack."""
+    put = send("pis ocarina", timeout=20)
+    if "you put" in plain(put).lower():
+        return
+    got = send("get ocarina from bp", timeout=20)
+    if "you get" in plain(got).lower():
+        send("pis ocarina", timeout=20)
+
+
 def sell_keep(name: str) -> bool:
-    """Coins stay out of a general-store sale. Other carried and backpack items are sold."""
-    return is_coin(name)
+    """Coins, shrapnel, and the ocarina stay out of a general-store sale."""
+    return is_coin(name) or is_shrapnel(name) or is_ocarina(name)
 
 
 def is_sale_silver(name: str) -> bool:
@@ -3183,22 +3690,49 @@ def is_sale_silver(name: str) -> bool:
 
 def backpack_listing() -> str:
     """Look inside the backpack, opening it first when it is closed."""
-    listing = send("look in backpack", timeout=25)
+    listing = send("look in bp", timeout=25)
     low = listing.lower()
     if "closed" in low or "cannot see inside" in low:
-        send("open backpack", timeout=20)
-        listing = send("look in backpack", timeout=25)
+        send("open bp", timeout=20)
+        listing = send("look in bp", timeout=25)
     return listing
 
 
 def satchel_listing() -> str:
     """Look inside the satchel, opening it first when it is closed."""
-    listing = send("look satchel", timeout=25)
+    listing = send("look sa", timeout=25)
     low = listing.lower()
     if "closed" in low or "cannot see inside" in low:
-        send("open satchel", timeout=20)
-        listing = send("look satchel", timeout=25)
+        send("open sa", timeout=20)
+        listing = send("look sa", timeout=25)
     return listing
+
+
+_ITEM_START = re.compile(
+    r"(?i)(?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+|some|pairs?)\b"
+)
+
+
+def split_listing_items(blob: str) -> str:
+    """Split a container listing into items without breaking names like pink and blue."""
+    blob = re.sub(r",\s+and\s+", ", ", blob, flags=re.I)
+    while True:
+        low = blob.lower()
+        chosen = -1
+        start = 0
+        while True:
+            at = low.find(" and ", start)
+            if at < 0:
+                break
+            right = blob[at + 5 :].lstrip()
+            # "pink and blue" stays one item. "skirt and a pair" is two items.
+            if _ITEM_START.match(right):
+                chosen = at
+                break
+            start = at + 1
+        if chosen < 0:
+            return blob
+        blob = blob[:chosen] + ", " + blob[chosen + 5 :]
 
 
 def backpack_stacks(text: str) -> list[tuple[int, bool, str]]:
@@ -3217,7 +3751,8 @@ def backpack_stacks(text: str) -> list[tuple[int, bool, str]]:
     colon = blob.find(":")
     blob = blob[colon + 1 :] if colon >= 0 else blob
     blob = re.split(r"(?i)\bit is\b", blob, maxsplit=1)[0]
-    blob = " ".join(blob.split()).replace(" and ", ", ")
+    blob = " ".join(blob.split())
+    blob = split_listing_items(blob)
     counts = {
         "a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
         "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11,
@@ -3255,43 +3790,104 @@ def stack_words(count: int, pairs: bool, name: str) -> str:
     return name
 
 
+def sale_label(count: int, pairs: bool, name: str) -> str:
+    """Sell by the item word. Extra adjectives make the shop miss the stack.
+
+    'black suede boots' sells as 'boots'.
+    'red and blue flannel shirts' sells as 'shirts'.
+    'pink and blue argyle knee socks' sells as 'socks'.
+    """
+    words = [word for word in name.replace('"', "").split() if word]
+    label = words[-1] if words else name
+    if count > 1:
+        return f"{count} {label}"
+    return label
+
+
+def sale_plural(name: str) -> str:
+    """Plural item word only. Adjectives split the stack, and counts are not used."""
+    text = item_cmd_name(name or "")
+    text = re.sub(r"(?i)^(sets?|pairs?) of\s+", "", text).strip()
+    words = [word for word in text.replace('"', "").split() if word]
+    last = words[-1] if words else text
+    low = last.lower()
+    if not last:
+        return text
+    if low.endswith("s") or low in ("underwear", "clothing", "equipment"):
+        return last
+    if low.endswith("y") and len(last) > 1 and last[-2].lower() not in "aeiou":
+        return last[:-1] + "ies"
+    return last + "s"
+
+
+def sale_word(name: str, count: int) -> str:
+    """Item word only. One item stays singular. A stack uses the plural."""
+    plural = sale_plural(name)
+    if count > 1:
+        return plural
+    text = item_cmd_name(name or "")
+    text = re.sub(r"(?i)^(sets?|pairs?) of\s+", "", text).strip()
+    words = [word for word in text.replace('"', "").split() if word]
+    return words[-1] if words else plural
+
+
+def get_all_from_bp(name: str, count: int = 2) -> str:
+    """Get every matching backpack item by its item word, with no adjectives."""
+    # Discworld rejects "get all boots". "get every boots" takes the stack.
+    word = sale_word(name, count)
+    tried = []
+    for candidate in (word, sale_word(name, 1)):
+        if candidate and candidate not in tried:
+            tried.append(candidate)
+        tail = candidate.split("-")[-1] if candidate else ""
+        if tail and tail not in tried:
+            tried.append(tail)
+        if tail.endswith("s") and tail[:-1] not in tried:
+            tried.append(tail[:-1])
+    got = ""
+    for candidate in tried:
+        got = send(f"get every {candidate} from bp", timeout=20)
+        if "you get" in got.lower():
+            return got
+    return got
+
+
 def shop_full(text: str) -> bool:
     low = text.lower()
     return any(phrase in low for phrase in FULL) or "isn't buying" in low or "is not buying" in low
 
 
 def sell_one_stack(count: int, pairs: bool, name: str) -> str:
-    """Sell one gotten stack. A full shop waits 10 seconds and retries."""
+    """Sell the gotten stack by its plural name. A full shop waits 10 seconds and retries."""
     if is_coin(name):
         status(f"not selling coins {name}")
         return ""
-    label = stack_words(count, pairs, name)
+    label = sale_word(name, count)
     waits = 0
     while True:
-        sold = send(f"sell {label}", timeout=30)
+        sold = send(f"sell every {label}", timeout=30)
         low = sold.lower()
         if shop_full(low):
-            send(f"put {label} in backpack", timeout=20)
+            send(f"put every {label} in bp", timeout=20)
             waits += 1
             status(f"shop full, wait 10 {label}")
             if waits > 8:
                 return sold
             time.sleep(10)
-            got = send(f"get {label} from backpack", timeout=20)
+            got = get_all_from_bp(name, count)
             if "cannot find" in got.lower() or "no match" in got.lower():
                 return got
             continue
         if "can't cope" in low or "cannot cope" in low:
-            # The shop bought only part of the stack. Sell the rest one piece at a time.
+            # The shop bought only part of the stack. Sell the plural again.
             replies = [sold]
-            piece = stack_words(1, pairs, name)
             for _ in range(max(count, 1)):
-                one = send(f"sell {piece}", timeout=30)
+                one = send(f"sell every {label}", timeout=30)
                 if shop_full(one.lower()):
-                    send(f"put {piece} in backpack", timeout=20)
+                    send(f"put every {label} in bp", timeout=20)
                     time.sleep(10)
-                    send(f"get {piece} from backpack", timeout=20)
-                    one = send(f"sell {piece}", timeout=30)
+                    get_all_from_bp(name, count)
+                    one = send(f"sell every {label}", timeout=30)
                 replies.append(one)
                 if "you sell" not in one.lower():
                     return "\n".join(replies)
@@ -3313,10 +3909,15 @@ def sell_carried_loot() -> bool:
         if not names:
             break
         name = names[0]
-        label = item_cmd_name(name)
+        label = sale_word(name, 1)
         if is_coin(name) or is_coin(label):
             skipped.add(name.lower())
             status(f"not selling coins {label}")
+            continue
+        if is_ocarina(name) or is_ocarina(label):
+            stow_ocarina()
+            skipped.add(name.lower())
+            status("ocarina stays in sa")
             continue
         if is_sale_silver(name) or is_sale_silver(label):
             skipped.add(name.lower())
@@ -3325,7 +3926,7 @@ def sell_carried_loot() -> bool:
         waits = 0
         sold = ""
         while True:
-            sold = send(f"sell {label}", timeout=30)
+            sold = send(f"sell every {label}", timeout=30)
             low = sold.lower()
             if shop_full(low):
                 waits += 1
@@ -3349,6 +3950,11 @@ def sell_carried_loot() -> bool:
             status(f"kept {label}")
             continue
         if any(phrase in low for phrase in REFUSAL) or "you cannot sell" in low:
+            if is_coin(name) or is_coin(label) or is_shrapnel(name):
+                send(f"put {label} in bp", timeout=20)
+                skipped.add(name.lower())
+                status(f"kept coins {label}")
+                continue
             note_unaccepted(name, sold)
             send(f"drop {label}", timeout=20)
             dropped = True
@@ -3393,9 +3999,9 @@ def stow_shrapnel() -> None:
         re.I,
     ):
         if count.lower() in ("one", "some"):
-            send(f"put {name} in backpack", timeout=20)
+            send(f"put {name} in bp", timeout=20)
         else:
-            send(f"put {count} {name} in backpack", timeout=20)
+            send(f"put {count} {name} in bp", timeout=20)
 
 
 def buy_gold_things() -> None:
@@ -3450,7 +4056,11 @@ def buy_gold_things() -> None:
 
 def empty_sale_load() -> None:
     """Stash every coin on the horse. Shop gold is not bought."""
-    send("sta coins", timeout=20)
+    if loot_mount_wanted():
+        wait_for_gp(101)
+        send("sta coins", timeout=20)
+    else:
+        status("skip coin stash, mount not ticked")
     packed = backpack_listing()
     carried = carried_items(send("inv", timeout=25))
     left = [
@@ -3467,46 +4077,61 @@ def empty_sale_load() -> None:
             + ",".join(carried)
         )
         return
-    status("coins left in backpack")
+    status("coins left in bp")
 
 
 def container_has_sale_silver(listing: str) -> bool:
     return any(is_sale_silver(name) for _count, _pairs, name in backpack_stacks(listing))
 
 
-def sell_one_stg() -> str:
-    """Get one stg from the satchel, sell it, and put it back if it stays unsold."""
-    got = send("get 1 stg from satchel", timeout=20)
+def put_stg_away() -> str:
+    """Put unsold silver back so a failed sale does not leave the stack carried."""
+    put = send("put stg in sa", timeout=20)
+    low = put.lower()
+    if "you put" in low or "cannot find" in low or "no match" in low:
+        return put
+    put = send("put stg in sa", timeout=20)
+    if "you put" in put.lower() or "cannot find" in put.lower() or "no match" in put.lower():
+        return put
+    return put + "\n" + send("put stg in bp", timeout=20)
+
+
+def sell_stg_stack(source: str) -> str:
+    """Get the whole stg stack, sell it, and put any unsold silver back in the satchel."""
+    got = send(f"get stg from {source}", timeout=20)
     low = got.lower()
     if "cannot find" in low or "no match" in low:
-        got = send("get 1 silver things except needles from satchel", timeout=20)
+        got = send(f"get silver things except needles from {source}", timeout=20)
         low = got.lower()
     if "you get" not in low:
         return got
     sold = send("sell stg", timeout=30)
     if "cannot find" in sold.lower() or "no match" in sold.lower():
         sold = send("sell silver things except needles", timeout=30)
-    reply = got + "\n" + sold
-    if "you sell" in sold.lower():
-        return reply
-    put = send("put stg in satchel", timeout=20)
-    if "you put" not in put.lower():
-        put = send("put silver things except needles in satchel", timeout=20)
-    return reply + "\n" + put
+    put = put_stg_away()
+    return got + "\n" + sold + "\n" + put
 
 
 def sell_satchel_silver() -> bool:
-    """Sell satchel silver one piece at a time so a full load does not fumble."""
+    """Sell the whole silver stack, then put any unsold silver back in the satchel."""
     waits = 0
-    for _ in range(40):
-        listing = satchel_listing()
-        if not container_has_sale_silver(listing):
-            if container_has_sale_silver(backpack_listing()):
-                stash_sale_silver()
-                if container_has_sale_silver(satchel_listing()):
-                    continue
+    for _ in range(20):
+        carried = [
+            name
+            for name in carried_items(send("inv", timeout=25))
+            if is_sale_silver(name)
+        ]
+        if carried:
+            sold = send("sell stg", timeout=30)
+            if "cannot find" in sold.lower() or "no match" in sold.lower():
+                sold = send("sell silver things except needles", timeout=30)
+            reply = sold + "\n" + put_stg_away()
+        elif container_has_sale_silver(satchel_listing()):
+            reply = sell_stg_stack("sa")
+        elif container_has_sale_silver(backpack_listing()):
+            reply = sell_stg_stack("bp")
+        else:
             return False
-        reply = sell_one_stg()
         record_loot_sale(reply)
         low = reply.lower()
         if shop_full(low):
@@ -3622,14 +4247,14 @@ def buy_label(count: int, label: str) -> str:
 
 def stash_sale_silver() -> None:
     """Keep unsold silver except needles in the satchel, or the backpack if the satchel refuses it."""
-    put = send("put stg in satchel", timeout=20)
+    put = send("put stg in sa", timeout=20)
     low = put.lower()
     if "cannot find" in low or "no match" in low:
-        put = send("put silver things except needles in satchel", timeout=20)
+        put = send("put silver things except needles in sa", timeout=20)
         low = put.lower()
     if "you put" in low or "cannot find" in low or "no match" in low:
         return
-    send("put stg in backpack", timeout=20)
+    send("put stg in bp", timeout=20)
 
 
 def buy_shop_metals() -> None:
@@ -3662,7 +4287,7 @@ def buy_shop_metals() -> None:
             status(f"metal buy failed {label}")
     put = send("put trinkets in sa", timeout=20)
     if "you put" not in put.lower() and "cannot find" not in put.lower():
-        send("put trinkets in backpack", timeout=20)
+        send("put trinkets in bp", timeout=20)
         status("trinkets not stashed in satchel")
 
 
@@ -3825,20 +4450,20 @@ def repair_cloth_loot() -> None:
 
     if stop not in ("tired", "thread"):
         for count, pairs, name in stacks:
-            label = stack_words(1, pairs, name)
+            label = sale_label(1, pairs, name)
             for _ in range(max(count, 1)):
-                got = send(f"get {label} from backpack", timeout=20)
+                got = send(f"get {label} from bp", timeout=20)
                 if "you get" not in got.lower() and label != name:
-                    got = send(f"get {name} from backpack", timeout=20)
+                    got = send(f"get {name} from bp", timeout=20)
                 if "you get" not in got.lower():
                     status(f"cloth get missed {label}")
                     break
                 looked = send(f"look {name}", timeout=20)
                 if _look_is_cloth(looked, name) and ensure_tools():
                     stop = _mend_cloth_held(name)
-                put = send(f"put {name} in backpack", timeout=20)
+                put = send(f"put {name} in bp", timeout=20)
                 if "you put" not in put.lower() and label != name:
-                    send(f"put {label} in backpack", timeout=20)
+                    send(f"put {label} in bp", timeout=20)
                 if stop in ("tired", "thread"):
                     break
             if stop in ("tired", "thread"):
@@ -3852,14 +4477,96 @@ def repair_cloth_loot() -> None:
         send("drop empty spool", timeout=15)
 
 
+def sell_saddlebag_loot() -> bool:
+    """Sell saddlebag loot when the horse tick is on. Leave sacks, kit, and towel."""
+    if not loot_mount_wanted():
+        return False
+    listing = send("check dobin saddlebags", timeout=25)
+    low = plain(listing).lower()
+    if "cannot find" in low or "no match" in low or "saddlebags" not in low:
+        status("no saddlebags to sell")
+        return False
+    dropped = False
+    skipped = set()
+    for _ in range(40):
+        listing = send("check dobin saddlebags", timeout=25)
+        stacks = [
+            stack
+            for stack in saddlebag_stacks(listing)
+            if not horse_gear(stack[2])
+            and not sell_keep(stack[2])
+            and stack[2].lower() not in skipped
+        ]
+        if not stacks:
+            break
+        count, pairs, name = stacks[0]
+        label = sale_word(name, count)
+        got = send(f"retrieve every {label} from dobin", timeout=25)
+        if "cannot find" in got.lower() or "no match" in got.lower():
+            skipped.add(name.lower())
+            status(f"saddlebag skip {label}")
+            continue
+        sold = send(f"sell every {label}", timeout=30)
+        waits = 0
+        while shop_full(sold.lower()) and waits < 8:
+            waits += 1
+            status(f"shop full, wait 10 {label}")
+            time.sleep(10)
+            sold = send(f"sell every {label}", timeout=30)
+        record_loot_sale(sold)
+        sale = sold.lower()
+        if "you sell" in sale:
+            status(f"sold saddlebag {label}")
+            continue
+        if shop_full(sale):
+            send(f"stash {label} in dobin", timeout=25)
+            skipped.add(name.lower())
+            status(f"saddlebag full {label}")
+            continue
+        if any(phrase in sale for phrase in REFUSAL) or "you cannot sell" in sale:
+            if horse_gear(name) or is_coin(name) or is_coin(label):
+                send(f"stash {label} in dobin", timeout=25)
+                skipped.add(name.lower())
+                status(f"saddlebag kept {label}")
+                continue
+            note_unaccepted(name, sold)
+            send(f"drop {label}", timeout=20)
+            dropped = True
+            skipped.add(name.lower())
+            status(f"refused saddlebag {name}")
+            continue
+        send(f"stash {label} in dobin", timeout=25)
+        skipped.add(name.lower())
+        status(f"saddlebag unsold {label}")
+    return dropped
+
+
+def wake_if_bp_left() -> None:
+    """Wake the agent when a sale leaves loot in the backpack."""
+    listing = backpack_listing()
+    left = [
+        stack
+        for stack in backpack_stacks(listing)
+        if not is_coin(stack[2]) and not is_shrapnel(stack[2]) and not is_ocarina(stack[2])
+    ]
+    if not left:
+        return
+    names = ", ".join(stack_words(*stack) for stack in left)
+    status("sale bp not empty " + names)
+    import ritual_stall
+
+    ritual_stall.wake("sell", "backpack not empty: " + names)
+
+
 def sell_stacks() -> None:
-    """Sell ordinary loot as-is, then sell silver, buy gold into the satchel, and stash coins on the horse."""
+    """Sell ordinary loot as-is, sell the whole silver stack, and stash coins on the horse."""
     if loot_blocked():
         return
 
     def work() -> None:
         skipped = set()
         # Sell as-is. Do not mend cloth loot during a sale.
+        stow_ocarina()
         dropped = sell_carried_loot()
         for _ in range(80):
             listing = backpack_listing()
@@ -3871,24 +4578,28 @@ def sell_stacks() -> None:
             if not stacks:
                 break
             count, pairs, name = stacks[0]
-            label = stack_words(count, pairs, name)
+            label = sale_word(name, count)
             if is_coin(name) or is_coin(label):
                 skipped.add(name.lower())
                 status(f"not selling coins {label}")
+                continue
+            if is_ocarina(name) or is_ocarina(label):
+                got = send("get ocarina from bp", timeout=20)
+                if "you get" in plain(got).lower():
+                    stow_ocarina()
+                skipped.add(name.lower())
+                status("ocarina stays in sa")
                 continue
             if is_sale_silver(name) or is_sale_silver(label):
                 skipped.add(name.lower())
                 status(f"hold silver {label}")
                 continue
-            sold = send(f"sellbp {label}", timeout=30)
-            if ("cannot find" in sold.lower() or "no match" in sold.lower()) and label != name:
-                sold = send(f"sellbp {name}", timeout=30)
-            if "cannot find" in sold.lower() or "no match" in sold.lower():
+            got = get_all_from_bp(name, count)
+            if "cannot find" in got.lower() or "no match" in got.lower():
                 skipped.add(name.lower())
                 status(f"sell skip {label}")
                 continue
-            if "you get" in sold.lower() and "you sell" not in sold.lower() and not shop_full(sold.lower()):
-                sold = sold + "\n" + sell_one_stack(count, pairs, name)
+            sold = sell_one_stack(count, pairs, name)
             record_loot_sale(sold)
             low = sold.lower()
             if "you sell" in low:
@@ -3897,14 +4608,23 @@ def sell_stacks() -> None:
             if shop_full(low):
                 status(f"still full {label}")
                 continue
+            if "try something else" in low or "that doesn't work" in low:
+                send(f"put {label} in bp", timeout=20)
+                status(f"sale refused here {label}")
+                break
             if any(phrase in low for phrase in REFUSAL) or "you cannot sell" in low:
+                if is_coin(name) or is_coin(label) or is_shrapnel(name):
+                    send(f"put {label} in bp", timeout=20)
+                    skipped.add(name.lower())
+                    status(f"kept coins {label}")
+                    continue
                 note_unaccepted(name, sold)
                 send(f"drop {label}", timeout=20)
                 dropped = True
                 skipped.add(name.lower())
                 status(f"refused {name}")
                 continue
-            send(f"put {label} in backpack", timeout=20)
+            send(f"put {label} in bp", timeout=20)
             status(f"unsold {label}")
         if sell_carried_loot():
             dropped = True
@@ -3928,31 +4648,34 @@ def sell_stacks() -> None:
                 if not stacks:
                     break
                 count, pairs, name = stacks[0]
-                label = stack_words(count, pairs, name)
-                sold = send(f"sellbp {label}", timeout=30)
-                if "cannot find" in sold.lower() or "no match" in sold.lower():
+                label = sale_word(name, count)
+                got = get_all_from_bp(name, count)
+                if "cannot find" in got.lower() or "no match" in got.lower():
                     break
-                if "you get" in sold.lower() and "you sell" not in sold.lower() and not shop_full(sold.lower()):
-                    sold = sold + "\n" + sell_one_stack(count, pairs, name)
+                sold = sell_one_stack(count, pairs, name)
                 record_loot_sale(sold)
                 if "you sell" in sold.lower():
                     status(f"sold {label}")
                     continue
                 if any(phrase in sold.lower() for phrase in REFUSAL) or "you cannot sell" in sold.lower():
+                    if is_coin(name) or is_coin(label) or is_shrapnel(name):
+                        send(f"put {label} in bp", timeout=20)
+                        status(f"kept coins {label}")
+                        break
                     note_unaccepted(name, sold)
                     send(f"drop {label}", timeout=20)
                     dropped = True
                     status(f"refused {name}")
                     continue
-                send(f"put {label} in backpack", timeout=20)
+                send(f"put {label} in bp", timeout=20)
                 status(f"unsold {label}")
                 break
-        # Carried silver goes into the satchel first so the satchel sale can take it.
-        stash_sale_silver()
+        if sell_saddlebag_loot():
+            dropped = True
+            bury_dropped()
         sell_satchel_silver()
-        stash_sale_silver()
         empty_sale_load()
-        stow_gold_things()
+        wake_if_bp_left()
         refresh_hover_panels()
 
 
@@ -3964,6 +4687,10 @@ def sell_pack() -> None:
         return
 
     def work() -> None:
+        room = latest_room(console_tail())
+        if in_shop(room):
+            sell_stacks()
+            return
         chunk = send("south")
         if "can't go" in chunk.lower():
             halt("no south shop")

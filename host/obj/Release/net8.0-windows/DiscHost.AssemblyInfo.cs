@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("disc")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ed4f461ff636bac2ba68438e16128e391f4043e9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f99d4ab04571e635f70c44e449005d67878b1d24")]
 [assembly: System.Reflection.AssemblyProductAttribute("disc")]
 [assembly: System.Reflection.AssemblyTitleAttribute("disc")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

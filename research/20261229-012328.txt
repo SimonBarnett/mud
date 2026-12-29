@@ -1,0 +1,123 @@
+query: Which skill should I advance next at Robert Hatchett?
+
+context:
+Barleyfold is a level 93 Palace Guard with 281577 experience.
+Current fighting skills level/bonus:
+sword 212/286
+parrying 254/292
+mace 157/247
+special.weapon 226/265
+special.tactics 264/247
+fighting.points 177/259
+fighting 83/208
+defence 105/210
+melee 54/188
+special 150/231
+
+Standing Hatchett gaps:
+- parrying stays 5 to 10 ahead of sword
+- special.weapon stays within 15 to 20 of sword
+- tactics stays within 35 to 45 of parrying and at least level 200
+- mace is not trained with experience
+
+Current gaps:
+- parrying is 6 ahead of sword
+- special.weapon is 21 behind sword
+- tactics is 45 behind parrying and level 264
+- mace is 39 behind sword
+
+Barleyfold is at the Palace Guard headquarters entrance with Robert Hatchett.
+
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Which skill should I advance next at Robert Hatchett? Barleyfold is a level 93 Palace Guard with 281577 experience. Current fighting skills level/bonus: sword 212/286 parrying 254/292 mace 157/247 special.weapon 226/265 special.tactics 264/247 fighting.points 177/259 fighting 83/208 defence 105/210 melee 54/188 special 150/231 Standing Hatchett gaps: - parrying stays 5 to 10 ahead of sword - special.weapon stays within 15 to 20 of sword - tactics stays within 35 to 45 of parrying and at least level 200 - mace is not trained with experience Current gaps: - parrying is 6 ahead of sword - special.weapon is 21 behind sword - tactics is 45 behind parrying and level 264 - mace is 39 behind sword Barleyfold is at the Palace Guard headquarters entrance with Robert Hatchett.
+Which skill should I advance next at Robert Hatchett?
+
+Barleyfold is a level 93 Palace Guard with 281577 experience.
+Current fighting skills level/bonus:
+sword 212/286
+parrying 254/292
+mace 157/247
+special.weapon 226/265
+special.tactics 264/247
+fighting.points 177/259
+fighting 83/208
+defence 105/210
+melee 54/188
+special 150/231
+
+Standing Hatchett gaps:
+- parrying stays 5 to 10 ahead of sword
+- special.weapon stays within 15 to 20 of sword
+- tactics stays within 35 to 45 of parrying and at least level 200
+- mace is not trained with experience
+
+Current gaps:
+- parrying is 6 ahead of sword
+- special.weapon is 21 behind sword
+- tactics is 45 behind parrying and level 264
+- mace is 39 behind sword
+
+Barleyfold is at the Palace Guard headquarters entrance with Robert Hatchett.
+AI Mode reply for Which skill should I advance next at Robert Hatchett? Barleyfold is a level 93 Palace Guard with 281577 experience. Current fighting skills level/bonus: sword 212/286 parrying 254/292 mace 157/247 special.weapon 226/265 special.tactics 264/247 fighting.points 177/259 fighting 83/208 defence 105/210 melee 54/188 special 150/231 Standing Hatchett gaps: - parrying stays 5 to 10 ahead of sword - special.weapon stays within 15 to 20 of sword - tactics stays within 35 to 45 of parrying and at least level 200 - mace is not trained with experience Current gaps: - parrying is 6 ahead of sword - special.weapon is 21 behind sword - tactics is 45 behind parrying and level 264 - mace is 39 behind sword Barleyfold is at the Palace Guard headquarters entrance with Robert Hatchett.
+I would advance fighting.special.weapon next (or fighting.special.tactics if you have enough XP to push it right away).
+Gap Breakdown
+Comparing your current skill bonuses against your standing Hatchett targets:
+fighting.special.weapon (226/265): Currently 21 bonus points behind sword (286). This is outside your target window of 15 to 20 points behind, making it the only skill currently breaching your rules.
+fighting.special.tactics (264/247): Currently 45 bonus points behind parrying (292). While it is well above your level 200 floor, it is sitting right on the edge of your 35 to 45 bonus gap—meaning the next time parrying gets a TM, tactics will fall out of range.
+fighting.defence.parrying (254/292): Currently 6 bonus points ahead of sword (286), sitting comfortably inside your target window of 5 to 10 ahead.
+fighting.melee.mace (157/247): Currently 39 bonus points behind sword, which you can safely ignore since you are leaving it to TMs.
+Recommended Action
+Check the cost and advance fighting.special.weapon by 1 or 2 levels (cost fighting.special.weapon / advance fighting.special.weapon) to pull its bonus up from 266–271 range.
+Put any leftover XP into fighting.special.tactics to give yourself a buffer before parrying ticks up again.
+If you'd like to plan out your exact spending, share the
+Which skill should I advance next at Robert Hatchett?
+
+Barleyfold is a level 93 Palace Guard with 281577 experience.
+Current fighting skills level/bonus:
+sword 212/286
+parrying 254/292
+mace 157/247
+special.weapon 226/265
+special.tactics 264/247
+fighting.points 177/259
+fighting 83/208
+defence 105/210
+melee 54/188
+special 150/231
+
+Standing Hatchett gaps:
+- parrying stays 5 to 10 ahead of sword
+- special.weapon stays within 15 to 20 of sword
+- tactics stays within 35 to 45 of parrying and at least level 200
+- mace is not trained with experience
+
+Current gaps:
+- parrying is 6 ahead of sword
+- special.weapon is 21 behind sword
+- tactics is 45 behind parrying and level 264
+- mace is 39 behind sword
+
+Barleyfold is at the Palace Guard headquarters entrance with Robert Hatchett.
+AI Mode reply for Which skill should I advance next at Robert Hatchett? Barleyfold is a level 93 Palace Guard with 281577 experience. Current fighting skills level/bonus: sword 212/286 parrying 254/292 mace 157/247 special.weapon 226/265 special.tactics 264/247 fighting.points 177/259 fighting 83/208 defence 105/210 melee 54/188 special 150/231 Standing Hatchett gaps: - parrying stays 5 to 10 ahead of sword - special.weapon stays within 15 to 20 of sword - tactics stays within 35 to 45 of parrying and at least level 200 - mace is not trained with experience Current gaps: - parrying is 6 ahead of sword - special.weapon is 21 behind sword - tactics is 45 behind parrying and level 264 - mace is 39 behind sword Barleyfold is at the Palace Guard headquarters entrance with Robert Hatchett.
+I would advance fighting.special.weapon first, followed by fighting.special.tactics if you have enough XP left over.
+Gap Check Against Standing Rules
+fighting.special.weapon (226/265): Currently 21 bonus points behind sword (286). Because this slips just outside your 15-to-20-point target window, it is the only skill currently breaking your rules.
+fighting.special.tactics (264/247): Currently 45 bonus points behind parrying (292). While it clears your level 200 minimum, it is sitting right on the edge of your 35-to-45-point window—meaning the next time parrying gets a TM, tactics will fall out of range.
+fighting.defence.parrying (254/292): Currently 6 bonus points ahead of sword (286), sitting comfortably inside your 5-to-10-point window.
+fighting.melee.mace (157/247): Ignored per your rules, as you are leaving it strictly to TMs.
+Next Steps at Robert Hatchett
+Advance fighting.special.weapon by 1 or 2 levels to bring its bonus from 265 up into the 266–271 range (15 to 20 points behind sword).
+Put remaining XP into fighting.special.tactics to give yourself a buffer before parrying ticks up again.
+If you share the XP cost per level from cost fighting.special.weapon and cost fighting.special.tactics, I can calculate exactly how many levels your 281,577 XP will cover.
+AI responses may include mistakes. Learn more
+Skip to previous prompt
+AI Mode response is ready

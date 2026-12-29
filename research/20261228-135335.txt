@@ -1,0 +1,32 @@
+query: Who are the Discworld MUD warrior guild skills trainers, and in which room does each one stand? Include Palace Guard, Weapon Masters, and warrior guilds in other cities.
+
+context:
+Barleyfold is an Ankh-Morpork Palace Guard. Robert Hatchett trains Palace Guard skills at the headquarters entrance. Reset starts at a warrior trainer. The trainer radio should list warrior trainers only, and the route from the selected trainer to the forge, vault, and bank should change with that choice.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Who are the Discworld MUD warrior guild skills trainers, and in which room does each one stand? Include Palace Guard, Weapon Masters, and warrior guilds in other cities. Barleyfold is an Ankh-Morpork Palace Guard. Robert Hatchett trains Palace Guard skills at the headquarters entrance. Reset starts at a warrior trainer. The trainer radio should list warrior trainers only, and the route from the selected trainer to the forge, vault, and bank should change with that choice.
+Who are the Discworld MUD warrior guild skills trainers, and in which room does each one stand? Include Palace Guard, Weapon Masters, and warrior guilds in other cities.
+
+Barleyfold is an Ankh-Morpork Palace Guard. Robert Hatchett trains Palace Guard skills at the headquarters entrance. Reset starts at a warrior trainer. The trainer radio should list warrior trainers only, and the route from the selected trainer to the forge, vault, and bank should change with that choice.
+AI Mode reply for Who are the Discworld MUD warrior guild skills trainers, and in which room does each one stand? Include Palace Guard, Weapon Masters, and warrior guilds in other cities. Barleyfold is an Ankh-Morpork Palace Guard. Robert Hatchett trains Palace Guard skills at the headquarters entrance. Reset starts at a warrior trainer. The trainer radio should list warrior trainers only, and the route from the selected trainer to the forge, vault, and bank should change with that choice.
+In Discworld MUD, there is no single unified Warriors' Guild; instead, warrior skills are taught across ten regional specialisations. While your chosen specialisation determines your primary skills, any member of the Warriors' Guild can advance skills at any of the regional guildhouses.⁠
+Discworld Mud
+ 
++2
+Because Discworld MUD relies on an actively changing, community-maintained wiki (dwwiki.mooo.com) rather than a single static list of every NPC trainer's exact room name, exact NPC names for every branch are partially documented. Below is the verified breakdown of the guild locations, known trainers, and how your routing logic applies.
+1. Ankh-Morpork Warrior Guilds
+Who are the Discworld MUD warrior guild skills trainers, and in which room does each one stand? Include Palace Guard, Weapon Masters, and warrior guilds in other cities.
+
+Barleyfold is an Ankh-Morpork Palace Guard. Robert Hatchett trains Palace Guard skills at the headquarters entrance. Reset starts at a warrior trainer. The trainer radio should list warrior trainers only, and the route from the selected trainer to the forge, vault, and bank should change with that choice.
+Searching 
+AI Mode reply for Who are the Discworld MUD warrior guild skills trainers, and in which room does each one stand? Include Palace Guard, Weapon Masters, and warrior guilds in other cities. Barleyfold is an Ankh-Morpork Palace Guard. Robert Hatchett trains Palace Guard skills at the headquarters entrance. Reset starts at a warrior trainer. The trainer radio should list warrior trainers only, and the route from the selected trainer to the forge, vault, and bank should change with that choice.
+Skip to previous prompt
+AI Mode is thinking about your query 

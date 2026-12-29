@@ -1,13 +1,16 @@
 """Walkers started from the spectator full-screen map.
 
-Speedwalk sets alias spw and sends it. Hunt walks that path and fights
+Speedwalk sets alias spw and sends it. Before that alias, look me is
+checked for broken bones. Hunt walks that path and fights
 intervening rooms. Route hunt walks a saved hunt. Survey maps streets
 with map door text. This script sends Discworld commands.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
+import subprocess
 import sys
 import time
 from collections import deque
@@ -15,13 +18,16 @@ from pathlib import Path
 
 import daftjunk_minimap
 import disc_db
+import horse_stall
 import hunt_loop as h
 import quow_map
+import ritual_stall
 
 ROOT = Path(__file__).resolve().parent
 LOG = ROOT / "mapgo.log"
 PIDFILE = ROOT / "mapgo.pid"
 STOPFILE = ROOT / "mapgo.stop"
+RESET_STEPS = ROOT / "reset-steps.json"
 
 BACK = {
     "north": "south",
@@ -110,10 +116,65 @@ def console_text() -> str:
 
 
 def current_fix() -> dict:
-    fix = daftjunk_minimap.locate(console_text())
+    text = console_text()
+    fix = daftjunk_minimap.locate(text)
     if not fix.get("room_id"):
-        fix = daftjunk_minimap.locate(console_text())
+        fix = daftjunk_minimap.locate(text)
+    if not fix.get("room_id"):
+        held = held_map_fix(text)
+        if held:
+            return held
     return fix
+
+
+def held_map_fix(text: str) -> dict:
+    """Use the spectator's placed room when a fresh locate misses it.
+
+    A street of look-alike rooms can leave locate with no room id. The
+    spectator fix is usable only while the live exits still match that room.
+    """
+    try:
+        held = json.loads((ROOT / "map-fix.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    room_id = held.get("room_id") or ""
+    if not room_id:
+        return {}
+    block = daftjunk_minimap.room_block(text)
+    if not block or not quow_map.arrival_confirms(room_id, block):
+        return {}
+    live = quow_map.printed_exits(block)
+    mapped = quow_map.compass_exits(room_id)
+    if not live or live != mapped:
+        return {}
+    place = quow_map.place_of(room_id) or {}
+    if not place:
+        return {}
+    street = (place.get("name") or "").lower().split(",")[0].strip()
+    prose = " ".join(block.lower().split())
+    if street and street not in prose:
+        # A look can name the street without repeating the whole Quow short.
+        # Blood Alley says "Blood Alley" and "Flaming Cabbage", not the full
+        # short "blood alley just outside the flaming cabbage".
+        generic = {
+            "street", "road", "lane", "avenue", "outside", "inside",
+            "north", "south", "east", "west", "corner", "junction", "just",
+        }
+        words = [
+            word
+            for word in re.findall(r"[a-z']+", street)
+            if len(word) >= 5 and word not in generic
+        ]
+        named = quow_map.seed(block) or quow_map.cold_room(block)
+        if named != room_id and not any(word in prose for word in words):
+            return {}
+    return {
+        "room_id": room_id,
+        "name": place.get("name") or held.get("name") or "",
+        "map": place.get("map") or "",
+        "x": place.get("x"),
+        "y": place.get("y"),
+    }
 
 
 MOVE_WORDS = set(BACK) | {
@@ -138,6 +199,9 @@ MOVE_WORDS = set(BACK) | {
 
 def moved_since_room(text: str) -> bool:
     """True when a room-changing command was sent after the last room text."""
+    # Loot and score output can push the arrival text past 8000 characters.
+    # Keep enough tail to see the room from the last move.
+    text = text[-40000:] if len(text) > 40000 else text
     at = text.lower().rfind("obvious exit")
     if at < 0:
         return True
@@ -151,7 +215,7 @@ def moved_since_room(text: str) -> bool:
 
 def kept_room() -> str:
     """Room text already printed for the room we are still standing in."""
-    raw = console_text()
+    raw = h.console_tail()
     room = h.latest_room(raw)
     if "obvious exit" in h.plain(room).lower():
         return room
@@ -189,9 +253,14 @@ def printed_exits(room: str) -> list[str]:
     blob = exit_phrase(room)
     if not blob:
         return found
-    for extra in ("backward", "out", "in"):
+    for extra in ("backward", "out", "in", "leave"):
         if re.search(rf"\b{extra}\b", blob) and extra not in found:
             found.append(extra)
+    # Market stalls and tents print the way in as "enter stall", not a compass step.
+    for match in re.finditer(r"\benter [a-z][a-z'-]*(?: [a-z][a-z'-]*){0,3}", blob):
+        phrase = match.group(0).strip()
+        if phrase not in found:
+            found.append(phrase)
     return found
 
 
@@ -228,7 +297,22 @@ def step_once(direction: str) -> str:
         # A combat skip can leave the last slice with no exit line.
         room = current_room()
         exits = printed_exits(room)
-    if direction not in exits and direction not in ("backward", "out"):
+    if not exits:
+        # Combat text can hide the arrival. The last printed room still has
+        # the exits, as when west onto Losing Street printed east and southwest.
+        room = h.room_with_exits(room)
+        exits = printed_exits(room)
+    # Quow records a shop exit as a compass direction. The room itself prints
+    # only backward, out, or in, so the planned step has to use that word.
+    if direction not in exits:
+        leave = [item for item in exits if item in ("backward", "out", "in")]
+        compass = [item for item in exits if item not in ("backward", "out", "in")]
+        if not compass and len(leave) == 1:
+            direction = leave[0]
+    printed = direction in exits or bool(
+        direction and re.search(rf"\b{re.escape(direction)}\b", exit_phrase(room))
+    )
+    if not printed:
         log(f"FAULT {direction} not in {exits}")
         raise SystemExit(2)
     if swim_only(direction, room):
@@ -238,7 +322,12 @@ def step_once(direction: str) -> str:
     if blocked(chunk) and "obvious exit" not in h.plain(chunk).lower():
         log(f"FAULT blocked {direction}")
         raise SystemExit(2)
-    return current_room()
+    # The movement reply is the room. Do not send look after the step.
+    room = h.latest_room(chunk)
+    if "obvious exit" in h.plain(room).lower():
+        return room
+    kept = kept_room()
+    return kept or room
 
 
 def draw_both() -> None:
@@ -247,6 +336,61 @@ def draw_both() -> None:
     if not h.sabre_held():
         h.send("draw sabre")
     log("drew club and sabre")
+
+
+def sell_mount_wanted() -> bool:
+    """True when the Sell page Mount box is ticked."""
+    try:
+        data = json.loads(RESET_STEPS.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    return bool(isinstance(data, dict) and data.get("sell_mount"))
+
+
+def horse_room() -> str:
+    """Use the room text already printed. Do not look again after a move."""
+    check_stop()
+    room = kept_room()
+    if room:
+        return room
+    return current_room()
+
+
+def keep_horse(room: str) -> str:
+    """Stop, recover the horse, and return the room the hunt should continue from."""
+    if h.still_fighting(h.console_tail()):
+        return room
+    return horse_stall.ensure(
+        log,
+        check_stop,
+        horse_room,
+        printed_exits,
+        console_text,
+        room,
+    )
+
+
+def sell_here(room: str) -> str:
+    """Sell loot when the route is inside a general store, then stay for the exit step."""
+    import _circhunt
+    import _morpork
+
+    if not _morpork.sell_stop(room):
+        return room
+    log("sell stop")
+    _circhunt.sell_loot()
+    log("SOLD")
+    # The Sell page Mount tick means horse care runs after the sale.
+    if sell_mount_wanted():
+        import reset
+
+        log("MOUNT after sell")
+        try:
+            reset.care_mount()
+            log("MOUNT done")
+        except SystemExit:
+            log("MOUNT fault")
+    return current_room()
 
 
 def hunt_here(room: str) -> str:
@@ -265,19 +409,84 @@ def hunt_here(room: str) -> str:
     return ended or ""
 
 
+# look me adds a line such as "He has broken left leg." Health me only
+# reports hit points, so it cannot see a broken bone.
+BROKEN_BONE = re.compile(
+    r"(?:has|have)\s+broken\s+(?:left and right\s+)?(?:left\s+|right\s+)?(?:legs|leg|arms|arm)"
+    r"|splint on broken\s+(?:left and right\s+)?(?:left\s+|right\s+)?(?:legs|leg|arms|arm)"
+    r"|no state to be moving about with .{0,60}broken"
+    r"|snaps the bones on your",
+    re.I,
+)
+
+
+def look_me_block(chunk: str) -> str:
+    """Description printed by look me, or empty when that reply is missing."""
+    text = h.plain(chunk or "")
+    low = text.lower()
+    start = -1
+    for marker in ("looking at yourself", "you see barleyfold"):
+        at = low.find(marker)
+        if at >= 0 and (start < 0 or at < start):
+            start = at
+    if start < 0:
+        return ""
+    return text[start:]
+
+
+def broken_bone_line(text: str) -> str:
+    """Broken-limb phrase from a look-me description, or empty."""
+    blob = " ".join((text or "").split())
+    matched = BROKEN_BONE.search(blob)
+    if not matched:
+        return ""
+    return matched.group(0)
+
+
+def refuse_broken_bones() -> None:
+    """Stop a speedwalk when look me shows a broken limb."""
+    check_stop()
+    reply = h.send("look me", timeout=20)
+    block = look_me_block(reply)
+    if not block:
+        log("FAULT could not check broken bones")
+        raise SystemExit(2)
+    hit = broken_bone_line(block)
+    if hit:
+        log("FAULT broken bones: " + hit)
+        raise SystemExit(2)
+    log("bones ok")
+
+
+def alias_arrived(dest_id: str) -> bool:
+    """True when the live room is the speedwalk destination."""
+    fix = current_fix()
+    if fix.get("room_id") == dest_id:
+        return True
+    block = daftjunk_minimap.room_block(console_text())
+    if not block:
+        return False
+    # A finished alias can print the destination before placement catches up.
+    return quow_map.seed(block) == dest_id or quow_map.cold_room(block) == dest_id
+
+
 def wait_alias(dest_id: str, steps: int) -> None:
-    deadline = time.time() + max(30, steps * 4)
+    # send("spw") returns on the first prompt, while the alias is still walking.
+    # Four seconds a step expired on the 46-step bank walk just as it arrived.
+    deadline = time.time() + max(60, steps * 8)
     while time.time() < deadline:
         check_stop()
-        fix = current_fix()
-        if fix.get("room_id") == dest_id:
+        if alias_arrived(dest_id):
             return
-        time.sleep(0.3)
+        time.sleep(0.5)
+    if alias_arrived(dest_id):
+        return
     log("FAULT speedwalk did not arrive")
     raise SystemExit(2)
 
 
 def do_speedwalk(dest_id: str) -> None:
+    refuse_broken_bones()
     fix = current_fix()
     start_id = fix.get("room_id") or ""
     path = quow_map.shortest_path(start_id, dest_id)
@@ -300,6 +509,17 @@ def do_speedwalk(dest_id: str) -> None:
 def quow_neighbour(room_id: str, direction: str) -> str:
     short = quow_map.COMPASS.get(direction, direction)
     return (quow_map._exits.get(room_id) or {}).get(short) or ""
+
+
+def leave_exit(room: str) -> str:
+    """Leave a room whose only printed exit is backward or out."""
+    printed = printed_exits(room)
+    if any(step in COMPASS for step in printed):
+        return ""
+    for step in ("backward", "out", "leave"):
+        if step in printed:
+            return step
+    return ""
 
 
 def hunt_choice(room_id: str, dest_id: str, room: str, last: str = "") -> tuple[str, int]:
@@ -376,6 +596,7 @@ def _hunt_looping(recent: list[str]) -> bool:
 
 
 def do_hunt(dest_id: str) -> None:
+    """Plan the whole walk first, then follow that route without recomputing."""
     fix = current_fix()
     here_id = fix.get("room_id") or ""
     path = quow_map.shortest_path(here_id, dest_id) if here_id else None
@@ -385,56 +606,52 @@ def do_hunt(dest_id: str) -> None:
     dest = quow_map.place_of(dest_id) or {}
     dest_name = dest.get("name") or dest_id
     log(f"HUNT {dest_name} steps={len(path)}")
+    log("PLAN " + " ".join(path))
+    if not path:
+        log("DONE hunt")
+        start_auto_reset()
+        return
     room = look()
-    if here_id != dest_id:
-        hunt_here(room)
-    step_no = 0
-    guard = 0
-    last = ""
-    recent: list[str] = []
-    while here_id != dest_id and guard < 400:
-        guard += 1
+    room = keep_horse(room)
+    hunt_here(room)
+    room = keep_horse(room)
+    # A stale start room can plan a street walk while the character is
+    # already in the stable. The paddock then prints only east, and the
+    # second west faults. Replan when the live exits are not this room.
+    live = set(printed_exits(room))
+    if here_id and live and not quow_map.exits_agree(here_id, room):
+        fix = current_fix()
+        fresh = fix.get("room_id") or ""
+        if fresh and fresh != here_id and quow_map.exits_agree(fresh, room):
+            here_id = fresh
+            path = quow_map.shortest_path(here_id, dest_id)
+            if path is None:
+                log("FAULT no path")
+                raise SystemExit(2)
+            log("REPLAN " + (fix.get("name") or here_id))
+            log("PLAN " + " ".join(path))
+        elif path and path[0] not in live:
+            log(f"FAULT {path[0]} not in {sorted(live)}")
+            raise SystemExit(2)
+    for step_no, direction in enumerate(path, start=1):
         check_stop()
-        room = look()
-        direction, _remain = hunt_choice(here_id, dest_id, room, last)
-        if not direction:
-            log(f"FAULT no printed path {printed_exits(room)}")
-            raise SystemExit(2)
-        step_no += 1
+        room = keep_horse(room)
         log(f"{step_no} {direction}")
-        step_once(direction)
+        room = step_once(direction)
         nxt = quow_neighbour(here_id, direction)
-        room = look()
-        block = daftjunk_minimap.room_block(console_text())
-        placed = current_fix().get("room_id") or ""
-        printed = quow_map.printed_exits(block) if block else set()
-        # A seen street can make street_fits reject the room we just walked
-        # into. Keep that walked neighbour when every printed exit is one
-        # Quow recorded for it.
-        walked_ok = bool(nxt and printed and printed <= quow_map.compass_exits(nxt))
-        if nxt and block and (quow_map.follow_fits(nxt, block) or walked_ok):
+        if nxt:
             here_id = nxt
-        elif placed:
-            here_id = placed
-        elif nxt:
-            here_id = nxt
-        else:
-            log("FAULT lost placement")
-            raise SystemExit(2)
-        last = direction
-        recent.append(here_id)
-        if _hunt_looping(recent):
-            log("FAULT loop")
-            raise SystemExit(2)
-        room = look()
-        if here_id != dest_id:
+        room = keep_horse(room)
+        if step_no < len(path):
             ended = hunt_here(room)
             if ended == "unprovoked":
                 log("unprovoked")
+            room = keep_horse(room)
     if here_id != dest_id:
         log("FAULT hunt did not arrive")
         raise SystemExit(2)
     log("DONE hunt")
+    start_auto_reset()
 
 
 def resolve_route(name: str) -> str:
@@ -471,10 +688,14 @@ def do_route(name: str, start: int = 0) -> None:
         raise SystemExit(2)
     log(f"ROUTE {name} steps={len(steps)} start={start}")
     room = look()
+    room = keep_horse(room)
+    room = sell_here(room)
     index = start
     while index < len(steps):
         check_stop()
+        room = keep_horse(room)
         ended = hunt_here(room)
+        room = keep_horse(room)
         if ended == "unprovoked":
             trio = steps[index : index + 3]
             log(f"retreat unprovoked before {index + 1}")
@@ -482,18 +703,76 @@ def do_route(name: str, start: int = 0) -> None:
                 step_no = index + offset
                 log(f"{step_no} {direction} retreat")
                 room = step_once(direction)
-                if "obvious exit" not in h.plain(room).lower():
-                    room = look()
+                room = keep_horse(room)
             index += len(trio)
+            room = sell_here(room)
             continue
+        room = sell_here(room)
+        room = keep_horse(room)
         direction, _note = steps[index]
         index += 1
         log(f"{index} {direction}")
         room = step_once(direction)
-        if "obvious exit" not in h.plain(room).lower():
-            room = look()
+        room = keep_horse(room)
+    room = sell_here(room)
+    room = keep_horse(room)
     hunt_here(room)
+    keep_horse(room)
     log("DONE route")
+    start_auto_reset()
+
+
+def remember_hunt(mode: str, arg: str) -> None:
+    """Keep the last hunt or route so Repeat can start it again after reset."""
+    if mode not in ("hunt", "route") or not arg:
+        return
+    payload = {"mode": mode, "arg": arg}
+    (ROOT / "last-hunt.json").write_text(json.dumps(payload) + "\n", encoding="utf-8")
+
+
+def auto_reset_wanted() -> bool:
+    """True when the Reset tab Auto reset box is ticked."""
+    try:
+        data = json.loads(RESET_STEPS.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    return bool(isinstance(data, dict) and data.get("auto_reset"))
+
+
+def reset_running() -> bool:
+    """True when reset.py is already a live command writer."""
+    try:
+        out = subprocess.check_output(
+            [
+                "powershell",
+                "-NoProfile",
+                "-WindowStyle",
+                "Hidden",
+                "-Command",
+                "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'reset\\.py' } | Select-Object -ExpandProperty ProcessId",
+            ],
+            text=True,
+            errors="replace",
+            creationflags=0x08000000,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return False
+    return bool(out.strip())
+
+
+def start_auto_reset() -> None:
+    """Start the ticked reset rituals after a route hunt finishes."""
+    if not auto_reset_wanted():
+        return
+    if reset_running():
+        log("AUTO RESET already running")
+        return
+    log("AUTO RESET")
+    subprocess.Popen(
+        [sys.executable, "-u", str(ROOT / "reset.py")],
+        cwd=str(ROOT),
+        creationflags=0x00000008 | 0x08000000,
+    )
 
 
 def list_hunts() -> list[dict]:
@@ -807,6 +1086,8 @@ def main() -> None:
     if mode == "route" and len(sys.argv) > 3 and sys.argv[3].isdigit():
         start = int(sys.argv[3])
     log(f"MAPGO {mode} {arg}".strip())
+    remember_hunt(mode, arg)
+    ritual_stall.begin(mode or "walk")
     try:
         if mode == "speedwalk":
             do_speedwalk(arg)
@@ -819,6 +1100,15 @@ def main() -> None:
         else:
             log("FAULT unknown mode")
             raise SystemExit(2)
+        ritual_stall.finish("DONE " + (mode or "walk"))
+    except Exception:
+        import traceback
+
+        detail = traceback.format_exc()
+        log("FAULT crash")
+        with LOG.open("a", encoding="utf-8", newline="\n") as handle:
+            handle.write(detail)
+        raise
     finally:
         if PIDFILE.exists():
             try:

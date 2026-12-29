@@ -1,0 +1,134 @@
+{
+  "ankh-morpork": {
+    "name": "Ankh-Morpork",
+    "trainer": "Robert Hatchett, Palace Guard headquarters",
+    "trainer_here": ["robert hatchett", "entrance to the headquarters"],
+    "smithy": {
+      "name": "Palace Guard smithy",
+      "here": ["huge forge", "palace guard smithy"],
+      "to": ["southwest", "southwest", "northwest"],
+      "back": ["southeast", "northeast", "northeast"]
+    },
+    "vault": {
+      "name": "Nella's vault, Barbican",
+      "to": ["northeast", "southeast", "northeast", "northeast", "north", "northeast", "down", "north"],
+      "back": ["south", "up", "southwest", "south", "southwest", "southwest", "northwest", "southwest"]
+    },
+    "bank": {
+      "name": "Bing's Bank, Upper Broadway",
+      "here": ["uncomfortable couches", "banks everywhere"],
+      "to": ["northeast", "southeast", "southeast", "northeast"],
+      "back": ["southwest", "northwest", "northwest", "southwest"]
+    }
+  },
+  "sto-lat": {
+    "name": "Sto Lat",
+    "trainer": "Academy of Artificers",
+    "trainer_here": ["academy of artificers"],
+    "smithy": {
+      "name": "Royal Market smithy",
+      "here": ["royal market smithy", "large room which houses the royal market smithy"],
+      "to": ["north", "east", "northeast", "east", "east", "south"],
+      "back": ["north", "west", "west", "southwest", "west", "south"]
+    },
+    "vault": {
+      "name": "No player vault in Sto Lat",
+      "to": [],
+      "back": []
+    },
+    "bank": {
+      "name": "Bing's Bank, King's Road",
+      "here": ["only one in sto lat", "only bank in sto lat", "bing's bank of sto lat"],
+      "to": ["north", "west", "west", "west", "south"],
+      "back": ["north", "east", "east", "east", "south"]
+    }
+  },
+  "bes-pelargic": {
+    "name": "Bes Pelargic",
+    "trainer": "Imperial Guard recruitment area",
+    "trainer_here": ["imperial guard recruitment"],
+    "smithy": {
+      "name": "Imperial Guard forge",
+      "here": ["imperial guard forge"],
+      "to": ["north"],
+      "back": ["south"]
+    },
+    "vault": {
+      "name": "Free Sitting Birds, Way of the Dragon",
+      "to": ["south", "west", "west", "west", "west", "west", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "northwest", "northwest", "northwest", "northwest", "north", "north", "west", "southwest", "southwest", "west", "northwest", "west", "southwest", "west", "northwest", "west", "west", "west", "northwest", "southwest", "northwest", "north", "west", "west", "west", "west", "west", "west", "west", "west", "west", "west", "west", "west", "west", "west", "south", "south", "south", "south", "east", "east", "north", "north", "east", "south", "south", "east", "north", "north", "northwest", "north", "west"],
+      "back": ["east", "south", "southeast", "south", "south", "west", "north", "north", "west", "south", "south", "west", "west", "north", "north", "north", "north", "east", "east", "east", "east", "east", "east", "east", "east", "east", "east", "east", "east", "east", "east", "south", "southeast", "northeast", "southeast", "east", "east", "east", "southeast", "east", "northeast", "east", "southeast", "east", "northeast", "northeast", "east", "south", "south", "southeast", "southeast", "southeast", "southeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "east", "east", "east", "east", "east", "north"]
+    },
+    "bank": {
+      "name": "First Imperial Bank of the Empire, Rhinu Road",
+      "here": ["first imperial bank"],
+      "to": ["south", "west", "west", "west", "west", "west", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "south", "south", "south", "east"],
+      "back": ["west", "north", "north", "north", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "east", "east", "east", "east", "east", "north"]
+    }
+  },
+  "genua": {
+    "name": "Genua",
+    "trainer": "Genua guildhouse",
+    "trainer_here": ["guildhouse"],
+    "smithy": {
+      "name": "Svorn Helmhard's forge",
+      "here": ["svorn helmhard", "helmhard's forge"],
+      "to": ["north", "down", "down", "west", "west", "south", "west", "west", "northeast", "north", "north", "northwest", "northwest", "west", "north", "north", "north", "north", "west", "west", "northwest", "northwest", "northwest", "west", "west", "west", "west", "north", "northwest", "north", "west", "north"],
+      "back": ["south", "east", "south", "southeast", "south", "east", "east", "east", "east", "southeast", "southeast", "southeast", "east", "east", "south", "south", "south", "south", "east", "southeast", "southeast", "south", "south", "southwest", "east", "east", "north", "east", "east", "up", "up", "south"]
+    },
+    "vault": {
+      "name": "Philip LeGrande, Royal Avenue",
+      "to": ["north", "down", "down", "west", "west", "south", "west", "west", "northeast", "north", "east", "east", "north", "east", "north"],
+      "back": ["south", "west", "south", "west", "west", "south", "southwest", "east", "east", "north", "east", "east", "up", "up", "south"]
+    },
+    "bank": {
+      "name": "Genua National Bank, Royal Avenue",
+      "here": ["genua national bank"],
+      "to": ["north", "down", "down", "west", "west", "south", "west", "west", "northeast", "north", "east", "east", "north"],
+      "back": ["south", "west", "west", "south", "southwest", "east", "east", "north", "east", "east", "up", "up", "south"]
+    }
+  },
+  "ephebe": {
+    "name": "Ephebe",
+    "trainer": "Klatchian Foreign Legion recruitment tent",
+    "trainer_here": ["foreign legion recruitment", "recruitment tent"],
+    "smithy": {
+      "name": "forge on Contradiction Close",
+      "here": ["forge on contradiction close", "contradiction close"],
+      "to": ["leave", "southeast", "southwest", "southwest", "southeast", "southeast", "southeast", "southeast", "southeast", "southeast", "southeast", "southeast", "east", "southeast", "east", "east", "east", "east", "northeast", "east", "northeast", "northeast", "northeast", "northeast", "northeast", "north", "northeast", "northeast", "north", "northeast", "southeast", "southeast", "northeast"],
+      "back": ["southwest", "northwest", "northwest", "southwest", "south", "southwest", "southwest", "south", "southwest", "southwest", "southwest", "southwest", "southwest", "west", "southwest", "west", "west", "west", "west", "northwest", "west", "northwest", "northwest", "northwest", "northwest", "northwest", "northwest", "north", "northwest", "northeast", "northwest", "north", "enter tent"]
+    },
+    "vault": {
+      "name": "Nostos, Logical Lane",
+      "to": ["leave", "west", "northwest", "northwest", "north", "west", "southwest", "west", "west", "west", "west", "west", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "southwest", "south", "southwest", "southeast", "southwest", "southwest", "south", "south", "south", "south", "south", "southeast", "east", "down", "east"],
+      "back": ["west", "up", "west", "south", "south", "south", "east", "east", "southeast", "northeast", "east", "northeast", "east", "east", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "northeast", "north", "northeast", "north", "northeast", "northwest", "northeast", "northwest", "down", "down", "northeast", "northeast", "enter tent"]
+    },
+    "bank": {
+      "name": "Bing's Bank, Ephebe",
+      "here": ["neat branch of bing", "bing's bank"],
+      "to": ["leave", "southeast", "southwest", "southwest", "southeast", "southeast", "southeast", "southeast", "southwest", "southwest", "southwest", "southeast", "southeast", "southeast", "east"],
+      "back": ["west", "northwest", "northwest", "northwest", "northeast", "northeast", "northeast", "northwest", "northwest", "north", "northwest", "northeast", "northwest", "north", "enter tent"]
+    }
+  },
+  "djelibeybi": {
+    "name": "Djelibeybi",
+    "trainer": "Djelian Guard entrance",
+    "trainer_here": ["entrance portal of the djelian guard", "djelian guard"],
+    "smithy": {
+      "name": "Djelian Guard smithy",
+      "here": ["djelian guard smithy", "guild forge"],
+      "to": ["east", "east", "east", "north", "north", "east"],
+      "back": ["west", "south", "south", "west", "west", "west"]
+    },
+    "vault": {
+      "name": "Thella, Scarab Walk",
+      "to": ["west", "west", "west", "south", "south", "south", "south", "east", "east", "east", "east", "southeast", "east", "northeast", "east", "north"],
+      "back": ["south", "west", "southwest", "west", "northwest", "west", "west", "west", "west", "north", "north", "north", "north", "northeast", "southeast", "east"]
+    },
+    "bank": {
+      "name": "Klatchian Continental Bank",
+      "here": ["klatchian continental bank"],
+      "to": ["west", "west", "west", "south", "south", "south", "south", "south", "south", "south", "west", "north"],
+      "back": ["south", "east", "north", "north", "north", "north", "north", "north", "north", "northeast", "southeast", "east"]
+    }
+  }
+}

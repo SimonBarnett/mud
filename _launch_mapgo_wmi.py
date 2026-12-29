@@ -2,7 +2,7 @@ import subprocess
 from pathlib import Path
 
 # Start the hunt outside the agent job so an agent restart cannot kill it.
-cmd = r"C:\Python\Python312\pythonw.exe -u \\flamingo\mud\_mapgo.py route Morpork 67"
+cmd = r"C:\Python\Python312\pythonw.exe -u \\flamingo\mud\_mapgo.py route Morpork 451"
 ps = (
     "Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{"
     " CommandLine = '" + cmd.replace("'", "''") + "';"

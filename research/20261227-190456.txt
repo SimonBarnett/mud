@@ -1,0 +1,37 @@
+query: Discworld MUD horse feeding syntax: can I get 3 handfuls of hay from a sack, and can I feed 3 handfuls of hay to a horse in one command? Quote the exact commands. If feed only accepts one handful, say so. How many Fibre percent does one hay handful add, and how many Calories percent does one oats handful add?
+
+context:
+Live console: one feed hay raised dobin Fibre from 20% to 40%, then from 40% to 60%. Calories stayed 74%. feed 1 handful of oats to dobin printed You feed some oats to the blood bay horse. Need plural handful syntax only.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Discworld MUD horse feeding syntax: can I get 3 handfuls of hay from a sack, and can I feed 3 handfuls of hay to a horse in one command? Quote the exact commands. If feed only accepts one handful, say so. How many Fibre percent does one hay handful add, and how many Calories percent does one oats handful add? Live console: one feed hay raised dobin Fibre from 20% to 40%, then from 40% to 60%. Calories stayed 74%. feed 1 handful of oats to dobin printed You feed some oats to the blood bay horse. Need plural handful syntax only.
+Discworld MUD horse feeding syntax: can I get 3 handfuls of hay from a sack, and can I feed 3 handfuls of hay to a horse in one command? Quote the exact commands. If feed only accepts one handful, say so. How many Fibre percent does one hay handful add, and how many Calories percent does one oats handful add?
+
+Live console: one feed hay raised dobin Fibre from 20% to 40%, then from 40% to 60%. Calories stayed 74%. feed 1 handful of oats to dobin printed You feed some oats to the blood bay horse. Need plural handful syntax only.
+AI Mode reply for Discworld MUD horse feeding syntax: can I get 3 handfuls of hay from a sack, and can I feed 3 handfuls of hay to a horse in one command? Quote the exact commands. If feed only accepts one handful, say so. How many Fibre percent does one hay handful add, and how many Calories percent does one oats handful add? Live console: one feed hay raised dobin Fibre from 20% to 40%, then from 40% to 60%. Calories stayed 74%. feed 1 handful of oats to dobin printed You feed some oats to the blood bay horse. Need plural handful syntax only.
+Discworld MUD horse feeding syntax: can I get 3 handfuls of hay from a sack, and can I feed 3 handfuls of hay to a horse in one command? Quote the exact commands. If feed only accepts one handful, say so. How many Fibre percent does one hay handful add, and how many Calories percent does one oats handful add?
+
+Live console: one feed hay raised dobin Fibre from 20% to 40%, then from 40% to 60%. Calories stayed 74%. feed 1 handful of oats to dobin printed You feed some oats to the blood bay horse. Need plural handful syntax only.
+AI Mode reply for Discworld MUD horse feeding syntax: can I get 3 handfuls of hay from a sack, and can I feed 3 handfuls of hay to a horse in one command? Quote the exact commands. If feed only accepts one handful, say so. How many Fibre percent does one hay handful add, and how many Calories percent does one oats handful add? Live console: one feed hay raised dobin Fibre from 20% to 40%, then from 40% to 60%. Calories stayed 74%. feed 1 handful of oats to dobin printed You feed some oats to the blood bay horse. Need plural handful syntax only.
+According to the Discworld MUD Wiki Mounts page, one handful of hay adds 20% Fibre, and one handful of oats adds 20% Calories (plus 5% Fibre). 
+Stat Gains per Handful
+Hay (1 handful): Adds +20% Fibre (0% Calories).
+Oats (1 handful): Adds +20% Calories and +5% Fibre. 
+Plural Handful Syntax
+Getting from a sack: Discworld MUD's get command supports quantity modifiers with continuous/piled items like hay, allowing you to use get 3 handfuls of hay from sack.
+Feeding a horse: I could not confirm whether the feed command accepts plural quantities (such as feed 3 handfuls of hay to dobin) in a single command or if it restricts you to one handful at a time (feed 1 handful of hay to dobin / feed hay to dobin). You can check the exact in-game syntax parameters by typing syntax feed in your console.
+If you run syntax feed or test feed 3 handfuls of hay to dobin in your console and share the output, I can help troubleshoot any parser quirks or help you calculate a feeding schedule for Dobin's current stats.
+AI responses may include mistakes. Learn more
+Discworld MUD Wiki
+Mounts
+3 Jan 2026 — Feeding hay raises +20% fibre for one handful of hay. If this raises fibre above 100%, nothing wrong seems to happen. Fibre: Feed ...
+Skip to previous prompt
+AI Mode response is ready

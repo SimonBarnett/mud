@@ -1,0 +1,1 @@
+Barleyfold died after walking with a broken left leg. The console said: You're really in no state to be moving about with your left leg broken. Need the Discworld MUD command that reports broken bones before a speedwalk, and the exact reply text for a broken limb versus no broken bones.

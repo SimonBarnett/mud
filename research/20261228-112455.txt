@@ -1,0 +1,57 @@
+query: Discworld MUD horse stamina: what does low mount stamina mean, how does it recover, and does low stamina make a following horse wander off or refuse to follow?
+
+context:
+Live assess dobin just now: Burden ~50%, Fibre ~80%, Calories ~90%, Cleanliness ~100%, Stamina ~10%. Earlier in the same hunt at the Elm Street general shop, assess showed Burden ~60%, Fibre ~0%, Calories ~50%, Stamina ~0%. After feeding, stamina was ~10%. The horse had followed a long street hunt, then got bored of following and wandered off. Official help mount says vitality affects stamina and recovery, mounts need calories when they have been using stamina, and burden increases stamina cost to move.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Discworld MUD horse stamina: what does low mount stamina mean, how does it recover, and does low stamina make a following horse wander off or refuse to follow? Live assess dobin just now: Burden ~50%, Fibre ~80%, Calories ~90%, Cleanliness ~100%, Stamina ~10%. Earlier in the same hunt at the Elm Street general shop, assess showed Burden ~60%, Fibre ~0%, Calories ~50%, Stamina ~0%. After feeding, stamina was ~10%. The horse had followed a long street hunt, then got bored of following and wandered off. Official help mount says vitality affects stamina and recovery, mounts need calories when they have been using stamina, and burden increases stamina cost to move.
+Discworld MUD horse stamina: what does low mount stamina mean, how does it recover, and does low stamina make a following horse wander off or refuse to follow?
+
+Live assess dobin just now: Burden ~50%, Fibre ~80%, Calories ~90%, Cleanliness ~100%, Stamina ~10%. Earlier in the same hunt at the Elm Street general shop, assess showed Burden ~60%, Fibre ~0%, Calories ~50%, Stamina ~0%. After feeding, stamina was ~10%. The horse had followed a long street hunt, then got bored of following and wandered off. Official help mount says vitality affects stamina and recovery, mounts need calories when they have been using stamina, and burden increases stamina cost to move.
+AI Mode reply for Discworld MUD horse stamina: what does low mount stamina mean, how does it recover, and does low stamina make a following horse wander off or refuse to follow? Live assess dobin just now: Burden ~50%, Fibre ~80%, Calories ~90%, Cleanliness ~100%, Stamina ~10%. Earlier in the same hunt at the Elm Street general shop, assess showed Burden ~60%, Fibre ~0%, Calories ~50%, Stamina ~0%. After feeding, stamina was ~10%. The horse had followed a long street hunt, then got bored of following and wandered off. Official help mount says vitality affects stamina and recovery, mounts need calories when they have been using stamina, and burden increases stamina cost to move.
+Discworld MUD horse stamina: what does low mount stamina mean, how does it recover, and does low stamina make a following horse wander off or refuse to follow?
+
+Live assess dobin just now: Burden ~50%, Fibre ~80%, Calories ~90%, Cleanliness ~100%, Stamina ~10%. Earlier in the same hunt at the Elm Street general shop, assess showed Burden ~60%, Fibre ~0%, Calories ~50%, Stamina ~0%. After feeding, stamina was ~10%. The horse had followed a long street hunt, then got bored of following and wandered off. Official help mount says vitality affects stamina and recovery, mounts need calories when they have been using stamina, and burden increases stamina cost to move.
+AI Mode reply for Discworld MUD horse stamina: what does low mount stamina mean, how does it recover, and does low stamina make a following horse wander off or refuse to follow? Live assess dobin just now: Burden ~50%, Fibre ~80%, Calories ~90%, Cleanliness ~100%, Stamina ~10%. Earlier in the same hunt at the Elm Street general shop, assess showed Burden ~60%, Fibre ~0%, Calories ~50%, Stamina ~0%. After feeding, stamina was ~10%. The horse had followed a long street hunt, then got bored of following and wandered off. Official help mount says vitality affects stamina and recovery, mounts need calories when they have been using stamina, and burden increases stamina cost to move.
+In Discworld MUD, low mount stamina means 
+[Highlight start]
+your horse is exhausted from moving while burdened, fast-traveling, or fighting, which stops it from fast-traveling and lowers its combat effectiveness
+[Highlight end]
+. However, a horse getting "bored" of following and wandering off is caused by low adventuring.movement.riding.horse skill or running out of player GP, rather than low stamina. 
+What Low Mount Stamina Means
+Movement & Fast Travel. Stamina is spent whenever a horse uses fast travel (ride to), fights, or walks room-by-room while carrying weight (Burden > 0%). At 0% stamina, a horse cannot complete fast-travel routes and will stop mid-journey.
+Combat. Fighting with low stamina makes your mount noticeably less effective in combat.
+Normal Unburdened Walking. Moving room-by-room while unburdened (0% burden) does not drain stamina. Because Dobin was at 50–60% burden during a long street hunt, every step drained stamina until it hit 0%. 
+How Stamina Recovers
+Passive Regeneration over Time. Feeding oats or hay does not directly refill the stamina bar—food only restores Calories and Fibre. Stamina regenerates passively over time.
+Factors Affecting Recovery. Recovery speed is governed by your horse's Vitality trait and requires the horse to have Calories available to burn. Sickness temporarily lowers traits (including Vitality), slowing down recovery.
+Speeding It Up. Stop moving while burdened (or unload items to lower burden) and give Dobin time to rest while Calories are topped up. 
+Why Dobin Got "Bored" and Wandered Off
+Skill Checks & Player GP. According to the Discworld MUD Wiki Mounts guide, leading a horse (lead <mount>) relies on your adventuring.movement.riding.horse skill and your own Guild Points (GP).
+Cause of Dropping Follow. If your player GP runs low during a long hunt, or if your riding skill check fails (which is modified by your horse's Docility trait), the horse will stop following and wander off. 
+If you'd like help diagnosing the exact cause or optimizing your setup, share:
+Your riding skill bonus (adventuring.movement.riding.horse)
+Dobin's traits (assess dobin traits)
+Whether Dobin shows any illness (assess dobin health)
+AI responses may include mistakes. Learn more
++1
+Discworld MUD Wiki
+Mounts - Discworld MUD Wiki
+3 Jan 2026 — Vitality determines the stamina of the horse. Stamina is consumed during fast travel, regular travel while burdened, and combat - ...
+Discworld MUD Wiki
+Travel - Discworld MUD Wiki
+3 Apr 2021 — This can be caused by the mount becoming exhausted (mounts have finite stamina, that regenerates slowly over time), being accosted...
+discworld.atuin.net
+Discworld MUD - /doc/object/mount
+Vitality affects how much stamina your mount has and how quickly it recovers, docility affects the amount of riding skill required...
+Show all
+Skip to previous prompt
+AI Mode response is ready

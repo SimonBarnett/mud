@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parent
 CMDS = ROOT / "cmds.txt"
 OUT = ROOT / "play-console.txt"
 ACCT = ROOT / "account.txt"
+SEND_STOP = ROOT / "send.stop"
+CMDS_SKIP = ROOT / "cmds.skip"
 
 IAC, SE, SB = 255, 240, 250
 WILL, WONT, DO, DONT = 251, 252, 253, 254
@@ -179,7 +181,7 @@ def main() -> None:
     if not CMDS.exists():
         CMDS.write_text("", encoding="utf-8")
     # A restart must not replay commands already sitting in cmds.txt.
-    offset = len(CMDS.read_text(encoding="utf-8"))
+    offset = CMDS.stat().st_size
     sess = Session(password)
     try:
         banner = sess.read_for(12, quiet=1.0)
@@ -204,11 +206,29 @@ def main() -> None:
             if not CMDS.exists():
                 time.sleep(0.05)
                 continue
-            pending = CMDS.read_text(encoding="utf-8")
-            # offset is character offset of consumed commands
-            if offset > len(pending):
-                offset = len(pending)
-            fresh = pending[offset:]
+            # Read only commands added since the last check. The queue is
+            # already about a megabyte, and a full reread delayed every send.
+            size = CMDS.stat().st_size
+            if offset > size:
+                offset = size
+            if size == offset:
+                fresh = ""
+            else:
+                with CMDS.open("rb") as handle:
+                    handle.seek(offset)
+                    fresh = handle.read().decode("utf-8", errors="replace")
+                    offset = handle.tell()
+            # Emergency stop clears the unsent command queue and sends nothing.
+            if SEND_STOP.exists() or CMDS_SKIP.exists():
+                offset = CMDS.stat().st_size
+                try:
+                    CMDS_SKIP.unlink()
+                except FileNotFoundError:
+                    pass
+                extra = sess.read_for(0.05, quiet=0.05)
+                if extra.strip():
+                    idle = time.time() + 600
+                continue
             if not fresh.strip():
                 extra = sess.read_for(0.05, quiet=0.05)
                 if extra.strip():
@@ -223,8 +243,9 @@ def main() -> None:
                         sess.send("")
                         sess.read_for(10, quiet=0.2, until_prompt=True)
                 continue
-            offset = len(pending)
             for raw in fresh.splitlines():
+                if SEND_STOP.exists():
+                    break
                 cmd = raw.strip("\n")
                 if cmd == "[[BLANK]]":
                     sess.send("")

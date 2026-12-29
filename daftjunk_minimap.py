@@ -43,6 +43,8 @@ SOURCE = "https://dw.daftjunk.com/show.php"
 
 _rooms: dict[str, list[dict]] = {}
 _fix = {"map": "", "x": None, "y": None, "room": ""}
+# A speedwalk already knows the rooms. Step that list as each room prints.
+_route = {"key": "", "rooms": [], "i": 0}
 # Spectator serves the minimap from several threads. Placement state is
 # shared, so one locate must finish before another starts.
 _LOCK = threading.RLock()
@@ -215,8 +217,28 @@ def rooms(map_name: str) -> list[dict]:
                             "shop_id": None,
                         }
                     )
+        if map_name == "Ankh-Morpork":
+            # The colour keys are drawn as squares. Those glyphs are not rooms.
+            loaded = [
+                room
+                for room in loaded
+                if not legend_glyph(int(room["x"]), int(room["y"]))
+            ]
         _rooms[map_name] = loaded
     return _rooms[map_name]
+
+
+def legend_glyph(x: int, y: int) -> bool:
+    """True for an Ankh-Morpork colour-key square, not a room."""
+    if x >= 1160 and y >= 1135:
+        return True
+    if x <= 90 and y <= 200:
+        return True
+    if x <= 220 and y >= 1140:
+        return True
+    if x >= 1180 and y <= 80:
+        return True
+    return False
 
 
 def indoor_glyphs(map_name: str) -> list[dict]:
@@ -231,6 +253,27 @@ def indoor_glyphs(map_name: str) -> list[dict]:
     for x, y, color in daftjunk_rooms.find_squares(image):
         found.append({"map": map_name, "x": x, "y": y, "kind": "square", "color": color, "name": None, "shop_id": None})
     return found
+
+
+def indoor_fix(fix: dict | None = None) -> bool:
+    """True when the saved fix is on an indoor map.
+
+    Quow stores display names such as AM Temples. INDOOR_MAPS uses AM_Temples.
+    """
+    fix = _fix if fix is None else fix
+    quow_map.load()
+    room = quow_map._rooms.get(fix.get("room_id") or "")
+    if room:
+        return int(room["map_id"]) not in quow_map.OUTDOOR_MAPS
+    name = str(fix.get("map") or "")
+    if not name:
+        return False
+    if name in INDOOR_MAPS or name.replace(" ", "_") in INDOOR_MAPS:
+        return True
+    for map_id, (label, _image) in quow_map.MAPS.items():
+        if label == name:
+            return map_id not in quow_map.OUTDOOR_MAPS
+    return False
 
 
 def city_for(text: str) -> str:
@@ -431,7 +474,7 @@ def _move_word(cmd: str) -> str:
         return low
     word = low.split()[0]
     if word in ("enter", "leave", "go", "climb"):
-        return word
+        return low
     return ""
 
 
@@ -504,9 +547,7 @@ def _room_tail(text: str, window: int = 80000) -> str:
     tail = text[-window:]
     if "obvious exit" in tail or "obvious exit" in tail.lower():
         return tail
-    at = text.rfind("obvious exit")
-    if at < 0:
-        at = text.lower().rfind("obvious exit")
+    at = quow_map._exit_at(text)
     if at < 0:
         return tail
     start = max(0, at - window)
@@ -567,10 +608,48 @@ def room_block(text: str) -> str:
     else:
         room_start = max(0, at - 2500)
     echo_start = plain.rfind(">> ", 0, at)
-    start = echo_start if echo_start >= room_start else room_start
+    start = room_start
+    if echo_start >= room_start:
+        cmd = _echo_command(plain, at)
+        aliases = _movement_aliases(plain)
+        # A password, list, or other non-room echo is not the start of this room.
+        if _move_word(cmd) or cmd.split()[:1] in (["look"], ["l"]) or cmd in aliases:
+            start = echo_start
+        else:
+            start = max(room_start, at - 1800)
+            # Login prints the room after "Queued command: look", with no move echo.
+            queued = plain.lower().rfind("queued command: look", 0, at)
+            if queued >= 0:
+                newline = plain.find("\n", queued)
+                if newline >= 0:
+                    start = max(start, newline + 1)
     end = nxt if nxt >= 0 else len(plain)
     block = plain[start:end]
-    return block
+    return _without_panels(block)
+
+
+def _without_panels(block: str) -> str:
+    """Drop skills and score printed ahead of the room.
+
+    A pager blank is not a move, so the room slice can start inside a skills
+    or score panel. Score names the Palace Guard, and that is not the room.
+    """
+    low = block.lower()
+    exit_at = low.rfind("obvious exit")
+    if exit_at < 0:
+        return block
+    cut = 0
+    logged = low.rfind("have logged in", 0, exit_at)
+    if logged >= 0:
+        newline = block.find("\n", logged)
+        if newline >= 0:
+            cut = max(cut, newline + 1)
+    fence = block.rfind("====", 0, exit_at)
+    if fence >= 0:
+        newline = block.find("\n", fence)
+        if newline >= 0:
+            cut = max(cut, newline + 1)
+    return block[cut:] if cut else block
 
 
 def last_direction(text: str) -> str:
@@ -630,9 +709,24 @@ def arrival_command(block: str, text: str) -> str:
         if move:
             return move
         # A speedwalk alias prints each room after one echo. Follow that step.
-        # A look reprints the room reached by the previous move.
         if cmd:
-            return previous_move(text)
+            plain = hunt_loop.plain(text[-80000:] if len(text) > 80000 else text)
+            if cmd in _movement_aliases(plain):
+                return previous_move(text)
+            # A list, login, or look is not a new step.
+            return ""
+    # A login look prints the room with no move echo. The south from before
+    # quit is not this arrival.
+    plain = hunt_loop.plain(text[-80000:] if len(text) > 80000 else text)
+    low = plain.lower()
+    login_at = max(low.rfind("do come again"), low.rfind("enter password"), low.rfind("inventory regeneration"))
+    move_at = -1
+    for match in _ECHO.finditer(plain):
+        cmd = (match.group(1) or match.group(2) or "").strip().lower()
+        if _move_word(cmd):
+            move_at = match.start()
+    if login_at > move_at:
+        return ""
     return previous_move(text)
 
 
@@ -780,6 +874,8 @@ def replay_underdocks(text: str) -> None:
 def indoor_map_for(block: str) -> str:
     """Indoor map for this room, or empty when the room is outside."""
     low = " ".join(block.lower().split())
+    # Score always names the guild. That line is not a Palace Guard room.
+    low = re.sub(r"level \d+ in the ankh-morpork palace guard", " ", low)
     if underdock_room(block):
         return "AM_Docks"
     if "may be entered from here" in low or "stands just to the" in low:
@@ -1148,7 +1244,152 @@ def landmark(block: str) -> dict | None:
 def locate(text: str) -> dict:
     """Current confirmed map position, or the last confirmed one."""
     with _LOCK:
-        return _locate(text)
+        if _route["rooms"]:
+            return dict(_fix)
+        return _attach_dock_room(_locate(text), room_block(text))
+
+
+def _apply_place(place: dict) -> None:
+    _fix["map"] = place.get("map") or ""
+    _fix["x"] = place.get("x")
+    _fix["y"] = place.get("y")
+    _fix["name"] = place.get("name") or ""
+    _fix["room_id"] = place.get("room_id") or ""
+    _fix["image"] = place.get("image") or ""
+
+
+def begin_route(start_id: str, steps: list[str], key: str) -> bool:
+    """Remember the rooms a speedwalk will print. No placement search."""
+    if not start_id or not steps or key == _route["key"]:
+        return bool(_route["rooms"])
+    rooms = [start_id]
+    here = start_id
+    for step in steps:
+        nxt = quow_map.graph_step(here, step)
+        if not nxt:
+            return False
+        rooms.append(nxt)
+        here = nxt
+    _route["key"] = key
+    _route["rooms"] = rooms
+    _route["i"] = 0
+    place = quow_map.place_of(start_id)
+    if place:
+        _apply_place(place)
+        quow_map.hold_room(start_id)
+    return True
+
+
+def end_route() -> None:
+    _route["key"] = ""
+    _route["rooms"] = []
+    _route["i"] = 0
+
+
+def catch_route(printed: int, block: str = "") -> None:
+    """Move the armed speedwalk to the rooms already printed."""
+    if not _route["rooms"]:
+        return
+    _route["i"] = max(0, min(int(printed), len(_route["rooms"]) - 1))
+    room_id = _route["rooms"][_route["i"]]
+    place = quow_map.place_of(room_id) or {}
+    if place:
+        _apply_place(place)
+        quow_map.hold_room(room_id, block)
+
+
+# A city speedwalk prints well past 12000 characters. The alias and the
+# spw echo must stay visible for the whole walk, or the map stops stepping.
+SPW_WINDOW = 800000
+
+
+def _spw_echo(plain: str) -> int:
+    return max(plain.rfind(">> 'spw'"), plain.rfind('>> "spw"'))
+
+
+_spw_cache = {"size": -1, "state": None}
+
+
+def speedwalk_state(text: str) -> dict:
+    """Latest spw path, rooms printed since it started, and whether it ended."""
+    empty = {"key": "", "steps": [], "printed": 0, "spw_at": -1, "done": True}
+    if not text:
+        return empty
+    size = len(text)
+    cached = _spw_cache["state"]
+    if cached is not None and int(_spw_cache["size"]) == size:
+        return dict(cached)
+    raw_spw = max(text.rfind(">> 'spw'"), text.rfind('>> "spw"'))
+    # An old speedwalk is finished. Plain of the last 800,000 characters on
+    # every map refresh held the spectator for about a tenth of a second.
+    if raw_spw < 0 or size - raw_spw > SPW_WINDOW:
+        _spw_cache["size"] = size
+        _spw_cache["state"] = empty
+        return dict(empty)
+    start = max(0, raw_spw - 12000)
+    plain = hunt_loop.plain(text[start:])
+    spw_at = _spw_echo(plain)
+    if spw_at < 0:
+        _spw_cache["size"] = size
+        _spw_cache["state"] = empty
+        return dict(empty)
+    before = plain[:spw_at]
+    at = before.lower().rfind("alias spw ")
+    if at < 0:
+        _spw_cache["size"] = size
+        _spw_cache["state"] = empty
+        return dict(empty)
+    line = plain[at:].splitlines()[0]
+    body = line.split("alias spw ", 1)[-1].strip().strip("'\"")
+    steps = [step.strip().strip("'\"") for step in body.split(";") if step.strip().strip("'\"")]
+    if not steps:
+        _spw_cache["size"] = size
+        _spw_cache["state"] = empty
+        return dict(empty)
+    rest = plain[spw_at:]
+    printed = rest.lower().count("obvious exit")
+    done = printed >= len(steps)
+    later = rest.find(">> ", 3)
+    last_exit = rest.lower().rfind("obvious exit")
+    if later > 0 and (last_exit < 0 or later > last_exit):
+        done = True
+    state = {
+        "key": body,
+        "steps": steps,
+        "printed": printed,
+        "spw_at": raw_spw,
+        "done": done,
+    }
+    _spw_cache["size"] = size
+    _spw_cache["state"] = state
+    return dict(state)
+
+
+def planned_speedwalk(text: str) -> tuple[str, list[str]]:
+    """Latest unfinished spw path, or empty once that walk has ended."""
+    state = speedwalk_state(text)
+    if state["done"] or not state["steps"]:
+        return "", []
+    return state["key"], state["steps"]
+
+
+def _attach_dock_room(fix: dict, block: str) -> dict:
+    """Give an underdock coordinate its Quow room when the walk already placed it."""
+    if fix.get("room_id") or not block or fix.get("x") is None:
+        return fix
+    if (fix.get("map") or "") not in ("AM_Docks", "AM Docks"):
+        return fix
+    room_id = quow_map.room_on_pixel(5, int(fix["x"]), int(fix["y"]), block)
+    placed = quow_map.place_of(room_id) if room_id else None
+    if not placed:
+        return fix
+    fix["room_id"] = room_id
+    fix["name"] = placed.get("name") or fix.get("name") or ""
+    fix["image"] = placed.get("image") or fix.get("image") or ""
+    _fix["room_id"] = room_id
+    _fix["name"] = fix["name"]
+    _fix["image"] = fix["image"]
+    return fix
 
 
 def _locate(text: str) -> dict:
@@ -1160,6 +1401,21 @@ def _locate(text: str) -> dict:
     # on the AM Docks map, not on the Ankh-Morpork street crop.
     if placed and underdock_room(block) and placed.get("map_id") != 5:
         placed = None
+    # An outdoor look is not the temple or courtyard the marker got stuck on.
+    # The Palace Guard courtyard prints the weather and still belongs on AM Warriors.
+    if placed and hunt_loop.outdoors(block) and int(placed.get("map_id") or 0) not in quow_map.OUTDOOR_MAPS:
+        if not quow_map.exits_equal(placed.get("room_id") or "", block):
+            placed = None
+    if not placed and indoor_fix() and hunt_loop.outdoors(block) and not indoor_map_for(block):
+        quow_map._here["room_id"] = ""
+        quow_map._here["block"] = ""
+        quow_map._here["move"] = ""
+        quow_map._miss_key = ""
+        quow_map._replay_at = 0
+        placed = quow_map.locate(text, block, lambda _text: arrival_command(block, text))
+        if placed and hunt_loop.outdoors(block) and int(placed.get("map_id") or 0) not in quow_map.OUTDOOR_MAPS:
+            if not quow_map.exits_equal(placed.get("room_id") or "", block):
+                placed = None
     if placed:
         _fix["map"] = placed["map"]
         _fix["x"] = int(placed["x"])
@@ -1189,7 +1445,37 @@ def _locate(text: str) -> dict:
         _fix["name"] = ""
         _fix["room_id"] = ""
         return dict(_fix)
-    if _fix.get("room_id") or _fix.get("image"):
+    # An outdoor look must not keep an indoor marker. Quow can miss the
+    # street after a bad indoor follow, and the last temple or courtyard
+    # fix would otherwise stay on the minimap.
+    kept_indoor = indoor_fix()
+    if kept_indoor and hunt_loop.outdoors(block) and not indoor_map_for(block):
+        _fix["map"] = ""
+        _fix["x"] = None
+        _fix["y"] = None
+        _fix["room"] = ""
+        _fix["room_id"] = ""
+        _fix["image"] = ""
+        _fix["name"] = ""
+    elif _fix.get("room_id") or _fix.get("image"):
+        # Keep the last room only while this look still confirms it. After a
+        # move, a guessed street snap would show the wrong circle.
+        kept_id = _fix.get("room_id") or quow_map._here.get("room_id") or ""
+        moved = arrival_command(block, text)
+        left = bool(moved and quow_map.room_step(moved) and block != _fix.get("room"))
+        if kept_id and quow_map.arrival_confirms(kept_id, block) and not left:
+            return dict(_fix)
+        _fix["map"] = ""
+        _fix["x"] = None
+        _fix["y"] = None
+        _fix["room"] = ""
+        _fix["room_id"] = ""
+        _fix["image"] = ""
+        _fix["name"] = ""
+        mark = landmark(block)
+        if mark:
+            remember(mark["map"], mark, block)
+            return dict(_fix)
         return dict(_fix)
     mark = landmark(block)
     if mark:
@@ -1248,12 +1534,15 @@ def _locate(text: str) -> dict:
     direction = last_direction(text)
     if _fix["x"] is not None and _fix["map"] == map_name and direction:
         nxt = snap(map_name, int(_fix["x"]), int(_fix["y"]), direction, prefer_kind(block))
-        if nxt:
+        if nxt and _snap_fits(nxt, block):
             remember(map_name, nxt, block)
             return dict(_fix)
     if not _fix["map"]:
         _fix["map"] = map_name
     return dict(_fix)
+
+
+_IMAGE_CACHE = {}
 
 
 def _crop_image(fix: dict):
@@ -1264,7 +1553,22 @@ def _crop_image(fix: dict):
         image_path = daftjunk_rooms.map_path(map_name)
         if map_name in INDOOR_MAPS and not Path(image_path).exists():
             image_path = str(ROOT / "daftjunk" / (map_name + ".png"))
-    return Image.open(image_path).convert("RGB")
+    cached = _IMAGE_CACHE.get(image_path)
+    if cached is None:
+        cached = Image.open(image_path).convert("RGB")
+        _IMAGE_CACHE[image_path] = cached
+    return cached
+
+
+def _snap_fits(room: dict, block: str) -> bool:
+    """False when the snapped pixel is a Quow room whose exits disagree."""
+    if room.get("x") is None or not block or not quow_map.printed_exits(block):
+        return True
+    map_id = 1
+    pixel = quow_map.room_on_pixel(map_id, int(room["x"]), int(room["y"]), block)
+    if not pixel:
+        return True
+    return quow_map.exits_agree(pixel, block) and quow_map.street_fits(pixel, block)
 
 
 def crop_mark(text: str) -> dict | None:
@@ -1298,7 +1602,11 @@ def _image_for_map(map_name: str, fix: dict):
         if label == map_name:
             path = quow_map.image_path(map_id)
             if path.exists():
-                return Image.open(path).convert("RGB")
+                cached = _IMAGE_CACHE.get(str(path))
+                if cached is None:
+                    cached = Image.open(path).convert("RGB")
+                    _IMAGE_CACHE[str(path)] = cached
+                return cached
     return _crop_image({"map": map_name, "image": ""})
 
 
@@ -1335,8 +1643,9 @@ def crop_stamp(text: str, stamp: str) -> bytes:
     if not parsed:
         return crop_png(text)
     map_name, x, y = parsed
-    fix = locate(text)
-    image = _image_for_map(map_name, fix)
+    # The stamp already names the map and pixel. Locating the live room again
+    # made /minimap.png take longer than the stall check's timeout.
+    image = _image_for_map(map_name, {"map": map_name, "image": ""})
     return _crop_bytes(image, x, y)
 
 
@@ -1385,30 +1694,44 @@ def advance(text: str) -> list[dict]:
         return []
     # A replay can print hundreds of rooms before the next view. Locating
     # each one holds the spectator log until that walk finishes.
-    if len(text) - _advance_at > 80000:
+    # A speedwalk already knows the rooms, so a backlog still steps them.
+    if len(text) - _advance_at > 80000 and not _route["rooms"]:
         locate(text)
         _advance_at = len(text)
         return []
     steps = []
-    last = f"{_fix.get('map')}:{_fix.get('x')}:{_fix.get('y')}"
+    last = f"{_fix.get('map')}:{_fix.get('x')}:{_fix.get('y')}#{_fix.get('room_id') or ''}"
     for end, skipped in _room_ends(text, _advance_at):
         _advance_at = end
         if skipped:
             continue
         prefix = text[:end]
-        fix = locate(prefix)
-        place = stamp(prefix)
-        if place == last or place.endswith(":None:None"):
+        if _route["rooms"]:
+            if _route["i"] + 1 < len(_route["rooms"]):
+                _route["i"] += 1
+            room_id = _route["rooms"][_route["i"]]
+            placed = quow_map.place_of(room_id) or {}
+            _apply_place(placed)
+            quow_map.hold_room(room_id, room_block(prefix))
+            fix = dict(_fix)
+            place = f"{_fix.get('map')}:{_fix.get('x')}:{_fix.get('y')}"
+        else:
+            fix = locate(prefix)
+            place = stamp(prefix)
+        room_id = fix.get("room_id") or ""
+        step_key = place + "#" + room_id
+        if step_key == last or place.endswith(":None:None"):
             continue
         steps.append({
             "stamp": place,
+            "room_id": room_id,
             "mark": crop_mark(prefix),
             "street": (fix.get("name") or "").strip(),
             "map": fix.get("map") or "",
             "x": fix.get("x"),
             "y": fix.get("y"),
         })
-        last = place
+        last = step_key
     # Keep the cursor behind an unfinished exits sentence.
     tail = text[_advance_at:]
     if "obvious exit" not in tail.lower():

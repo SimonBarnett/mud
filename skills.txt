@@ -1,0 +1,9 @@
+Barleyfold currently keeps these items:
+worn: sturdy black grflx leather gloves, jagged grflx leather bevor, crested steel helm, durable loose-fitting brown linen cloak, dark grflx hide boots
+under: steel greaves, gleaming grflx leather leggings, mail hauberk, steel breastplate, soft grflx leather shirt, brown leather shoulder pouch, light brown waterskin, large backpack, sabre scabbard, belt loop, black silk backpack
+in black silk backpack: gold rings, topaz earring, cracked ocarina, sturdy brown rain cloak
+sheathed: cavalry sabre, Klatchian steel club
+horse: brown leather saddlebags currently in good condition, pack saddle, huge brown towel, grooming kit, burlap sacks
+pouch tools: silver needle, thread spool, heavy-duty needle, sinew spool
+
+The current maintenance list still names leather greaves and does not name steel greaves, the rain cloak, or the saddlebags.

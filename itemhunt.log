@@ -1,0 +1,5 @@
+ITEM HUNT start sack of hay
+SKIP unreachable 6
+ITEM HUNT sack of hay city=Ankh-Morpork shops=39
+WAIT agent plan
+HALT cancel

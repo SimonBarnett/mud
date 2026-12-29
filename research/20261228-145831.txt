@@ -1,0 +1,32 @@
+query: What is the Discworld MUD bank command to deposit every legal-tender coin already in the purse, and what command withdraws 30 pence in Ankh-Morpork? Also list the player-vault use fee and local coin name in Ankh-Morpork, Sto Lat, Bes Pelargic, Genua, Ephebe, and Djelibeybi.
+
+context:
+Bing's Bank help says deposit money and withdraw amount type. Live deposit all took only Ankh-Morpork coins from the purse. Live deposit coins was refused when the purse also held foreign coins, with You can only deposit legal tender. Nella and Jonas vault use costs 30p. Do not gather coins from containers before the deposit.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: What is the Discworld MUD bank command to deposit every legal-tender coin already in the purse, and what command withdraws 30 pence in Ankh-Morpork? Also list the player-vault use fee and local coin name in Ankh-Morpork, Sto Lat, Bes Pelargic, Genua, Ephebe, and Djelibeybi. Bing's Bank help says deposit money and withdraw amount type. Live deposit all took only Ankh-Morpork coins from the purse. Live deposit coins was refused when the purse also held foreign coins, with You can only deposit legal tender. Nella and Jonas vault use costs 30p. Do not gather coins from containers before the deposit.
+What is the Discworld MUD bank command to deposit every legal-tender coin already in the purse, and what command withdraws 30 pence in Ankh-Morpork? Also list the player-vault use fee and local coin name in Ankh-Morpork, Sto Lat, Bes Pelargic, Genua, Ephebe, and Djelibeybi.
+
+Bing's Bank help says deposit money and withdraw amount type. Live deposit all took only Ankh-Morpork coins from the purse. Live deposit coins was refused when the purse also held foreign coins, with You can only deposit legal tender. Nella and Jonas vault use costs 30p. Do not gather coins from containers before the deposit.
+AI Mode reply for What is the Discworld MUD bank command to deposit every legal-tender coin already in the purse, and what command withdraws 30 pence in Ankh-Morpork? Also list the player-vault use fee and local coin name in Ankh-Morpork, Sto Lat, Bes Pelargic, Genua, Ephebe, and Djelibeybi. Bing's Bank help says deposit money and withdraw amount type. Live deposit all took only Ankh-Morpork coins from the purse. Live deposit coins was refused when the purse also held foreign coins, with You can only deposit legal tender. Nella and Jonas vault use costs 30p. Do not gather coins from containers before the deposit.
+In Discworld MUD, use deposit all to bank every legal-tender coin already in your purse, and withdraw 30 pence (or withdraw 30p) to withdraw 30 pence in Ankh-Morpork.
+Bank Commands
+Deposit legal tender: deposit all automatically filters your purse and deposits only the local legal-tender currency, leaving foreign coins untouched (whereas deposit coins tries to deposit every coin in your purse and gets rejected if foreign currency is present).
+Withdraw 30 pence: withdraw 30 pence (or withdraw 30p) follows the standard withdraw <amount> <type> syntax.
+Player Vault Fees & Local Currencies
+Player-vault use fees and local denominations vary by city on the Discworld MUD Wiki and the official Discworld MUD Currency Documentation: 
+What is the Discworld MUD bank command to deposit every legal-tender coin already in the purse, and what command withdraws 30 pence in Ankh-Morpork? Also list the player-vault use fee and local coin name in Ankh-Morpork, Sto Lat, Bes Pelargic, Genua, Ephebe, and Djelibeybi.
+
+Bing's Bank help says deposit money and withdraw amount type. Live deposit all took only Ankh-Morpork coins from the purse. Live deposit coins was refused when the purse also held foreign coins, with You can only deposit legal tender. Nella and Jonas vault use costs 30p. Do not gather coins from containers before the deposit.
+Searching 
+AI Mode reply for What is the Discworld MUD bank command to deposit every legal-tender coin already in the purse, and what command withdraws 30 pence in Ankh-Morpork? Also list the player-vault use fee and local coin name in Ankh-Morpork, Sto Lat, Bes Pelargic, Genua, Ephebe, and Djelibeybi. Bing's Bank help says deposit money and withdraw amount type. Live deposit all took only Ankh-Morpork coins from the purse. Live deposit coins was refused when the purse also held foreign coins, with You can only deposit legal tender. Nella and Jonas vault use costs 30p. Do not gather coins from containers before the deposit.
+Skip to previous prompt
+AI Mode is thinking about your query 

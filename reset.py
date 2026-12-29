@@ -1,7 +1,7 @@
 """Reset after a planned hunt that ends at the Trainer.
 
 Area hunts do not use this routine.
-Order: get money from the backpack, train until experience runs out, repair only damaged kept items, vault coins other than Morporkian coin and gold things, hone the sabre, refill the waterskin, drop empty bottles, then deposit all Ankh-Morpork coin.
+Order: retcoin, train until experience runs out, mount, repair every damaged kept item, deposit purse coins at the bank, withdraw the vault fee, then vault gold things and purse coins.
 A later hunt count or keep-going request starts the planned hunt again.
 The Reset tab tickboxes in reset-steps.json choose which of those tasks run.
 """
@@ -12,8 +12,11 @@ import time
 from pathlib import Path
 
 import damage_repair
+import daftjunk_minimap
 import hatchett_train
 import hunt_loop as h
+import quow_map
+import reset_routes
 
 RESET_STEPS_PATH = Path(__file__).resolve().parent / "reset-steps.json"
 RESET_STEP_DEFAULTS = {
@@ -39,6 +42,9 @@ RESET_STEP_DEFAULTS = {
     "bottles": True,
     "deposit_local": True,
     "stats": True,
+    "auto_reset": False,
+    "logoff_after_reset": False,
+    "repeat_hunt": False,
 }
 LOCAL_COINS = (
     ("local_morporkian", "casham"),
@@ -240,15 +246,46 @@ def wait_back(label: str, before: int, timeout: float) -> None:
     raise SystemExit(2)
 
 
+def at_trainer() -> bool:
+    """True at the selected warrior trainer."""
+    trainer = reset_routes.trainer_routes()
+    if trainer.get("id") == "palace-guard":
+        return hatchett_train.at_hatchett()
+    room = " ".join(room_text().lower().split())
+    phrases = trainer.get("trainer_here") or []
+    return any(str(phrase).lower() in room for phrase in phrases)
+
+
 def in_smithy() -> bool:
-    low = room_text().lower()
-    return "huge forge" in low
+    low = " ".join(room_text().lower().split())
+    if "outside" in low and "smithy" in low and "forge" not in low:
+        return False
+    phrases = (reset_routes.city_routes().get("smithy") or {}).get("here") or []
+    if any(str(phrase).lower() in low for phrase in phrases):
+        return True
+    return "huge forge" in low or "smithy" in low or " forge" in low or low.startswith("forge")
+
+
+def walk_city(steps: list[str], label: str) -> None:
+    for direction in steps:
+        print(label, direction)
+        special = direction not in (
+            "north", "south", "east", "west",
+            "northeast", "northwest", "southeast", "southwest",
+            "up", "down",
+        )
+        step(direction, allow_unprinted=special or direction in ("up", "down"))
 
 
 def to_smithy() -> None:
-    for direction in ("southwest", "southwest", "northwest"):
-        print("SMITHY", direction)
-        step(direction)
+    if in_smithy():
+        print("SMITHY here")
+        return
+    route = reset_routes.leg("smithy", "to")
+    if not route:
+        print("FAULT no smithy route for this city")
+        raise SystemExit(2)
+    walk_city(route, "SMITHY")
     reply_text("look", timeout=20)
     if not in_smithy():
         print("FAULT smithy route missed the forge")
@@ -256,11 +293,13 @@ def to_smithy() -> None:
 
 
 def smithy_to_hatchett() -> None:
-    for direction in ("southeast", "northeast", "northeast"):
-        print("BACK", direction)
-        step(direction)
+    route = reset_routes.leg("smithy", "back")
+    if not route:
+        print("FAULT no smithy return for this city")
+        raise SystemExit(2)
+    walk_city(route, "BACK")
     reply_text("look", timeout=20)
-    if not hatchett_train.at_hatchett():
+    if not at_trainer():
         print("FAULT smithy return missed the Trainer")
         raise SystemExit(2)
 
@@ -278,8 +317,8 @@ def forge_needed() -> bool:
     )
 
 
-def maintain(only: str | None = None) -> None:
-    """Repair kept items at the guild forge, southwest, southwest, northwest from the Trainer."""
+def maintain(only: str | None = None, walk: bool = True) -> None:
+    """Repair kept items. Reset walks to the smithy. A Repair button stays here."""
     if only is None and not forge_needed():
         print("SKIP forge")
         return
@@ -287,10 +326,20 @@ def maintain(only: str | None = None) -> None:
         print("FAULT repair type", only)
         raise SystemExit(2)
     groups = damage_repair.refresh_damage_nicknames()
-    to_smithy()
     smith = list(groups.get("smith") or [])
     weapons = [name for name in smith if name in ("sabre", "club")]
     armor = [name for name in smith if name not in ("sabre", "club")]
+    smith_needed = (
+        (repair_type_on("weapons", only) and weapons)
+        or (repair_type_on("armor", only) and armor)
+    )
+    if walk:
+        to_smithy()
+    elif smith_needed and not in_smithy():
+        reply_text("look", timeout=20)
+        if not in_smithy():
+            print("FAULT not at the smithy")
+            raise SystemExit(2)
     if repair_type_on("weapons", only) and weapons:
         damage_repair.repair_smith({"smith": weapons})
     else:
@@ -308,39 +357,51 @@ def maintain(only: str | None = None) -> None:
     if not repair_type_on("leather", only):
         print("SKIP leather")
     damage_repair.repair_here(here)
-    smithy_to_hatchett()
+    if walk:
+        smithy_to_hatchett()
     damage_repair.refresh_damage_nicknames()
-    if not hatchett_train.at_hatchett():
+    if walk and not at_trainer():
         print("FAULT repair did not return to the Trainer")
         raise SystemExit(2)
 
 
 def horse_here() -> bool:
-    low = room_text().lower()
-    return "blood bay horse" in low or "dobin" in low
+    # Room looks wrap, so "blood bay horse" can split across two lines.
+    low = " ".join(room_text().lower().split())
+    return "blood bay horse" in low or "dobin" in low or "losthorse" in low
 
 
 def get_dobin_coins() -> None:
-    """Take Morporkian coins back from dobin."""
+    """Take every coin back with retcoin. The alias names the coin carrier."""
     if not horse_here():
         reply_text("look", timeout=20)
     if not horse_here():
-        print("COINS dobin missing")
+        print("COINS carrier missing")
         return
-    reply = reply_text("retrieve coins from dobin", timeout=25)
-    print("DOBIN", " ".join(reply.split())[-180:])
-    low = reply.lower()
-    if "you retrieve" in low or "you get" in low or missing(reply):
-        return
-    print("FAULT retrieve coins from dobin")
+    for _ in range(6):
+        reply = reply_text("retcoin", timeout=25)
+        print("RETCOIN", " ".join(reply.split())[-180:])
+        low = reply.lower()
+        if "kicked" in low:
+            continue
+        if "you retrieve" in low or "you get" in low or missing(reply):
+            return
+        print("FAULT retcoin")
+        raise SystemExit(2)
+    print("FAULT retcoin")
     raise SystemExit(2)
 
 
 NEED_LINE = re.compile(
     r"^\s*(Burden|Fibre|Calories|Cleanliness|Stamina)\s+[.\s]*"
-    r"([0-9]+%|Empty|Very low|Low|Moderate|High|Very high|Full)\s*$",
+    r"(~?[0-9]+%|Empty|Very low|Low|Moderate|High|Very high|Full)\s*$",
     re.I | re.M,
 )
+# vittle 3 hay becomes the alias vittle3hay. vittle hay becomes vittlehay.
+VITTLE_ALIAS = "vittle$1$$2$"
+VITTLE_FOODS = ("hay", "oats")
+VITTLE_MAX = 5
+HANDFUL_GAIN = 20
 NEED_PCT = {
     "empty": 0,
     "very low": 10,
@@ -356,7 +417,7 @@ def parse_mount_needs(text: str) -> dict[str, int]:
     """Need levels from assess dobin needs."""
     found = {}
     for name, raw in NEED_LINE.findall(text):
-        token = raw.strip().lower()
+        token = raw.strip().lower().lstrip("~")
         if token.endswith("%"):
             found[name.lower()] = int(token[:-1])
         else:
@@ -364,24 +425,43 @@ def parse_mount_needs(text: str) -> dict[str, int]:
     return found
 
 
-def feed_steps(food: str, level: int) -> list[str]:
-    """Hay or oats feeds for one deficient need. Full needs no feed."""
+def handfuls_needed(level: int) -> int:
+    """Handfuls to bring an assessed need up to full. One handful is 20%."""
     if level >= 100:
-        return []
-    if level <= 0:
-        count = 4
-    elif level <= 10:
-        count = 3
-    elif level <= 25:
-        count = 2
-    else:
-        count = 1
-    steps = ["retrieve sacks from dobin"]
-    for _ in range(count):
-        steps.append(f"get handful of {food} from sacks")
-        steps.append(f"feed {food} to dobin")
+        return 0
+    missing = 100 - max(level, 0)
+    return min(VITTLE_MAX, (missing + HANDFUL_GAIN - 1) // HANDFUL_GAIN)
+
+
+def vittle_body(count: int, food: str) -> str:
+    """One retrieve, that many handfuls, one feed per handful, one stash."""
+    unit = "handful" if count == 1 else "handfuls"
+    steps = [
+        "retrieve sacks from dobin",
+        f"get {count} {unit} of {food} from sacks",
+    ]
+    steps.extend([f"feed 1 handful of {food} to dobin"] * count)
     steps.append("stash sacks in dobin")
-    return steps
+    return ";".join(steps)
+
+
+def vittle_alias_commands() -> list[str]:
+    """Aliases for vittle hay and vittle 3 hay. Feed stays one handful at a time."""
+    commands = ["alias vittle " + VITTLE_ALIAS]
+    for food in VITTLE_FOODS:
+        commands.append(f"alias vittle{food} " + vittle_body(1, food))
+        for count in range(1, VITTLE_MAX + 1):
+            commands.append(f"alias vittle{count}{food} " + vittle_body(count, food))
+    return commands
+
+
+def feed_steps(food: str, level: int) -> list[str]:
+    """One vittle call with enough handfuls for the assessed need."""
+    count = handfuls_needed(level)
+    if count <= 0:
+        return []
+    # The raw feed command stays free for direct use.
+    return [f"vittle {count} {food}"]
 
 
 def groom_steps(level: int) -> list[str]:
@@ -393,6 +473,7 @@ def groom_steps(level: int) -> list[str]:
         "retrieve towel from dobin",
         "get pair of brown leather saddlebags from dobin",
         "get pack saddle from dobin",
+        "get pack saddle",
         "groom dobin",
         "dress dobin with pack saddle",
         "dress dobin with saddlebags",
@@ -410,33 +491,47 @@ def dgroom_for(needs: dict[str, int]) -> str:
     return ";".join(steps)
 
 
+def alias_changed(reply: str) -> bool:
+    low = reply.lower()
+    return "alias" in low or "added" in low or "changed" in low or "left unchanged" in low
+
+
+def store_dgroom(needs: dict[str, int]) -> str:
+    """Write dgroom from this assess only. Do not pre-roll care steps."""
+    body = dgroom_for(needs) or "assess dobin"
+    updated = reply_text("alias dgroom " + body, timeout=20)
+    print("DGROOM", " ".join(updated.split())[-180:])
+    if not alias_changed(updated):
+        print("FAULT alias dgroom")
+        raise SystemExit(2)
+    return body
+
+
 def care_mount() -> None:
-    """Run grm to assess dobin, rewrite dgroom with the required steps, then run dgroom."""
+    """Assess dobin, rewrite dgroom from that assess, then run dgroom."""
     if not horse_here():
         reply_text("look", timeout=20)
     if not horse_here():
         print("MOUNT dobin missing")
         return
-    grm = reply_text("alias grm assess dobin", timeout=20)
-    print("GRM", " ".join(grm.split())[-180:])
-    assessed = reply_text("grm", timeout=25)
+    # Assess first. The handful aliases already exist; only dgroom is rewritten.
+    assessed = reply_text("assess dobin", timeout=25)
     needs = parse_mount_needs(assessed)
     print("NEEDS", needs)
     if not needs:
-        print("FAULT grm assess dobin")
+        print("FAULT assess dobin")
         raise SystemExit(2)
-    body = dgroom_for(needs)
-    if not body:
+    body = store_dgroom(needs)
+    if body == "assess dobin":
         print("MOUNT nothing required")
         return
-    updated = reply_text("alias dgroom " + body, timeout=20)
-    print("DGROOM", " ".join(updated.split())[-180:])
-    low = updated.lower()
-    if "alias" not in low and "added" not in low and "changed" not in low and "left unchanged" not in low:
-        print("FAULT alias dgroom")
-        raise SystemExit(2)
-    reply = reply_text("dgroom", timeout=180)
+    reply = reply_text("dgroom", timeout=240)
     print("MOUNT", " ".join(reply.split())[-180:])
+    assessed = reply_text("assess dobin", timeout=25)
+    needs = parse_mount_needs(assessed)
+    print("NEEDS", needs)
+    if needs:
+        store_dgroom(needs)
 
 
 def wait_sew(before: int, timeout: float) -> str:
@@ -456,7 +551,8 @@ def wait_sew(before: int, timeout: float) -> str:
 
 
 def room_text() -> str:
-    text = h.plain(h.console())
+    # The whole console is tens of megabytes. The current room is in the tail.
+    text = h.plain(h.console_tail())
     cut = text.lower().rfind(">> ")
     latest = text
     if cut >= 0:
@@ -465,28 +561,311 @@ def room_text() -> str:
     return latest
 
 
-def step(direction: str) -> str:
+def room_ready(room: str) -> bool:
+    low = room.lower()
+    return "obvious exit" in low or in_vault(room) or "hatch" in low
+
+
+def step(direction: str, allow_unprinted: bool = False) -> str:
     room = room_text()
     exits = h.exits_of(room)
-    if direction != "down" and direction not in exits:
+    if direction not in exits:
         reply_text("look", timeout=20)
         room = room_text()
         exits = h.exits_of(room)
-    if direction != "down" and direction not in exits:
+    if direction not in exits and not allow_unprinted and not (
+        direction == "down" and "hatch" in room.lower()
+    ):
         print(f"FAULT {direction} not in {exits}")
         raise SystemExit(2)
     reply = reply_text(direction, timeout=25)
     low = reply.lower()
+    if "closed" in low and "you open" not in low:
+        reply_text(f"open {direction} door", timeout=20)
+        reply = reply_text(direction, timeout=25)
+        low = reply.lower()
+    if vault_queued(low):
+        reply = wait_vault_turn(direction)
+        low = reply.lower()
+    if no_vault_account(low):
+        print("FAULT no vault account")
+        raise SystemExit(2)
     if "what?" in low or "can't go" in low or "cannot go" in low:
         print(f"FAULT blocked {direction}")
         raise SystemExit(2)
-    if "obvious exit" not in low and "iron-lined" not in low:
+    if not room_ready(reply):
         reply_text("look", timeout=20)
     room = room_text()
-    if direction != "down" and "obvious exit" not in room.lower() and "iron-lined" not in room.lower():
+    if not room_ready(room):
         reply_text("look", timeout=20)
         room = room_text()
     return room
+
+
+# City maps that share a vault. Palace Guard and other Ankh interiors count as Ankh.
+VAULTS = (
+    {
+        "id": "nella",
+        "maps": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 51, 61},
+        "keeper": "53da665ea8ddaf7cf38287d1343d92963f3f1b98",
+        "interior": "7a7f49079aaec52c07942b59c7f04f0666ac408f",
+        "enter": "north",
+        "leave": "up",
+        "store": "drawer",
+    },
+    {
+        "id": "jonas",
+        "maps": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 51, 61},
+        "keeper": "66cdb7f0e0fd006c472e00abf2fb23348bb74337",
+        "interior": "c06e6c2965bd51133521c4b01152ce318faa278e",
+        "enter": "northeast",
+        "leave": "southwest",
+        "store": "hole",
+    },
+    {
+        "id": "genua",
+        "maps": {27, 28},
+        "keeper": "8a72343467394f736496ccb4a57f7677b415d343",
+        "interior": "307eabe1818ea198a55c0d77ece38980981e2d57",
+        "enter": "north",
+        "leave": "west",
+        "store": "locker",
+    },
+    {
+        "id": "ephebe",
+        "maps": {25, 26, 60},
+        "keeper": "e288fce19a9b035da849f51068f8275bb8bbf4d3",
+        "interior": "c8a700322a3b99bd962dc06b407273d46642a834",
+        "enter": "east",
+        "leave": "up",
+        "store": "",
+    },
+    {
+        "id": "djb",
+        "maps": {23, 24},
+        "keeper": "acd14c92321f105eca84332ecff9b079793c119e",
+        "interior": "e1c6879478d02977a3899909d5eab754c113fe4b",
+        "enter": "north",
+        "leave": "south",
+        "store": "",
+    },
+    {
+        "id": "oc",
+        "maps": {38},
+        "keeper": "45dd7137eb813c46ba1e27be3bf7961915453f7e",
+        "interior": "7d1998042cb4cd448c670154c2084d8c0a166924",
+        "enter": "east",
+        "leave": "west",
+        "store": "",
+    },
+    {
+        "id": "bp",
+        "maps": {17, 18, 19, 20, 52},
+        "keeper": "373199e9b971c08e260c14e102545bdef21e9b13",
+        "interior": "",
+        "enter": "west",
+        "leave": "south",
+        "store": "",
+    },
+)
+VAULT_BOX = "vault"
+VAULT_HOME = ""
+VAULT_INSIDE = False
+STORE_NOUNS = ("drawer", "hole", "locker", "vault", "crate", "box", "chest", "safe")
+
+
+def in_vault(room: str = "") -> bool:
+    """True when the current look is a player vault interior."""
+    low = " ".join((room or room_text()).lower().split())
+    if "iron-lined" in low and "drawer" in low:
+        return True
+    if "cubby hole" in low or "many small metal doors" in low:
+        return True
+    if "steel locker" in low or ("square stone" in low and "locker" in low):
+        return True
+    if "octiron-lined" in low:
+        return True
+    if "inside the vault" in low:
+        return True
+    return False
+
+
+def vault_queued(low: str) -> bool:
+    return (
+        "intercepts you" in low
+        or "using the facility" in low
+        or "someone is using" in low
+        or ("costs" in low and "facility" in low)
+    )
+
+
+def no_vault_account(low: str) -> bool:
+    return (
+        "don't have an account" in low
+        or "do not have an account" in low
+        or "no account" in low
+        or "apply for an account" in low
+    )
+
+
+def wait_vault_turn(direction: str) -> str:
+    """Wait until the keeper calls this turn, then enter."""
+    deadline = time.time() + 120
+    while time.time() < deadline:
+        text = h.plain(h.console_tail()).lower()
+        if "your turn" in text or "go on in" in text:
+            return reply_text(direction, timeout=25)
+        time.sleep(2)
+    print("FAULT vault queue")
+    raise SystemExit(2)
+
+
+def current_fix() -> dict:
+    text = h.console()
+    fix = daftjunk_minimap.locate(text)
+    if not fix.get("room_id"):
+        fix = daftjunk_minimap.locate(text)
+    return fix
+
+
+def vault_by_id(vault_id: str) -> dict:
+    for vault in VAULTS:
+        if vault["id"] == vault_id:
+            return vault
+    return VAULTS[0]
+
+
+def at_vault_interior(vault: dict | None = None) -> bool:
+    """True in a vault interior, including rooms whose look is still unmapped."""
+    if in_vault():
+        return True
+    room_id = current_fix().get("room_id") or ""
+    if vault and vault.get("interior") and room_id == vault["interior"]:
+        return True
+    return any(item.get("interior") and room_id == item["interior"] for item in VAULTS)
+
+
+def vault_here() -> dict | None:
+    """Vault whose interior or keeper matches the current look or map fix."""
+    room = " ".join(room_text().lower().split())
+    if in_vault(room):
+        if "iron-lined" in room or "nella" in room:
+            return vault_by_id("nella")
+        if "cubby hole" in room or "jonas" in room:
+            return vault_by_id("jonas")
+        if "steel locker" in room or "philip" in room:
+            return vault_by_id("genua")
+        if "octiron-lined" in room or "nostos" in room:
+            return vault_by_id("ephebe")
+        if "thella" in room:
+            return vault_by_id("djb")
+        if "will" in room:
+            return vault_by_id("oc")
+        if "free sitting" in room:
+            return vault_by_id("bp")
+    fix = current_fix()
+    room_id = fix.get("room_id") or ""
+    for vault in VAULTS:
+        if room_id and room_id in (vault["keeper"], vault["interior"]):
+            return vault
+    if "nella" in room:
+        return vault_by_id("nella")
+    if "jonas" in room:
+        return vault_by_id("jonas")
+    if "philip legrande" in room or "safety deposit" in room:
+        return vault_by_id("genua")
+    if "nostos" in room or "strongroom" in room:
+        return vault_by_id("ephebe")
+    if "thella" in room:
+        return vault_by_id("djb")
+    if "will is standing" in room or "office in ohulan" in room:
+        return vault_by_id("oc")
+    if "free sitting" in room:
+        return vault_by_id("bp")
+    return None
+
+
+def nearest_vault(start_id: str, map_id: int | None) -> dict:
+    """Nearest vault in this city, or the nearest reachable vault."""
+    quow_map.load()
+    city = [vault for vault in VAULTS if map_id in vault["maps"]]
+    pool = city or list(VAULTS)
+    best = None
+    best_len = None
+    for vault in pool:
+        dest = vault["interior"] or vault["keeper"]
+        path = quow_map.shortest_path(start_id, dest)
+        if path is None and vault["interior"]:
+            path = quow_map.shortest_path(start_id, vault["keeper"])
+        if path is None:
+            continue
+        if best is None or len(path) < best_len:
+            best = vault
+            best_len = len(path)
+    if best is None:
+        print("FAULT no vault path")
+        raise SystemExit(2)
+    return best
+
+
+def walk_path(path: list[str], label: str) -> None:
+    for direction in path:
+        print(label, direction)
+        step(direction, allow_unprinted=direction in ("down", "up"))
+
+
+def enter_vault(vault: dict) -> None:
+    """Enter the vault from the keeper room, waiting if the facility is busy."""
+    if at_vault_interior(vault):
+        return
+    direction = vault["enter"]
+    reply_text("look", timeout=20)
+    exits = h.exits_of(room_text())
+    order = [direction] + [item for item in exits if item not in (direction, vault.get("leave"))]
+    for item in order:
+        print("VAULT enter", item)
+        step(item, allow_unprinted=item == direction)
+        if at_vault_interior(vault):
+            return
+        if vault["id"] == "bp":
+            try:
+                detect_vault_box()
+                return
+            except SystemExit:
+                pass
+        if item != direction:
+            back = quow_map.reverse_exit(item)
+            if back and back in h.exits_of(room_text()):
+                step(back, allow_unprinted=True)
+    print("FAULT vault entry missed the interior")
+    raise SystemExit(2)
+
+
+def detect_vault_box() -> str:
+    """Storage noun for the vault interior, from the look or a container look."""
+    global VAULT_BOX
+    room = " ".join(room_text().lower().split())
+    guess = ""
+    if "cubby hole" in room:
+        guess = "hole"
+    elif "steel locker" in room or "locker" in room:
+        guess = "locker"
+    elif "drawer" in room:
+        guess = "drawer"
+    order = []
+    if guess:
+        order.append(guess)
+    order.extend(noun for noun in STORE_NOUNS if noun not in order)
+    for noun in order:
+        listing = reply_text(f"look in {noun}", timeout=25)
+        low = listing.lower()
+        if missing(listing) or "what?" in low:
+            continue
+        VAULT_BOX = noun
+        print("VAULT box", noun)
+        return noun
+    print("FAULT vault container")
+    raise SystemExit(2)
 
 
 def vault_step(room: str) -> str:
@@ -589,18 +968,96 @@ def walk_route(route: tuple[str, ...], label: str) -> None:
 
 
 def to_vault() -> None:
-    walk_route(VAULT_ROUTE, "VAULT")
+    """Walk to the nearest vault in this city and enter it."""
+    global VAULT_HOME
+    global VAULT_INSIDE
     reply_text("look", timeout=20)
-    if "iron-lined" in room_text().lower():
+    if at_vault_interior():
         print("VAULT arrived")
+        detect_vault_box()
+        VAULT_INSIDE = True
         return
-    print("FAULT vault route missed the iron-lined room")
-    raise SystemExit(2)
+    fix = current_fix()
+    start_id = fix.get("room_id") or ""
+    if not start_id:
+        print("FAULT no map fix for vault walk")
+        raise SystemExit(2)
+    if not VAULT_HOME:
+        VAULT_HOME = start_id
+    place = quow_map.place_of(start_id) or {}
+    vault = vault_here() or nearest_vault(start_id, place.get("map_id"))
+    print("VAULT", vault["id"])
+    dest = vault["interior"] or vault["keeper"]
+    path = quow_map.shortest_path(start_id, dest)
+    if path is None:
+        path = quow_map.shortest_path(start_id, vault["keeper"])
+    if path is None:
+        print("FAULT no path to vault", vault["id"])
+        raise SystemExit(2)
+    walk_path(path, "VAULT")
+    reply_text("look", timeout=20)
+    if not at_vault_interior(vault):
+        enter_vault(vault)
+    if not at_vault_interior(vault):
+        # Bes Pelargic's interior is not on the Quow graph. A successful
+        # container look is enough to treat the room as the vault.
+        try:
+            detect_vault_box()
+        except SystemExit:
+            print("FAULT vault route missed the interior")
+            raise
+    if not at_vault_interior(vault) and VAULT_BOX == "vault":
+        print("FAULT vault route missed the interior")
+        raise SystemExit(2)
+    print("VAULT arrived")
+    detect_vault_box()
+    VAULT_INSIDE = True
+
+
+def from_vault() -> None:
+    """Leave the vault and walk back to the room where the trip started."""
+    global VAULT_INSIDE
+    reply_text("look", timeout=20)
+    if VAULT_INSIDE or at_vault_interior():
+        exits = h.exits_of(room_text())
+        if not exits:
+            print("FAULT vault exit missing")
+            raise SystemExit(2)
+        print("BACK", exits[0])
+        step(exits[0], allow_unprinted=True)
+        VAULT_INSIDE = False
+    home = VAULT_HOME
+    if at_trainer():
+        print("TRAINER arrived")
+        return
+    if not home:
+        if reset_routes.trainer_routes().get("id") == "palace-guard":
+            to_hatchett()
+            return
+        print("FAULT no path back from the vault")
+        raise SystemExit(2)
+    fix = current_fix()
+    here = fix.get("room_id") or ""
+    if here == home:
+        # A resumed trip can start at the keeper room, not the Trainer.
+        to_hatchett()
+        return
+    path = quow_map.shortest_path(here, home) if here else None
+    if path is None:
+        print("FAULT no path back from the vault")
+        raise SystemExit(2)
+    walk_path(path, "BACK")
+    reply_text("look", timeout=20)
+    back = current_fix().get("room_id") or ""
+    if back != home and not at_trainer():
+        print("FAULT vault trip did not return to the start")
+        raise SystemExit(2)
+    print("TRAINER arrived")
 
 
 FOREX_NICKS = ("cashbp", "cashla", "cashep", "cashdj", "cashsl")
-COIN_SOURCES = ("backpack", "satchel", "pouch", "saddlebags")
-GOLD_SOURCES = ("backpack", "satchel", "pouch")
+COIN_SOURCES = ("bp", "sa", "pouch", "saddlebags")
+GOLD_SOURCES = ("bp", "sa", "pouch")
 
 
 def missing(reply: str) -> bool:
@@ -609,7 +1066,7 @@ def missing(reply: str) -> bool:
 
 
 def store_gold() -> None:
-    """Put gold things in the vault drawer. Morporkian coin stays out.
+    """Put gold things in the vault container. Local coin stays out.
 
     get gtg from satchel and get gtg from backpack do not expand the gtg
     nickname, so these commands use the words gold things.
@@ -627,15 +1084,15 @@ def store_gold() -> None:
         elif not missing(got):
             print(f"FAULT get gold things from {src}")
             raise SystemExit(2)
-    put = reply_text("put gold things in drawer", timeout=25)
-    print("DRAWER", " ".join(put.split())[-180:])
+    put = reply_text(f"put gold things in {VAULT_BOX}", timeout=25)
+    print("VAULT", " ".join(put.split())[-180:])
     low = put.lower()
     if "you put" in low:
         return
     if missing(put) and not got_any:
         print("GOLD none carried")
         return
-    print("FAULT put gold things in drawer")
+    print(f"FAULT put gold things in {VAULT_BOX}")
     raise SystemExit(2)
 
 
@@ -672,7 +1129,15 @@ def hatchett_step(room: str) -> str:
 
 
 def to_hatchett() -> None:
-    walk_route(HATCHETT_ROUTE, "BACK")
+    reply_text("look", timeout=20)
+    room = " ".join(room_text().lower().split())
+    exits = h.exits_of(room_text())
+    route = HATCHETT_ROUTE
+    # The return route starts with south out of the vault. Nella's office is
+    # already outside, and its exits are up and north.
+    if "iron-lined" not in room and "nella" in room and "up" in exits:
+        route = HATCHETT_ROUTE[1:]
+    walk_route(route, "BACK")
     reply_text("look", timeout=20)
     if hatchett_train.at_hatchett():
         print("TRAINER arrived")
@@ -682,20 +1147,14 @@ def to_hatchett() -> None:
 
 
 def store_forex() -> None:
-    """Put coins other than Morporkian coin in the vault drawer.
+    """Put purse coins other than Morporkian coin in the vault container.
 
     The forex nickname expands to cash nicknames, and nickname expansion is
     not recursive, so each cash nickname is stored on its own. casham stays.
+    Coins in the backpack, satchel, pouch, and saddlebags stay there.
     """
-    for src in COIN_SOURCES:
-        for nick in FOREX_NICKS:
-            got = reply_text(f"get {nick} from {src}", timeout=25)
-            print("FOREX", src, nick, " ".join(got.split())[-160:])
-            if not missing(got) and "you get" not in got.lower():
-                print(f"FAULT get {nick} from {src}")
-                raise SystemExit(2)
     for nick in FOREX_NICKS:
-        put = reply_text(f"put {nick} in drawer", timeout=25)
+        put = reply_text(f"put {nick} in {VAULT_BOX}", timeout=25)
         print("FOREX", nick, " ".join(put.split())[-180:])
         low = put.lower()
         if "you put" in low or missing(put):
@@ -703,35 +1162,55 @@ def store_forex() -> None:
         if "too heavy" in low or "not strong enough" in low:
             stored = False
             for count in (10, 5, 2, 1):
-                batch = reply_text(f"put {count} {nick} in drawer", timeout=25)
+                batch = reply_text(f"put {count} {nick} in {VAULT_BOX}", timeout=25)
                 print("FOREX", " ".join(batch.split())[-180:])
                 blow = batch.lower()
                 if "you put" in blow:
                     stored = True
-                    while "you put" in reply_text(f"put {count} {nick} in drawer", timeout=25).lower():
+                    while "you put" in reply_text(f"put {count} {nick} in {VAULT_BOX}", timeout=25).lower():
                         pass
                     break
                 if "not enough" in blow or missing(batch):
                     continue
             if stored:
                 continue
-        print("FAULT put forex in drawer")
+        print("FAULT put forex in vault")
         raise SystemExit(2)
 
 
 def hone_sabre() -> None:
     """Hone the cavalry sabre with the vault oilstone, then put the tools back."""
-    reply = reply_text("sharpen", timeout=60)
+    reply = reply_text("sharpen", timeout=90)
     print("HONE", " ".join(reply.split())[-220:])
     low = reply.lower()
+    if "you hone" not in low and "as sharp as" not in low and "damage it slightly" not in low:
+        # The alias can finish after the first prompt. Use the live console.
+        low = h.plain(h.console_tail()).lower()
     if "you hone" in low or "as sharp as" in low or "damage it slightly" in low:
+        return
+    if missing(reply) or "cannot find" in low or "can't find" in low:
+        print("SKIP hone")
         return
     print("FAULT hone sabre")
     raise SystemExit(2)
 
 
+_BOTTLE_COUNTS = {
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+    "ten": 10,
+}
+
+
 def drawer_bottles(listing: str) -> list[str]:
-    """Bottle names from a drawer or container listing."""
+    """Bottle names from a drawer or container listing, one entry per bottle."""
     low = listing.lower()
     at = low.rfind("full with")
     marker = "full with"
@@ -749,11 +1228,37 @@ def drawer_bottles(listing: str) -> list[str]:
     blob = re.split(r"(?i)\bit is\b", blob, maxsplit=1)[0]
     names = []
     for part in re.split(r",| and ", blob):
-        name = re.sub(r"^(a|an|the|some|one|two|three|four|five|six|seven|eight|nine|ten)\s+", "", part.strip(), flags=re.I)
+        raw = part.strip()
+        count = 1
+        counted = re.match(
+            r"^(?:(\d+)|(one|two|three|four|five|six|seven|eight|nine|ten))\s+",
+            raw,
+            flags=re.I,
+        )
+        if counted:
+            count = int(counted.group(1) or _BOTTLE_COUNTS[counted.group(2).lower()])
+        name = re.sub(r"^(a|an|the|some|one|two|three|four|five|six|seven|eight|nine|ten)\s+", "", raw, flags=re.I)
         name = re.sub(r"^\d+\s+", "", name).strip(" .")
-        if "bottle" in name.lower():
-            names.append(name)
+        if "bottle" not in name.lower():
+            continue
+        if count > 1 and name.lower().endswith("bottles"):
+            name = name[: -len("bottles")] + "bottle"
+        names.extend([name] * count)
     return names
+
+
+def tea_bottle(name: str) -> bool:
+    """True for a vault bottle that can refill the waterskin."""
+    low = (name or "").lower()
+    return "bottle" in low and "mustard" not in low and "lamp" not in low
+
+
+def gotten_bottle_name(reply: str) -> str:
+    """Bottle name from a successful get reply."""
+    match = re.search(r"\byou get (?:a |an |the |some )?(.+?) from\b", reply or "", re.I)
+    if not match:
+        return ""
+    return match.group(1).strip().rstrip(".")
 
 
 def bottle_empty(reply: str) -> bool:
@@ -762,16 +1267,28 @@ def bottle_empty(reply: str) -> bool:
 
 
 def refill_waterskin() -> None:
-    """Refill the worn waterskin from a tea bottle in the vault drawer."""
-    listing = reply_text("look in drawer", timeout=25)
-    bottles = [name for name in drawer_bottles(listing) if "mustard" not in name.lower() and "lamp" not in name.lower()]
-    print("BOTTLES", bottles)
+    """Refill the worn waterskin from a tea bottle in the vault container."""
     filled = False
-    for name in bottles:
-        got = reply_text(f"get {name} from drawer", timeout=25)
-        print("BOTTLE", " ".join(got.split())[-180:])
+    for _ in range(12):
+        listing = reply_text(f"look in {VAULT_BOX}", timeout=25)
+        bottles = drawer_bottles(listing)
+        print("BOTTLES", bottles)
+        choice = 0
+        for index, listed in enumerate(bottles, start=1):
+            if tea_bottle(listed):
+                choice = index
+                break
+        if not choice:
+            break
+        # bottle 1 is the first bottle when several bottles share the vault.
+        got = reply_text(f"get bottle {choice} from {VAULT_BOX}", timeout=25)
+        print("BOTTLE", choice, " ".join(got.split())[-180:])
         if "you get" not in got.lower():
-            continue
+            break
+        name = gotten_bottle_name(got) or bottles[choice - 1]
+        if not tea_bottle(name):
+            reply_text(f"put {name} in {VAULT_BOX}", timeout=25)
+            break
         opened = reply_text(f"open {name}", timeout=20)
         print("OPEN", " ".join(opened.split())[-140:])
         shaken = reply_text(f"shake {name}", timeout=20)
@@ -793,8 +1310,8 @@ def refill_waterskin() -> None:
             print("DROP", " ".join(drop.split())[-140:])
         else:
             reply_text(f"close {name}", timeout=20)
-            put = reply_text(f"put {name} in drawer", timeout=25)
-            print("DRAWER", " ".join(put.split())[-160:])
+            put = reply_text(f"put {name} in {VAULT_BOX}", timeout=25)
+            print("VAULT", " ".join(put.split())[-160:])
         if filled or "completely full" in reply_text("shake waterskin", timeout=20).lower():
             return
     if not filled:
@@ -804,7 +1321,7 @@ def refill_waterskin() -> None:
 def drop_empty_bottles() -> None:
     """Drop empty bottles carried or stored in the open containers."""
     names = []
-    for cmd in ("inv", "look in backpack", "look satchel", "look pouch"):
+    for cmd in ("inv", "look bp", "look sa", "look pouch"):
         listing = reply_text(cmd, timeout=25)
         names.extend(drawer_bottles(listing))
     seen = set()
@@ -815,9 +1332,9 @@ def drop_empty_bottles() -> None:
         seen.add(key)
         got = reply_text(f"get {name}", timeout=20)
         if "you get" not in got.lower() and "you are holding" not in got.lower():
-            got = reply_text(f"get {name} from backpack", timeout=20)
+            got = reply_text(f"get {name} from bp", timeout=20)
         if "you get" not in got.lower():
-            reply_text(f"get {name} from satchel", timeout=20)
+            reply_text(f"get {name} from sa", timeout=20)
         reply_text(f"open {name}", timeout=20)
         shaken = reply_text(f"shake {name}", timeout=20)
         print("EMPTY", name, " ".join(shaken.split())[-140:])
@@ -848,6 +1365,11 @@ def set_lcur() -> None:
     low = reply.lower()
     if "nickname lcur" in low or "added nickname lcur" in low or "changed nickname lcur" in low or "left unchanged" in low:
         return
+    # The nickname reply can land just after a queued sharpen step finishes.
+    time.sleep(1.0)
+    low = h.plain(h.console_tail()).lower()
+    if "nickname lcur" in low or "added nickname lcur" in low or "changed nickname lcur" in low or "left unchanged" in low:
+        return
     print("FAULT set lcur")
     raise SystemExit(2)
 
@@ -863,69 +1385,113 @@ def gather_money() -> None:
             print("MONEY", src, " ".join(got.split())[-160:])
 
 
-def store_except_lcur() -> None:
-    """Hold local coins, put the rest of the purse in the drawer, then restore local coins."""
-    set_lcur()
-    gather_money()
-    held = reply_text("put lcur in backpack", timeout=25)
-    print("LCUR hold", " ".join(held.split())[-180:])
-    put = reply_text("put money in drawer", timeout=25)
-    print("DRAWER", " ".join(put.split())[-180:])
-    low = put.lower()
-    money = reply_text("money", timeout=20).lower()
-    leftover = "flat broke" not in money and "only moths" not in money
-    if leftover and "you put" not in low and not missing(put):
-        print("FAULT put money in drawer")
+def retrieve_foreign_from_dobin() -> None:
+    """Take coins other than local currency out of dobin before the vault store."""
+    if not horse_here():
+        reply_text("look", timeout=20)
+    if not horse_here():
+        print("COINS dobin missing")
+        return
+    for _ in range(6):
+        reply = reply_text("retrieve coins except lcur from dobin", timeout=25)
+        print("DOBIN", " ".join(reply.split())[-180:])
+        low = reply.lower()
+        if "kicked" in low:
+            continue
+        if "you retrieve" in low or "you get" in low or missing(reply):
+            return
+        print("FAULT retrieve coins except lcur from dobin")
         raise SystemExit(2)
-    back = reply_text("get money from bp", timeout=25)
-    print("LCUR restore", " ".join(back.split())[-180:])
+    print("FAULT retrieve coins except lcur from dobin")
+    raise SystemExit(2)
 
 
-def deposit_lcur() -> None:
-    """Deposit local currency. The bank needs more than 50p."""
-    set_lcur()
-    gather_money()
-    reply = reply_text("deposit lcur money", timeout=25)
-    print("DEPOSIT", " ".join(reply.split())[-180:])
+def store_all_coins() -> None:
+    """Put purse coins in the vault. Coins in containers stay there."""
+    put = reply_text(f"put coins in {VAULT_BOX}", timeout=25)
+    print("VAULT", " ".join(put.split())[-180:])
+    low = put.lower()
+    if "you put" in low or missing(put):
+        return
+    money = reply_text("money", timeout=20).lower()
+    if "flat broke" in money or "only moths" in money:
+        return
+    print(f"FAULT put coins in {VAULT_BOX}")
+    raise SystemExit(2)
+
+
+# Vault use fee, withdrawn after the purse deposit and before the vault trip.
+VAULT_FEE_WITHDRAW = {
+    "Ankh-Morpork": "withdraw 30 pence",
+    "Bes Pelargic": "withdraw 50 saveloy-rhinus",
+    "Genua": "withdraw 66 cents",
+    "Ephebe": "withdraw 50 derechmi",
+    "Djelibeybi": "withdraw 5 talona",
+    "Lancre": "withdraw 10 lancre pennies",
+    "Ramtops": "withdraw 10 lancre pennies",
+}
+
+
+def deposit_purse() -> None:
+    """Deposit legal tender already in the purse. Do not take coins from containers."""
+    reply = reply_text("deposit all", timeout=25)
+    print("DEPOSIT", " ".join(reply.split())[-220:])
     low = reply.lower()
     if (
         "you give the teller" in low
         or "you deposit" in low
         or "too small" in low
+        or "legal tender" in low
+        or "nothing to deposit" in low
         or missing(reply)
-        or "doesn't describe" in low
         or "flat broke" in low
+        or "only moths" in low
     ):
         return
-    print("FAULT deposit lcur money")
+    print("FAULT deposit all")
+    raise SystemExit(2)
+
+
+def withdraw_vault_fee() -> None:
+    """Withdraw the local vault-use fee. The vault is paid on entry."""
+    if not vault_needed():
+        print("SKIP vault fee")
+        return
+    city = reset_routes.city_key()
+    command = VAULT_FEE_WITHDRAW.get(city)
+    if not command:
+        print("FAULT no vault fee for", city)
+        raise SystemExit(2)
+    reply = reply_text(command, timeout=25)
+    print("WITHDRAW", " ".join(reply.split())[-220:])
+    low = reply.lower()
+    if "you withdraw" in low:
+        return
+    print("FAULT", command)
     raise SystemExit(2)
 
 
 def store_currency(nick: str) -> None:
-    """Put one cash nickname in the vault drawer."""
-    for src in COIN_SOURCES:
-        got = reply_text(f"get {nick} from {src}", timeout=25)
-        print("COIN", src, nick, " ".join(got.split())[-160:])
-        if not missing(got) and "you get" not in got.lower():
-            print(f"FAULT get {nick} from {src}")
-            raise SystemExit(2)
-    put = reply_text(f"put {nick} in drawer", timeout=25)
+    """Put one purse cash nickname in the vault container. Containers stay closed."""
+    put = reply_text(f"put {nick} in {VAULT_BOX}", timeout=25)
     print("COIN", nick, " ".join(put.split())[-180:])
     low = put.lower()
     if "you put" in low or missing(put):
         return
-    print(f"FAULT put {nick} in drawer")
+    print(f"FAULT put {nick} in {VAULT_BOX}")
     raise SystemExit(2)
 
 
 def vault_chores() -> None:
-    """In the iron vault: store gold and coins, hone, refill, drop empties."""
+    """In the vault: store gold and purse coins, hone, refill, drop empties."""
+    if VAULT_BOX == "vault":
+        detect_vault_box()
     store_gold()
     refill_waterskin()
     hone_sabre()
-    store_except_lcur()
+    store_all_coins()
     drop_empty_bottles()
-    reply_text("look in drawer", timeout=25)
+    reply_text(f"look in {VAULT_BOX}", timeout=25)
 
 
 def vault_needed() -> bool:
@@ -938,21 +1504,41 @@ def vault_needed() -> bool:
     return any(reset_step(name) for name in ("gold", "hone", "waterskin", "bottles", "vault_except_local"))
 
 
-def vault_gold() -> None:
-    if not vault_needed():
+def vault_gold(force: bool = False, walk: bool = True) -> None:
+    global VAULT_HOME
+    global VAULT_INSIDE
+    if not force and not vault_needed():
         print("SKIP vault")
         return
+    reply_text("look", timeout=20)
+    if not walk:
+        if not at_vault_interior():
+            print("FAULT not in the vault")
+            raise SystemExit(2)
+        detect_vault_box()
+        VAULT_INSIDE = True
+        vault_chores()
+        return
+    VAULT_HOME = current_fix().get("room_id") or ""
     to_vault()
     vault_chores()
-    to_hatchett()
-    if not hatchett_train.at_hatchett():
+    from_vault()
+    back = current_fix().get("room_id") or ""
+    if VAULT_HOME and back and back != VAULT_HOME and not at_trainer():
         print("FAULT vault trip did not return to the Trainer")
         raise SystemExit(2)
 
 
 def in_bank() -> bool:
-    low = room_text().lower()
-    return "uncomfortable couches" in low or "banks everywhere" in low
+    low = " ".join(room_text().lower().split())
+    if "outside" in low and "bank" in low and "teller" not in low and "counter" not in low:
+        return False
+    phrases = (reset_routes.city_routes().get("bank") or {}).get("here") or []
+    if any(str(phrase).lower() in low for phrase in phrases):
+        return True
+    if "uncomfortable couches" in low or "banks everywhere" in low:
+        return True
+    return "teller" in low and ("bank" in low or "counter" in low)
 
 
 def walk_dirs(directions: tuple[str, ...]) -> None:
@@ -1021,13 +1607,12 @@ def purse_needs_deposit() -> bool:
 
 
 def bank_deposit_pass() -> None:
-    """At Bing's Bank, take any backpack money and deposit purse shrapnel."""
+    """At Bing's Bank, deposit purse shrapnel only."""
     if not in_bank():
         reply_text("look", timeout=20)
     if not in_bank():
         print("FAULT not in Bing's Bank")
         raise SystemExit(2)
-    get_pennies_for_deposit()
     deposit_shrapnel()
 
 
@@ -1061,58 +1646,118 @@ def deposit_foreign(nick: str) -> None:
     print("BANK refused", nick)
 
 
-def unburden() -> None:
-    """One bank trip for the ticked coin deposits."""
-    if not bank_needed():
+def unburden(force: bool = False, walk: bool = True) -> None:
+    """One bank trip for the ticked coin deposits. A Bank button stays here."""
+    if not force and not bank_needed():
         print("SKIP bank")
         return
-    walk_dirs(("northeast", "southeast", "southeast", "northeast"))
+    if walk:
+        route = reset_routes.leg("bank", "to")
+        if not route:
+            print("FAULT no bank route for this city")
+            raise SystemExit(2)
+        walk_city(route, "BANK")
     if not in_bank():
         reply_text("look", timeout=20)
     if not in_bank():
-        print("FAULT not in Bing's Bank")
+        print("FAULT not in the bank")
         raise SystemExit(2)
-    if not reset_step("deposit_local"):
+    if not force and not reset_step("deposit_local"):
         print("SKIP deposit local")
     else:
-        deposit_lcur()
-    walk_dirs(("southwest", "northwest", "northwest", "southwest"))
-    reply_text("look", timeout=20)
-    if not hatchett_train.at_hatchett():
-        print("FAULT bank trip did not return to the Trainer")
-        raise SystemExit(2)
+        deposit_purse()
+        withdraw_vault_fee()
+    if walk:
+        back = reset_routes.leg("bank", "back")
+        if not back:
+            print("FAULT no bank return for this city")
+            raise SystemExit(2)
+        walk_city(back, "BACK")
+        reply_text("look", timeout=20)
+        if not at_trainer():
+            print("FAULT bank trip did not return to the Trainer")
+            raise SystemExit(2)
     print("BANK done")
 
 
 def main() -> None:
-    if not hatchett_train.at_hatchett():
+    import ritual_stall
+
+    ritual_stall.begin("reset")
+    if not at_trainer():
         print("FAULT not at the Trainer")
         raise SystemExit(2)
-    print("RESET start")
-    if reset_step("coins_dobin"):
-        get_dobin_coins()
-    else:
-        print("SKIP coins dobin")
+    print("RESET start", reset_routes.trainer_routes().get("id") or "trainer")
+    get_dobin_coins()
     if "--no-train" in sys.argv or not reset_step("train"):
         print("SKIP train, keep xp")
+    elif reset_routes.trainer_routes().get("id") != "palace-guard":
+        print("FAULT train needs Robert Hatchett")
+        raise SystemExit(2)
     else:
         train()
-        if not hatchett_train.at_hatchett():
+        if not at_trainer():
             print("FAULT left the Trainer during training")
             raise SystemExit(2)
     if reset_step("mount"):
         care_mount()
     else:
         print("SKIP mount")
-    # Hover text is refreshed only after the skill advances.
-    if reset_step("stats"):
-        h.refresh_hover_panels()
+    # Hover text is refreshed after training and again after maintenance.
+    h.refresh_hover_panels()
     maintain()
-    vault_gold()
     unburden()
-    if reset_step("stats"):
-        h.refresh_hover_panels()
+    vault_gold()
+    h.refresh_hover_panels()
+    if reset_step("logoff_after_reset"):
+        log_off()
+    else:
+        print("SKIP logoff")
     print("DONE reset")
+    ritual_stall.finish("DONE reset")
+    if reset_step("repeat_hunt") and reset_step("auto_reset") and not reset_step("logoff_after_reset"):
+        repeat_last_hunt()
+    else:
+        print("SKIP repeat")
+
+
+def repeat_last_hunt() -> None:
+    """Start the last mapgo hunt or route after reset."""
+    import subprocess
+
+    path = Path(__file__).resolve().parent / "last-hunt.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        print("SKIP repeat, no last hunt")
+        return
+    mode = str(data.get("mode") or "")
+    arg = str(data.get("arg") or "")
+    if mode not in ("hunt", "route") or not arg:
+        print("SKIP repeat, no last hunt")
+        return
+    print("REPEAT", mode, arg)
+    subprocess.Popen(
+        [sys.executable, "-u", str(Path(__file__).resolve().parent / "_mapgo.py"), mode, arg],
+        cwd=str(Path(__file__).resolve().parent),
+        creationflags=0x00000008 | 0x08000000,
+    )
+
+
+def log_off() -> None:
+    """Quit Barleyfold after the reset rituals. Wait for the logout text."""
+    mark = len(h.console())
+    print("LOGOFF")
+    h.send("quit", timeout=30)
+    deadline = time.time() + 45
+    while time.time() < deadline:
+        fresh = h.plain(h.console()[mark:]).lower()
+        if "do come again" in fresh or "thanks for playing" in fresh:
+            print("LOGOFF done")
+            return
+        time.sleep(0.3)
+    print("FAULT logoff did not finish")
+    raise SystemExit(2)
 
 
 if __name__ == "__main__":

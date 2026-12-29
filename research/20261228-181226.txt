@@ -1,0 +1,95 @@
+query: Discworld MUD: how does a player ask the wizards if someone can make a portal? What command reaches online wizards?
+
+context:
+Barleyfold wants to ask wizards whether anyone can portal directly to the Hublandish barbarian summer camp. Need the exact player command, not a creator command.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: Discworld MUD: how does a player ask the wizards if someone can make a portal? What command reaches online wizards? Barleyfold wants to ask wizards whether anyone can portal directly to the Hublandish barbarian summer camp. Need the exact player command, not a creator command.
+Discworld MUD: how does a player ask the wizards if someone can make a portal? What command reaches online wizards?
+
+Barleyfold wants to ask wizards whether anyone can portal directly to the Hublandish barbarian summer camp. Need the exact player command, not a creator command.
+AI Mode reply for Discworld MUD: how does a player ask the wizards if someone can make a portal? What command reaches online wizards? Barleyfold wants to ask wizards whether anyone can portal directly to the Hublandish barbarian summer camp. Need the exact player command, not a creator command.
+On Discworld MUD, there is no single "global wizard request" command for non-wizards; instead, Barleyfold should 
+[Highlight start]
+use a talker on the main player chat channel (one) or locate online wizards with who wizards and send a direct tell
+[Highlight end]
+.⁠
+Discworld Mud
+ 
++3
+1. Ask on the Main Talker Channel (one)
+If Barleyfold is not a member of the Wizards' Guild, they cannot access the private wizards guild channel. The standard way to ask for portals or magical services across the MUD is via a talker on channel one: 
+Command: one <message> (or chat <message>)
+Example: one Any wizards online who can portal to the Hublandish barbarian summer camp?
+Note: You must be carrying an active talker (obtained from a talker shop,
+Discworld MUD Wiki
+Who - Discworld MUD Wiki
+9 Sept 2024 — The who command and its cousins give you a small amount of information about people who are online. who by itself will give you a ...
+Wikipedia
+Discworld MUD - Wikipedia
+Discworld MUD is a popular fanmade MUD, a text-based online role-playing game, set in the Discworld as depicted in the Discworld s...
+Fandom
+Commands - Discworld MUD Wiki - Fandom
+Anything that you can type in to your mud client, that is recognised by the mud, is a command of one sort or another. A full list ...
+Show all
+Discworld MUD: how does a player ask the wizards if someone can make a portal? What command reaches online wizards?
+
+Barleyfold wants to ask wizards whether anyone can portal directly to the Hublandish barbarian summer camp. Need the exact player command, not a creator command.
+AI Mode reply for Discworld MUD: how does a player ask the wizards if someone can make a portal? What command reaches online wizards? Barleyfold wants to ask wizards whether anyone can portal directly to the Hublandish barbarian summer camp. Need the exact player command, not a creator command.
+In Discworld MUD, there is no global channel that lets non-wizard players broadcast to the Wizards' Guild channel, so you reach online wizards by either 
+[Highlight start]
+asking on a public talker channel or filtering the who list to send private tell messages
+[Highlight end]
+.⁠
+Discworld Mud
+ 
++1
+(Note: In Discworld terminology, staff/admins are called Creators, while Wizards are players in the Wizards' Guild who cast teleportation spells like Jogloran's Portal of Cheaper Travel.)⁠
+Discworld Mud
+ 
++4
+1. Ask on a Global Talker Channel (Fastest)
+If Barleyfold is carrying a talker (or uses the newbie channel if under 18 hours old), broadcast the request to all players listening to the main public channels:⁠
+Discworld Mud
+ 
++2
+one <message> — Sends a message to channel one, the main global chat channel.
+Example: one Can any wizard portal to the Hublandish barbarian summer camp? 
+two <message> — Sends a message to channel two, the secondary global chat channel. 
+(If you don't have a talker yet, you can redeem your starting voucher at a talker shop, such as the one in Ankh-Morpork.) 
+2. Find Online Wizards and tell Them Directly
+If nobody answers on the talker, list all currently logged-in player wizards and message one directly: 
+List online wizards:
+who wizards (or qwho wizards for a compact list) — Displays every online member of the Wizards' Guild across all orders.
+who verbose wizards — Shows their guild rank/level so you can spot higher-level wizards more likely to know portal spells. 
+Send a private message:
+tell <wizard_name> <message> — Sends a direct message to a specific player.
+Example: tell rincewind Hi! Can you make a portal to the Hublandish barbarian summer camp? 
+Portal Caveat for the Summer Camp
+Keep in mind that on Discworld MUD, wizards can only open a portal to a location if they have previously visited and memorized/saved that exact room (or have a spatial anchor/item tied to it). Because the Hublandish barbarian summer camp is in a remote cave southeast of Oolskunrahod, you may need to ask for a portal to the closest common hub (like Oolskunrahod or Brass Neck) and walk the rest of the way if no online wizard has the camp itself saved. 
+If you'd like, let me know:
+Barleyfold's current location
+Whether you need directions from Oolskunrahod or Brass Neck to the summer camp cave
+I can map out the route or nearest common portal drop-offs.
+AI responses may include mistakes. Learn more
++5
+Discworld MUD Wiki
+Hublandish Barbarians - Discworld MUD Wiki
+29 Jan 2023 — Hublandish barbarian summer and winter camps. Located far from civilisation, the Hublandish barbarian camps can be difficult to fi...
+Discworld Mud
+Discworld MUD - /doc/newbie/chatting
+The main chat channels you will need to know about are "one", "two" and your guild channel. You will only be granted access to the...
+Discworld MUD Wiki
+Who - Discworld MUD Wiki
+9 Sept 2024 — The who command and its cousins give you a small amount of information about people who are online. who by itself will give you a ...
+Show all
+Skip to previous prompt
+AI Mode response is ready

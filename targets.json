@@ -1,0 +1,16 @@
+{
+  "too_weak": false,
+  "look_down": false,
+  "easy": false,
+  "lot_weaker": true,
+  "weaker": true,
+  "slightly_weaker": true,
+  "equal": false,
+  "slightly_tougher": false,
+  "tougher": false,
+  "lot_tougher": false,
+  "pretty_nasty": false,
+  "dont_think": false,
+  "utterly_insane": false,
+  "warcry": "choo looking at?"
+}

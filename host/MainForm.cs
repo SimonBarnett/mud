@@ -27,7 +27,7 @@ internal sealed class MainForm : Form
         Alignment = TabAlignment.Bottom,
         DrawMode = TabDrawMode.OwnerDrawFixed,
         SizeMode = TabSizeMode.Normal,
-        ItemSize = new Size(150, 28),
+        ItemSize = new Size(150, 32),
         Font = new Font("Consolas", 15f, FontStyle.Regular, GraphicsUnit.Pixel),
         BackColor = Color.FromArgb(0x12, 0x14, 0x0f)
     };
@@ -37,25 +37,43 @@ internal sealed class MainForm : Form
     private Button? _saveResearch;
     private Button? _refreshResearch;
     private NameEntryList? _nameList;
+    private NameEntryList? _nickList;
     private string _nameKind = "alias";
-    private RadioButton? _aliasFilter;
-    private RadioButton? _nicknameFilter;
+    private DarkTabControl? _resetTabs;
+    private DarkTabControl? _nameTabs;
+    private DarkTabControl? _lootTabs;
     private RichTextBox? _lootList;
     private RichTextBox? _sellList;
     private RichTextBox? _mountList;
     private RichTextBox? _repairList;
     private RichTextBox? _vaultList;
     private RichTextBox? _bankList;
+    private Label? _resetRoutes;
+    private Panel? _resetPanel;
+    private readonly List<(Control Control, int Offset)> _resetBelow = new();
+    private ComboBox? _trainerList;
+    private CheckBox? _trainBox;
+    private string _resetRouteTrainer = "";
+    private bool _trainerLoading;
+    private CheckBox? _sellMountBox;
     private readonly Dictionary<string, CheckBox> _resetBoxes = new();
+    private readonly Dictionary<string, CheckBox> _targetBoxes = new();
+    private TextBox? _warcryBox;
     private readonly Dictionary<string, CheckBox> _careBoxes = new();
+    private bool _targetsLoading;
     private readonly Dictionary<string, RadioButton> _currencyRadios = new();
     private bool _nameBusy;
     private bool _resetLoading;
     private const string ResetStepsPath = @"C:\mud\reset-steps.json";
+    private const string TargetsPath = @"C:\mud\targets.json";
     private FlowLayoutPanel? _sessionBar;
+    private TabPage? _agentPage;
     private FlowLayoutPanel? _agentBar;
     private Button? _sessionConnect;
     private Button? _sessionDisconnect;
+    private Button? _sessionUpdate;
+    private Button? _sessionStop;
+    private bool _updateStarted;
     private Button? _agentConnect;
     private Button? _agentDisconnect;
     private Button? _agentSwap;
@@ -110,6 +128,7 @@ internal sealed class MainForm : Form
         Controls.Add(_status);
 
         var agent = new TabPage("Agent") { Padding = Padding.Empty, Margin = Padding.Empty, BackColor = Color.FromArgb(12, 12, 12) };
+        _agentPage = agent;
         _tabs.Padding = Point.Empty;
         agent.Controls.Add(_terminal);
         agent.Controls.Add(AgentBar());
@@ -125,38 +144,32 @@ internal sealed class MainForm : Form
             PollSession();
             RefreshBars();
             RestartAgentIfDead();
+            PollAgentWake();
+            RefreshResetRoutes();
             _ = RunResearchRequestAsync();
         };
         _stateTimer.Start();
         Application.AddMessageFilter(new ZoomFilter(this));
         _tabs.TabPages.Add(agent);
         _tabs.TabPages.Add(new TabPage("Research") { Padding = Padding.Empty, Margin = Padding.Empty, BackColor = Color.FromArgb(0x12, 0x14, 0x0f) });
-        _tabs.TabPages.Add(ProcPage("Loot", out _lootList, async () => await RefreshLootAsync()));
-        _tabs.TabPages.Add(ProcPage("Sell", out _sellList, async () => await RefreshSellAsync()));
+        _tabs.TabPages.Add(TargetsPage());
+        _tabs.TabPages.Add(LootPage());
         _tabs.TabPages.Add(ResetPage());
-        _tabs.TabPages.Add(MountPage());
-        _tabs.TabPages.Add(RepairPage());
-        _tabs.TabPages.Add(VaultPage());
-        _tabs.TabPages.Add(BankPage());
         _tabs.TabPages.Add(NamesPage());
         _tabs.SelectedIndexChanged += async (_, _) =>
         {
             await ShowResearchAsync();
             await ShowNameTabAsync();
             ShowProcTab();
-            if (_tabs.SelectedTab?.Text == "Reset")
+            if (_tabs.SelectedTab?.Text == "Maintenance")
+            {
                 LoadResetBoxes();
-            if (_tabs.SelectedTab?.Text == "Mount" || _tabs.SelectedTab?.Text == "Repair")
-            {
-                LoadCareBoxes();
-                ShowCareTab(_tabs.SelectedTab.Text);
+                ShowResetInnerTab();
             }
-            if (_tabs.SelectedTab?.Text == "Vault")
-                ShowVaultTab();
-            if (_tabs.SelectedTab?.Text == "Bank")
+            if (_tabs.SelectedTab?.Text == "Targets")
             {
-                LoadCurrencyBoxes();
-                ShowBankTab();
+                LoadTargetBoxes();
+                SetStatus("Targets tab opened. Only ticked consider results are attacked.");
             }
         };
 
@@ -165,7 +178,6 @@ internal sealed class MainForm : Form
         _terminal.WebMessageReceived += TerminalMessage;
 
         Load += async (_, _) => await StartAsync(split);
-        FormClosing += (_, _) => QuitOnClose();
         FormClosed += (_, _) =>
         {
             SaveTextSize();
@@ -182,8 +194,12 @@ internal sealed class MainForm : Form
         _sessionBar = MakeBar();
         _sessionConnect = MakeButton("Connect", async () => await ConnectSessionAsync());
         _sessionDisconnect = MakeButton("Disconnect", async () => await DisconnectSessionAsync());
+        _sessionUpdate = MakeButton("Update", StartDiscUpdate);
+        _sessionStop = MakeButton("Stop", EmergencyStop);
         _sessionBar.Controls.Add(_sessionConnect);
         _sessionBar.Controls.Add(_sessionDisconnect);
+        _sessionBar.Controls.Add(_sessionUpdate);
+        _sessionBar.Controls.Add(_sessionStop);
         return _sessionBar;
     }
 
@@ -265,28 +281,48 @@ internal sealed class MainForm : Form
             return;
         _fullScreenTick = now;
 
+        if (_fullScreen)
+            LeaveFullScreen();
+        else
+            EnterFullScreen();
+    }
+
+    private void EnterFullScreen()
+    {
+        if (_fullScreen)
+            return;
         SuspendLayout();
         try
         {
-            if (!_fullScreen)
-            {
-                _windowBorder = FormBorderStyle;
-                _windowState = WindowState;
-                _windowBounds = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
-                FormBorderStyle = FormBorderStyle.None;
-                WindowState = FormWindowState.Normal;
-                Bounds = Screen.FromControl(this).Bounds;
-                WindowState = FormWindowState.Maximized;
-                _fullScreen = true;
-            }
-            else
-            {
-                WindowState = FormWindowState.Normal;
-                FormBorderStyle = _windowBorder;
-                Bounds = _windowBounds;
-                WindowState = _windowState;
-                _fullScreen = false;
-            }
+            _windowBorder = FormBorderStyle;
+            _windowState = WindowState == FormWindowState.Minimized ? FormWindowState.Normal : WindowState;
+            _windowBounds = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
+            if (_windowBounds.Width < 200 || _windowBounds.Height < 200)
+                _windowBounds = new Rectangle(Left, Top, Math.Max(Width, 1600), Math.Max(Height, 900));
+            FormBorderStyle = FormBorderStyle.None;
+            WindowState = FormWindowState.Normal;
+            Bounds = Screen.FromControl(this).Bounds;
+            WindowState = FormWindowState.Maximized;
+            _fullScreen = true;
+        }
+        finally
+        {
+            ResumeLayout(true);
+        }
+    }
+
+    private void LeaveFullScreen()
+    {
+        if (!_fullScreen)
+            return;
+        SuspendLayout();
+        try
+        {
+            WindowState = FormWindowState.Normal;
+            FormBorderStyle = _windowBorder;
+            Bounds = _windowBounds;
+            WindowState = _windowState;
+            _fullScreen = false;
         }
         finally
         {
@@ -353,6 +389,24 @@ internal sealed class MainForm : Form
             var payload = JsonSerializer.Serialize(new { type = "font", size = _terminalFont });
             _terminal.CoreWebView2.PostWebMessageAsJson(payload);
         }
+        ApplyTabFont();
+    }
+
+    private void ApplyTabFont()
+    {
+        // Tells is 15px Consolas, then the spectator zoom scales it.
+        var size = (float)(15.0 * _zoom);
+        var font = new Font("Consolas", size, FontStyle.Regular, GraphicsUnit.Pixel);
+        var height = Math.Max(32, (int)Math.Ceiling(32 * _zoom));
+        _tabs.Font = font;
+        _tabs.ItemSize = new Size(Math.Max(150, (int)Math.Ceiling(150 * _zoom)), height);
+        foreach (var tabs in new[] { _resetTabs, _nameTabs, _lootTabs })
+        {
+            if (tabs == null)
+                continue;
+            tabs.Font = font;
+            tabs.ItemSize = new Size(Math.Max(120, (int)Math.Ceiling(120 * _zoom)), height);
+        }
     }
 
     private int _sessionPollBusy;
@@ -388,6 +442,10 @@ internal sealed class MainForm : Form
             _sessionConnect.Visible = !sessionOn;
         if (_sessionDisconnect != null)
             _sessionDisconnect.Visible = sessionOn;
+        if (_sessionUpdate != null)
+            _sessionUpdate.Visible = true;
+        if (_sessionStop != null)
+            _sessionStop.Visible = true;
         if (_agentConnect != null)
             _agentConnect.Visible = !agentOn;
         if (_agentDisconnect != null)
@@ -451,6 +509,7 @@ internal sealed class MainForm : Form
 
     private async Task StartAsync(SplitContainer split)
     {
+        EnterFullScreen();
         split.SplitterDistance = Math.Max(640, (int)(ClientSize.Width * 0.62));
         StartResearchWatch();
         EnsureSpectator();
@@ -732,8 +791,59 @@ internal sealed class MainForm : Form
         _terminal.CoreWebView2.PostWebMessageAsJson(payload);
     }
 
+    private void EmergencyStop()
+    {
+        File.WriteAllText(Path.Combine(Root, "send.stop"), "stop");
+        File.WriteAllText(Path.Combine(Root, "cmds.skip"), "skip");
+        File.WriteAllText(Path.Combine(Root, "mapgo.stop"), "stop");
+        File.WriteAllText(Path.Combine(Root, "itemhunt.stop"), "stop");
+        var killed = 0;
+        foreach (var pid in FindSenders())
+        {
+            try
+            {
+                Process.GetProcessById(pid).Kill(true);
+                killed++;
+            }
+            catch
+            {
+            }
+        }
+        SetStatus(killed > 0
+            ? "Emergency stop. Command writers halted and the command queue cleared. Play session stays connected."
+            : "Emergency stop. Command queue cleared. Play session stays connected.");
+    }
+
+    private static List<int> FindSenders()
+    {
+        var found = new List<int>();
+        var keep = new[] { "play_session.py", "spectator.py", "minimap_stall.py", "exit_stall.py", "_roommap.py" };
+        using var search = new ManagementObjectSearcher("SELECT ProcessId, CommandLine FROM Win32_Process WHERE Name = 'python.exe' OR Name = 'pythonw.exe'");
+        foreach (ManagementObject item in search.Get())
+        {
+            using (item)
+            {
+                var command = item["CommandLine"] as string ?? "";
+                var low = command.ToLowerInvariant();
+                if (keep.Any(name => low.Contains(name)))
+                    continue;
+                if (!low.Contains("mud") && !low.Contains("_mapgo") && !low.Contains("_qfil"))
+                    continue;
+                found.Add(Convert.ToInt32(item["ProcessId"]));
+            }
+        }
+        return found;
+    }
+
     private async Task ConnectSessionAsync()
     {
+        try
+        {
+            File.Delete(Path.Combine(Root, "send.stop"));
+        }
+        catch
+        {
+        }
         if (ProcessRunning("play_session.py", _sessionOn))
         {
             SetStatus("Play session is already connected.");
@@ -745,11 +855,23 @@ internal sealed class MainForm : Form
         await Task.CompletedTask;
     }
 
-    private void QuitOnClose()
+    private void StartDiscUpdate()
     {
-        if (!ProcessRunning("play_session.py", _sessionOn))
+        if (_updateStarted)
+        {
+            SetStatus("Update is already running.");
             return;
-        File.AppendAllText(Path.Combine(Root, "cmds.txt"), "quit\n", new UTF8Encoding(false));
+        }
+        _updateStarted = true;
+        Process.Start(new ProcessStartInfo
+        {
+            FileName = Pythonw,
+            Arguments = "-u C:\\mud\\update-disc.py",
+            WorkingDirectory = Root,
+            UseShellExecute = true,
+            WindowStyle = ProcessWindowStyle.Hidden
+        });
+        SetStatus("Update started. Disc will close and reopen. The play session and spectator stay connected.");
     }
 
     private async Task DisconnectSessionAsync()
@@ -772,6 +894,41 @@ internal sealed class MainForm : Form
             SetStatus("Play session disconnected.");
         _barsRevealed = false;
         RefreshBars();
+    }
+
+    private void PollAgentWake()
+    {
+        var path = Path.Combine(Root, "agent-wake.json");
+        if (!File.Exists(path) || !_pty.Running || !AgentProcessRunning())
+            return;
+        try
+        {
+            var json = File.ReadAllText(path);
+            using var doc = JsonDocument.Parse(json);
+            var kind = doc.RootElement.TryGetProperty("kind", out var kindNode) ? kindNode.GetString() ?? "ritual" : "ritual";
+            var reason = doc.RootElement.TryGetProperty("reason", out var reasonNode) ? reasonNode.GetString() ?? "stalled" : "stalled";
+            var done = Path.Combine(Root, "agent-wake.done.json");
+            File.Copy(path, done, true);
+            File.Delete(path);
+            if ((kind == "itemhunt" || kind == "itemshop") && _agentPage != null)
+                _tabs.SelectedTab = _agentPage;
+            var failed = reason.Contains("FAULT", StringComparison.OrdinalIgnoreCase)
+                || reason.Contains("HALT", StringComparison.OrdinalIgnoreCase)
+                || reason.Contains("Traceback", StringComparison.OrdinalIgnoreCase);
+            var prompt = kind == "train"
+                ? "Train: " + reason + ". Research the best skills with the current skills as context, then purchase those skills. Save the research result."
+                : kind == "itemhunt" && !failed
+                ? "Item hunt: " + reason + ". Create the list of all stores in this city that might stock those items, including player and NPC shops. Plan a route. Save LIST data to the database for later searching. Then continue the item hunt with C:\\Python\\Python312\\python.exe C:\\mud\\item_hunt.py continue."
+                : kind == "itemshop" && !failed
+                ? "Item hunt shop: " + reason + ". Search this shop for the items. Save the LIST data to the database. Purchase an item if it is found. Then continue the item hunt. C:\\Python\\Python312\\python.exe C:\\mud\\item_hunt.py search lists the shop, saves the list, buys a match, and continues."
+                : "Ritual stall: " + kind + " " + reason + ". Intervene now. Check the ritual log, the console, and the character, then fix the stall.";
+            _pty.Write(prompt + "\r");
+            SetStatus("Agent woken for " + kind + " stall.");
+        }
+        catch (Exception ex)
+        {
+            SetStatus("Agent wake failed: " + ex.Message);
+        }
     }
 
     private void ConnectAgent()
@@ -1249,6 +1406,8 @@ internal sealed class MainForm : Form
         var font = new Font("Consolas", _terminalFont, FontStyle.Regular, GraphicsUnit.Pixel);
         if (_nameList != null)
             _nameList.SetEntryFont(font);
+        if (_nickList != null)
+            _nickList.SetEntryFont(font);
         if (_lootList != null)
             _lootList.Font = font;
         if (_sellList != null)
@@ -1261,6 +1420,8 @@ internal sealed class MainForm : Form
             _vaultList.Font = font;
         if (_bankList != null)
             _bankList.Font = font;
+        if (_resetRoutes != null)
+            _resetRoutes.Font = font;
     }
 
     private TabPage NamesPage()
@@ -1271,23 +1432,38 @@ internal sealed class MainForm : Form
             Margin = Padding.Empty,
             BackColor = Color.FromArgb(0x12, 0x14, 0x0f)
         };
-        _nameList = new NameEntryList
+        _nameTabs = MakeInnerTabs();
+        _nameTabs.TabPages.Add(NameListPage("Aliases", "alias", out _nameList));
+        _nameTabs.TabPages.Add(NameListPage("Nicknames", "nickname", out _nickList));
+        _nameTabs.SelectedIndexChanged += (_, _) =>
+        {
+            _nameKind = _nameTabs.SelectedTab?.Text == "Nicknames" ? "nickname" : "alias";
+            _ = ShowNameTabAsync();
+        };
+        page.Controls.Add(_nameTabs);
+        return page;
+    }
+
+    private TabPage NameListPage(string title, string command, out NameEntryList list)
+    {
+        var page = new TabPage(title)
+        {
+            Padding = Padding.Empty,
+            Margin = Padding.Empty,
+            BackColor = Color.FromArgb(0x12, 0x14, 0x0f)
+        };
+        list = new NameEntryList
         {
             Dock = DockStyle.Fill,
             BackColor = Color.FromArgb(0x12, 0x14, 0x0f)
         };
-        _nameList.SetEntryFont(new Font("Consolas", _terminalFont, FontStyle.Regular, GraphicsUnit.Pixel));
-        _nameList.SetMessage("Press Refresh to load aliases from the game.");
-        _nameList.DeleteRequested += async name => await DeleteNameAsync(name);
+        list.SetEntryFont(new Font("Consolas", _terminalFont, FontStyle.Regular, GraphicsUnit.Pixel));
+        list.SetMessage("Press Refresh to load " + title.ToLowerInvariant() + " from the game.");
+        var kind = command;
+        list.DeleteRequested += async name => await DeleteNameAsync(name);
         var bar = MakeBar();
-        _aliasFilter = MakeFilter("Alias", true);
-        _nicknameFilter = MakeFilter("Nickname", false);
-        _aliasFilter.CheckedChanged += (_, _) => ShowNameFilter("alias");
-        _nicknameFilter.CheckedChanged += (_, _) => ShowNameFilter("nickname");
-        bar.Controls.Add(_aliasFilter);
-        bar.Controls.Add(_nicknameFilter);
-        bar.Controls.Add(MakeButton("Refresh", async () => await RefreshNamesAsync(_nameKind)));
-        page.Controls.Add(_nameList);
+        bar.Controls.Add(MakeButton("Refresh", async () => await RefreshNamesAsync(kind)));
+        page.Controls.Add(list);
         page.Controls.Add(bar);
         return page;
     }
@@ -1318,15 +1494,6 @@ internal sealed class MainForm : Form
         return radio;
     }
 
-    private void ShowNameFilter(string command)
-    {
-        var selected = command == "nickname" ? _nicknameFilter : _aliasFilter;
-        if (selected == null || !selected.Checked || _nameKind == command)
-            return;
-        _nameKind = command;
-        _ = ShowNameTabAsync();
-    }
-
     private async Task DeleteNameAsync(string name)
     {
         var noun = _nameKind;
@@ -1350,6 +1517,22 @@ internal sealed class MainForm : Form
         await RefreshNamesAsync(noun);
     }
 
+    private TabPage LootPage()
+    {
+        var page = new TabPage("Loot")
+        {
+            Padding = Padding.Empty,
+            Margin = Padding.Empty,
+            BackColor = Color.FromArgb(0x12, 0x14, 0x0f)
+        };
+        _lootTabs = MakeInnerTabs();
+        _lootTabs.TabPages.Add(ProcPage("Loot", out _lootList, async () => await RefreshLootAsync()));
+        _lootTabs.TabPages.Add(ProcPage("Sell", out _sellList, async () => await RefreshSellAsync()));
+        _lootTabs.SelectedIndexChanged += (_, _) => ShowProcTab();
+        page.Controls.Add(_lootTabs);
+        return page;
+    }
+
     private TabPage ProcPage(string title, out RichTextBox list, Func<Task> refresh)
     {
         var page = NamePage(title, out list, refresh);
@@ -1359,6 +1542,21 @@ internal sealed class MainForm : Form
             {
                 var script = title == "Loot" ? "loot_now.py" : "_sellhere.py";
                 bar.Controls.Add(MakeButton("Execute", () => ExecuteRitual(title, script)));
+                if (title == "Sell")
+                {
+                    _sellMountBox = new CheckBox
+                    {
+                        Text = "Mount",
+                        AutoSize = true,
+                        ForeColor = Color.FromArgb(0xd7, 0xd2, 0xc4),
+                        BackColor = Color.FromArgb(0x1c, 0x21, 0x18),
+                        Font = new Font("Consolas", 15f, FontStyle.Regular, GraphicsUnit.Pixel),
+                        Margin = new Padding(8, 8, 0, 0)
+                    };
+                    _sellMountBox.CheckedChanged += (_, _) => SaveSellMount();
+                    bar.Controls.Add(_sellMountBox);
+                    LoadSellMount();
+                }
                 break;
             }
         }
@@ -1367,49 +1565,89 @@ internal sealed class MainForm : Form
 
     private void ExecuteRitual(string title, string script)
     {
-        if (!ProcessRunning("play_session.py", _sessionOn))
-        {
-            SetStatus("Play session is disconnected.");
-            return;
-        }
-        if (RitualRunning())
-        {
-            SetStatus("A ritual is already running.");
-            return;
-        }
-        StartHidden(Python, "-u C:\\mud\\" + script, Root);
-        SetStatus(title + " started.");
+        ExecuteRitual(title, script, "");
     }
 
     private void ExecuteRitual(string title, string script, string extra)
     {
-        if (!ProcessRunning("play_session.py", _sessionOn))
+        var commands = PythonCommandLines();
+        if (!CommandRunning(commands, "play_session.py"))
         {
             SetStatus("Play session is disconnected.");
             return;
         }
-        if (RitualRunning())
+        if (RitualRunning(commands))
         {
             SetStatus("A ritual is already running.");
             return;
         }
-        StartHidden(Python, "-u C:\\mud\\" + script + " " + extra, Root);
+        var arguments = "-u C:\\mud\\" + script + (extra.Length == 0 ? "" : " " + extra);
+        StartHidden(Python, arguments, Root);
         SetStatus(title + " started.");
     }
 
     private static bool RitualRunning()
     {
-        foreach (var script in new[] { "reset.py", "mount_now.py", "repair_now.py", "condition_now.py", "loot_now.py", "_sellhere.py", "_qfil.py", "set_lcur.py" })
+        return RitualRunning(PythonCommandLines());
+    }
+
+    private static bool RitualRunning(string[] commands)
+    {
+        foreach (var script in new[] { "reset.py", "train_now.py", "vault_now.py", "bank_now.py", "mount_now.py", "repair_now.py", "condition_now.py", "loot_now.py", "_sellhere.py", "_qfil.py", "set_lcur.py" })
         {
-            if (FindProcesses(script).Count > 0)
+            if (CommandRunning(commands, script))
                 return true;
         }
         return false;
     }
 
-    private TabPage ResetPage()
+    private static bool CommandRunning(string[] commands, string script)
     {
-        var page = new TabPage("Reset")
+        foreach (var command in commands)
+        {
+            if (command.Contains(script, StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+        return false;
+    }
+
+    private static string[] PythonCommandLines()
+    {
+        var found = new List<string>();
+        using var search = new ManagementObjectSearcher("SELECT CommandLine FROM Win32_Process WHERE Name = 'python.exe' OR Name = 'pythonw.exe'");
+        foreach (ManagementObject item in search.Get())
+        {
+            using (item)
+                found.Add(item["CommandLine"] as string ?? "");
+        }
+        return found.ToArray();
+    }
+
+    // Spectator ANSI palette, matching the live consider lines in the game log.
+    private static readonly Color ConsiderGreen = Color.FromArgb(0x7d, 0xba, 0x6a);
+    private static readonly Color ConsiderCyan = Color.FromArgb(0x6e, 0xc4, 0xc4);
+    private static readonly Color ConsiderRed = Color.FromArgb(0xe0, 0x70, 0x60);
+
+    private static readonly (string Key, string Label, Color Colour, bool Bold)[] TargetSteps =
+    {
+        ("too_weak", "too weak to bother attacking", ConsiderGreen, false),
+        ("look_down", "someone you look down on", ConsiderGreen, false),
+        ("easy", "would be an easy target", ConsiderGreen, false),
+        ("lot_weaker", "a lot weaker than you", ConsiderGreen, false),
+        ("weaker", "weaker than you", ConsiderGreen, false),
+        ("slightly_weaker", "slightly weaker than you", ConsiderCyan, false),
+        ("equal", "about equal with you", ConsiderCyan, false),
+        ("slightly_tougher", "slightly tougher than you", ConsiderCyan, false),
+        ("tougher", "tougher than you", ConsiderRed, false),
+        ("lot_tougher", "a lot tougher than you", ConsiderRed, false),
+        ("pretty_nasty", "looks pretty nasty", ConsiderRed, false),
+        ("dont_think", "don't-even-think-about-it", ConsiderRed, true),
+        ("utterly_insane", "utterly insane to attack", ConsiderRed, true)
+    };
+
+    private TabPage TargetsPage()
+    {
+        var page = new TabPage("Targets")
         {
             Padding = Padding.Empty,
             Margin = Padding.Empty,
@@ -1423,6 +1661,231 @@ internal sealed class MainForm : Form
             Padding = new Padding(12, 10, 12, 10)
         };
         var y = 8;
+        var header = new Label
+        {
+            Text = "Consider results, easiest first. Only ticked results are attacked.",
+            AutoSize = true,
+            ForeColor = Color.FromArgb(0xe6, 0xd3, 0x9a),
+            BackColor = Color.FromArgb(0x12, 0x14, 0x0f),
+            Font = new Font("Consolas", 16f, FontStyle.Regular, GraphicsUnit.Pixel),
+            Location = new Point(8, y)
+        };
+        panel.Controls.Add(header);
+        y += 32;
+        foreach (var step in TargetSteps)
+        {
+            var box = new CheckBox
+            {
+                Text = step.Label,
+                AutoSize = true,
+                Checked = TargetDefault(step.Key),
+                ForeColor = step.Colour,
+                BackColor = Color.FromArgb(0x12, 0x14, 0x0f),
+                Font = new Font("Consolas", 15f, step.Bold ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel),
+                Location = new Point(28, y)
+            };
+            var key = step.Key;
+            box.CheckedChanged += (_, _) => SaveTargetBoxes();
+            _targetBoxes[key] = box;
+            panel.Controls.Add(box);
+            y += 28;
+        }
+        var warcryLabel = new Label
+        {
+            Text = "Warcry",
+            AutoSize = true,
+            ForeColor = Color.FromArgb(0xe6, 0xd3, 0x9a),
+            BackColor = Color.FromArgb(0x12, 0x14, 0x0f),
+            Font = new Font("Consolas", 16f, FontStyle.Regular, GraphicsUnit.Pixel),
+            Location = new Point(8, y + 8)
+        };
+        panel.Controls.Add(warcryLabel);
+        _warcryBox = new TextBox
+        {
+            Text = ReadWarcry(),
+            BackColor = Color.FromArgb(0x2a, 0x33, 0x24),
+            ForeColor = Color.FromArgb(0xe6, 0xd3, 0x9a),
+            BorderStyle = BorderStyle.FixedSingle,
+            Font = new Font("Consolas", 15f, FontStyle.Regular, GraphicsUnit.Pixel),
+            Location = new Point(28, y + 36),
+            Width = 420
+        };
+        _warcryBox.Leave += (_, _) => SaveTargetBoxes();
+        _warcryBox.KeyDown += (_, e) =>
+        {
+            if (e.KeyCode != Keys.Enter)
+                return;
+            e.SuppressKeyPress = true;
+            SaveTargetBoxes();
+        };
+        panel.Controls.Add(_warcryBox);
+        page.Controls.Add(panel);
+        LoadTargetBoxes();
+        return page;
+    }
+
+    private static bool TargetDefault(string key) =>
+        key is "easy" or "lot_weaker" or "weaker" or "slightly_weaker";
+
+    private Dictionary<string, bool> ReadTargetTicks()
+    {
+        var flags = new Dictionary<string, bool>();
+        foreach (var step in TargetSteps)
+            flags[step.Key] = TargetDefault(step.Key);
+        if (!File.Exists(TargetsPath))
+            return flags;
+        try
+        {
+            using var doc = JsonDocument.Parse(File.ReadAllText(TargetsPath));
+            foreach (var step in TargetSteps)
+            {
+                if (doc.RootElement.TryGetProperty(step.Key, out var value) && value.ValueKind is JsonValueKind.True or JsonValueKind.False)
+                    flags[step.Key] = value.GetBoolean();
+            }
+        }
+        catch (Exception)
+        {
+        }
+        return flags;
+    }
+
+    private static string ReadWarcry()
+    {
+        try
+        {
+            if (!File.Exists(TargetsPath))
+                return "choo looking at?";
+            using var doc = JsonDocument.Parse(File.ReadAllText(TargetsPath));
+            if (doc.RootElement.TryGetProperty("warcry", out var value) && value.ValueKind == JsonValueKind.String)
+            {
+                var text = (value.GetString() ?? "").Trim();
+                if (text.Length > 0)
+                    return text;
+            }
+        }
+        catch (Exception)
+        {
+        }
+        return "choo looking at?";
+    }
+
+    private void LoadTargetBoxes()
+    {
+        _targetsLoading = true;
+        var flags = ReadTargetTicks();
+        foreach (var step in TargetSteps)
+        {
+            if (_targetBoxes.TryGetValue(step.Key, out var box))
+                box.Checked = flags.TryGetValue(step.Key, out var on) ? on : TargetDefault(step.Key);
+        }
+        if (_warcryBox != null)
+            _warcryBox.Text = ReadWarcry();
+        _targetsLoading = false;
+    }
+
+    private void SaveTargetBoxes()
+    {
+        if (_targetsLoading)
+            return;
+        var warcry = (_warcryBox?.Text ?? ReadWarcry()).Replace(";", " ").Replace("\"", "").Trim();
+        if (warcry.Length == 0)
+            warcry = "choo looking at?";
+        if (_warcryBox != null && _warcryBox.Text != warcry)
+            _warcryBox.Text = warcry;
+        var previous = ReadWarcry();
+        var flags = new Dictionary<string, object>();
+        foreach (var step in TargetSteps)
+            flags[step.Key] = _targetBoxes.TryGetValue(step.Key, out var box) && box.Checked;
+        flags["warcry"] = warcry;
+        var json = JsonSerializer.Serialize(flags, new JsonSerializerOptions { WriteIndented = true });
+        File.WriteAllText(TargetsPath, json + Environment.NewLine, new UTF8Encoding(false));
+        if (warcry != previous && ProcessRunning("play_session.py", _sessionOn) && !RitualRunning() && !ProcessRunning("_mapgo.py", false))
+            StartHidden(Python, "-u C:\\mud\\set_warcry.py", Root);
+        SetStatus("Targets saved. Warcry is " + warcry + ".");
+    }
+
+    private TabPage ResetStepsPage()
+    {
+        var page = new TabPage("Maintenance")
+        {
+            Padding = Padding.Empty,
+            Margin = Padding.Empty,
+            BackColor = Color.FromArgb(0x12, 0x14, 0x0f)
+        };
+        var panel = new Panel
+        {
+            Dock = DockStyle.Fill,
+            AutoScroll = true,
+            BackColor = Color.FromArgb(0x12, 0x14, 0x0f),
+            Padding = new Padding(12, 10, 12, 10)
+        };
+        _resetPanel = panel;
+        _resetBelow.Clear();
+        var trainerHeader = new Label
+        {
+            Text = "Warrior trainer",
+            AutoSize = true,
+            ForeColor = Color.FromArgb(0xe6, 0xd3, 0x9a),
+            BackColor = Color.FromArgb(0x12, 0x14, 0x0f),
+            Font = new Font("Consolas", 16f, FontStyle.Regular, GraphicsUnit.Pixel),
+            Location = new Point(8, 8)
+        };
+        panel.Controls.Add(trainerHeader);
+        var chosenTrainer = ReadResetTrainer();
+        _trainerLoading = true;
+        _trainerList = new ComboBox
+        {
+            DropDownStyle = ComboBoxStyle.DropDownList,
+            FlatStyle = FlatStyle.Flat,
+            BackColor = Color.FromArgb(0x2a, 0x33, 0x24),
+            ForeColor = Color.FromArgb(0xe6, 0xd3, 0x9a),
+            Font = new Font("Consolas", 15f, FontStyle.Regular, GraphicsUnit.Pixel),
+            Location = new Point(28, 36),
+            Width = 420,
+            DrawMode = DrawMode.OwnerDrawFixed,
+            ItemHeight = 24
+        };
+        _trainerList.DrawItem += DrawTrainerItem;
+        var chosenIndex = 0;
+        var trainers = ReadWarriorTrainers();
+        for (var i = 0; i < trainers.Count; i++)
+        {
+            _trainerList.Items.Add(trainers[i]);
+            if (trainers[i].Id == chosenTrainer)
+                chosenIndex = i;
+        }
+        if (_trainerList.Items.Count > 0)
+            _trainerList.SelectedIndex = chosenIndex;
+        _trainerList.SelectedIndexChanged += (_, _) => SaveResetTrainer();
+        panel.Controls.Add(_trainerList);
+        _trainerLoading = false;
+        _resetRoutes = new Label
+        {
+            AutoSize = true,
+            BackColor = Color.FromArgb(0x12, 0x14, 0x0f),
+            ForeColor = Color.FromArgb(0xd7, 0xd2, 0xc4),
+            Font = new Font("Consolas", 15f, FontStyle.Regular, GraphicsUnit.Pixel),
+            Location = new Point(8, 72)
+        };
+        panel.Controls.Add(_resetRoutes);
+        _trainBox = new CheckBox
+        {
+            Text = "Train",
+            AutoSize = true,
+            Checked = ResetDefault("train"),
+            ForeColor = Color.FromArgb(0xd7, 0xd2, 0xc4),
+            BackColor = Color.FromArgb(0x12, 0x14, 0x0f),
+            Font = new Font("Consolas", 15f, FontStyle.Regular, GraphicsUnit.Pixel),
+            Location = new Point(8, 72)
+        };
+        _trainBox.CheckedChanged += (_, _) => SaveResetBoxes();
+        _resetBoxes["train"] = _trainBox;
+        panel.Controls.Add(_trainBox);
+        panel.Resize += (_, _) => RefreshResetRoutes();
+        RefreshResetRoutes();
+        PlaceTrainBox();
+        var y = _resetRoutes.Bottom + 16;
+        var routeBase = y;
         var location = "";
         foreach (var step in ResetSteps)
         {
@@ -1439,6 +1902,7 @@ internal sealed class MainForm : Form
                     Location = new Point(8, y)
                 };
                 panel.Controls.Add(header);
+                _resetBelow.Add((header, y - routeBase));
                 y += 28;
             }
             if (step.Key.Length == 0)
@@ -1453,6 +1917,7 @@ internal sealed class MainForm : Form
                     Location = new Point(28, y)
                 };
                 panel.Controls.Add(note);
+                _resetBelow.Add((note, y - routeBase));
                 y += 28;
                 continue;
             }
@@ -1470,14 +1935,255 @@ internal sealed class MainForm : Form
             box.CheckedChanged += (_, _) => SaveResetBoxes();
             _resetBoxes[key] = box;
             panel.Controls.Add(box);
+            _resetBelow.Add((box, y - routeBase));
             y += 28;
         }
         var bar = MakeBar();
         bar.Controls.Add(MakeButton("Execute", () => ExecuteRitual("Reset", "reset.py")));
+        bar.Controls.Add(MakeButton("Train", () => ExecuteRitual("Train", "train_now.py")));
         page.Controls.Add(panel);
         page.Controls.Add(bar);
         LoadResetBoxes();
         return page;
+    }
+
+    private TabPage ResetPage()
+    {
+        var page = new TabPage("Maintenance")
+        {
+            Padding = Padding.Empty,
+            Margin = Padding.Empty,
+            BackColor = Color.FromArgb(0x12, 0x14, 0x0f)
+        };
+        _resetTabs = MakeInnerTabs();
+        _resetTabs.TabPages.Add(ResetStepsPage());
+        _resetTabs.TabPages.Add(MountPage());
+        _resetTabs.TabPages.Add(RepairPage());
+        _resetTabs.TabPages.Add(VaultPage());
+        _resetTabs.TabPages.Add(BankPage());
+        _resetTabs.SelectedIndexChanged += (_, _) => ShowResetInnerTab();
+        page.Controls.Add(_resetTabs);
+        return page;
+    }
+
+    private static DarkTabControl MakeInnerTabs()
+    {
+        return new DarkTabControl
+        {
+            Dock = DockStyle.Fill,
+            Alignment = TabAlignment.Bottom,
+            DrawMode = TabDrawMode.OwnerDrawFixed,
+            SizeMode = TabSizeMode.Normal,
+            ItemSize = new Size(120, 32),
+            Font = new Font("Consolas", 15f, FontStyle.Regular, GraphicsUnit.Pixel),
+            BackColor = Color.FromArgb(0x12, 0x14, 0x0f)
+        };
+    }
+
+    private void RefreshResetRoutes()
+    {
+        if (_resetRoutes == null)
+            return;
+        var trainer = SelectedResetTrainer();
+        var width = 320;
+        if (_resetPanel != null)
+        {
+            var trainRoom = _trainBox == null ? 0 : _trainBox.PreferredSize.Width + 24;
+            width = Math.Max(200, _resetPanel.ClientSize.Width - 28 - trainRoom);
+        }
+        var text = ResetRouteText(trainer);
+        if (trainer == _resetRouteTrainer && _resetRoutes.Text == text && _resetRoutes.MaximumSize.Width == width)
+        {
+            PlaceTrainBox();
+            return;
+        }
+        _resetRouteTrainer = trainer;
+        _resetRoutes.MaximumSize = new Size(width, 0);
+        _resetRoutes.Text = text;
+        PlaceTrainBox();
+        var start = _resetRoutes.Bottom + 16;
+        foreach (var item in _resetBelow)
+            item.Control.Top = start + item.Offset;
+    }
+
+    private void PlaceTrainBox()
+    {
+        if (_trainBox == null || _resetRoutes == null)
+            return;
+        _trainBox.Location = new Point(_resetRoutes.Right + 16, _resetRoutes.Top);
+    }
+
+    private string SelectedResetTrainer()
+    {
+        if (_trainerList?.SelectedItem is ValueTuple<string, string> choice && choice.Item1.Length > 0)
+            return choice.Item1;
+        return ReadResetTrainer();
+    }
+
+    private static void DrawTrainerItem(object? sender, DrawItemEventArgs e)
+    {
+        e.DrawBackground();
+        if (sender is not ComboBox box || e.Index < 0 || e.Index >= box.Items.Count)
+            return;
+        var text = box.Items[e.Index] is ValueTuple<string, string> choice ? choice.Item2 : box.Items[e.Index]?.ToString() ?? "";
+        var selected = (e.State & DrawItemState.Selected) != 0;
+        using var brush = new SolidBrush(selected ? Color.FromArgb(0x3d, 0x4a, 0x30) : Color.FromArgb(0x2a, 0x33, 0x24));
+        e.Graphics.FillRectangle(brush, e.Bounds);
+        TextRenderer.DrawText(e.Graphics, text, box.Font, e.Bounds, Color.FromArgb(0xe6, 0xd3, 0x9a), TextFormatFlags.Left | TextFormatFlags.VerticalCenter);
+    }
+
+    private static string ReadResetTrainer()
+    {
+        try
+        {
+            if (!File.Exists(@"C:\mud\reset-trainer.json"))
+                return "palace-guard";
+            using var doc = JsonDocument.Parse(File.ReadAllText(@"C:\mud\reset-trainer.json"));
+            if (doc.RootElement.TryGetProperty("trainer", out var trainer))
+                return trainer.GetString() ?? "palace-guard";
+        }
+        catch (Exception)
+        {
+        }
+        return "palace-guard";
+    }
+
+    private void SaveResetTrainer()
+    {
+        if (_trainerLoading)
+            return;
+        var trainer = SelectedResetTrainer();
+        var json = JsonSerializer.Serialize(new Dictionary<string, string> { ["trainer"] = trainer }, new JsonSerializerOptions { WriteIndented = true });
+        File.WriteAllText(@"C:\mud\reset-trainer.json", json + Environment.NewLine, new UTF8Encoding(false));
+        _resetRouteTrainer = "";
+        RefreshResetRoutes();
+        SetStatus("Trainer saved. Routes updated.");
+    }
+
+    private static List<(string Id, string Label)> ReadWarriorTrainers()
+    {
+        var found = new List<(string Id, string Label)>();
+        try
+        {
+            if (!File.Exists(@"C:\mud\reset-trainers.json"))
+                return found;
+            using var doc = JsonDocument.Parse(File.ReadAllText(@"C:\mud\reset-trainers.json"));
+            if (!doc.RootElement.TryGetProperty("trainers", out var trainers) || trainers.ValueKind != JsonValueKind.Array)
+                return found;
+            foreach (var trainer in trainers.EnumerateArray())
+            {
+                var id = trainer.TryGetProperty("id", out var idNode) ? idNode.GetString() ?? "" : "";
+                var label = trainer.TryGetProperty("label", out var labelNode) ? labelNode.GetString() ?? id : id;
+                if (id.Length > 0)
+                    found.Add((id, label));
+            }
+        }
+        catch (Exception)
+        {
+        }
+        if (found.Count == 0)
+            found.Add(("palace-guard", "Palace Guard, Robert Hatchett"));
+        return found;
+    }
+
+    private static string CurrentResetCity()
+    {
+        var stamp = "";
+        try
+        {
+            if (File.Exists(@"C:\mud\map-fix.json"))
+            {
+                using var doc = JsonDocument.Parse(File.ReadAllText(@"C:\mud\map-fix.json"));
+                if (doc.RootElement.TryGetProperty("stamp", out var stampNode))
+                    stamp = stampNode.GetString() ?? "";
+                if (stamp.Length == 0 && doc.RootElement.TryGetProperty("name", out var nameNode))
+                    stamp = nameNode.GetString() ?? "";
+            }
+        }
+        catch (Exception)
+        {
+            stamp = "";
+        }
+        var text = stamp.ToLowerInvariant();
+        if (text.Contains("sto-lat") || text.Contains("sto lat") || text.Contains("academy of artificers") || text.Contains("cabbage warehouse") || text.Contains("sto plains"))
+            return "sto-lat";
+        if (text.Contains("bes pelargic") || text.Contains("bp ") || text.Contains("ninja"))
+            return "bes-pelargic";
+        if (text.Contains("genua"))
+            return "genua";
+        if (text.Contains("ephebe") || text.Contains("citadel"))
+            return "ephebe";
+        if (text.Contains("djelibeybi") || text.Contains("djb"))
+            return "djelibeybi";
+        return "ankh-morpork";
+    }
+
+    private static string ResetRouteText(string trainerId)
+    {
+        try
+        {
+            if (!File.Exists(@"C:\mud\reset-trainers.json"))
+                return "No reset routes recorded.";
+            using var doc = JsonDocument.Parse(File.ReadAllText(@"C:\mud\reset-trainers.json"));
+            if (!doc.RootElement.TryGetProperty("trainers", out var trainers) || trainers.ValueKind != JsonValueKind.Array)
+                return "No reset routes recorded.";
+            JsonElement info = default;
+            var found = false;
+            foreach (var entry in trainers.EnumerateArray())
+            {
+                if (entry.TryGetProperty("id", out var idNode) && idNode.GetString() == trainerId)
+                {
+                    info = entry;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found)
+                return "No reset routes recorded for this trainer.";
+            var lines = new List<string>
+            {
+                info.TryGetProperty("city", out var name) ? name.GetString() ?? trainerId : trainerId,
+                "Trainer: " + (info.TryGetProperty("label", out var trainer) ? trainer.GetString() ?? "Trainer" : "Trainer"),
+                ""
+            };
+            foreach (var service in new[] { ("smithy", "Forge"), ("bank", "Bank"), ("vault", "Vault") })
+            {
+                if (!info.TryGetProperty(service.Item1, out var block))
+                    continue;
+                var place = block.TryGetProperty("name", out var placeNode) ? placeNode.GetString() ?? service.Item2 : service.Item2;
+                var steps = 0;
+                if (block.TryGetProperty("to", out var onward) && onward.ValueKind == JsonValueKind.Array)
+                    steps = onward.GetArrayLength();
+                lines.Add(place + " [" + steps + "]");
+            }
+            return string.Join(Environment.NewLine, lines);
+        }
+        catch (Exception)
+        {
+            return "Reset routes could not be read.";
+        }
+    }
+
+    private void ShowResetInnerTab()
+    {
+        var title = _resetTabs?.SelectedTab?.Text;
+        if (title == "Mount" || title == "Repair")
+        {
+            LoadCareBoxes();
+            ShowCareTab(title);
+        }
+        if (title == "Vault")
+            ShowVaultTab();
+        if (title == "Bank")
+        {
+            LoadCurrencyBoxes();
+            ShowBankTab();
+        }
+        if (title == "Maintenance")
+        {
+            RefreshResetRoutes();
+            SetStatus("Maintenance tab opened.");
+        }
     }
 
     private TabPage BankPage()
@@ -1519,8 +2225,11 @@ internal sealed class MainForm : Form
             panel.Controls.Add(radio);
             y += 28;
         }
+        var bar = MakeBar();
+        bar.Controls.Add(MakeButton("Execute", () => ExecuteRitual("Bank", "bank_now.py")));
         page.Controls.Add(_bankList);
         page.Controls.Add(panel);
+        page.Controls.Add(bar);
         LoadCurrencyBoxes();
         _bankList.Text = BankText();
         return page;
@@ -1539,19 +2248,17 @@ internal sealed class MainForm : Form
         {
             "Bank steps",
             "",
-            "Location: Bing's Bank, from the Trainer.",
-            "Route: northeast, southeast, southeast, northeast",
+            "Execute deposits in the current bank. It does not walk.",
             "",
-            "1. Walk from the Trainer to Bing's Bank.",
-            "2. Set lcur from the selected local currency.",
-            "   Nicknames: lcur",
-            "3. Get money from the backpack, satchel, pouch, and saddlebags.",
-            "4. Deposit local currency.",
-            "   Commands: deposit lcur money",
-            "5. Return to the Trainer.",
-            "   Route: southwest, northwest, northwest, southwest",
+            "1. Deposit every legal-tender coin already in the purse.",
+            "   Commands: deposit all",
+            "   The bank takes only local currency. Coins in containers stay there.",
+            "2. Withdraw the vault-use fee when the Vault step will run.",
+            "   Ankh-Morpork: withdraw 30 pence",
             "",
-            "Reset runs this bank trip when Deposit local currency is ticked."
+            "Reset walks from the Trainer to the bank and back when Bank is ticked.",
+            "Reset does the bank before the vault.",
+            "The Reset tab shows that route for the current city."
         });
     }
 
@@ -1596,13 +2303,13 @@ internal sealed class MainForm : Form
 
     private static readonly (string Location, string Key, string Label)[] ResetSteps =
     {
-        ("Trainer", "coins_dobin", "Get Morporkian coins from dobin"),
-        ("Trainer", "train", "Train"),
-        ("Trainer", "mount", "Mount"),
-        ("Forge", "repair", "Repair"),
-        ("Vault", "vault", "Vault"),
-        ("Bank", "deposit_local", "Deposit local currency"),
-        ("Panels", "stats", "Refresh spectator panels")
+        ("After hunt", "auto_reset", "Maintenance"),
+        ("After hunt", "logoff_after_reset", "Logoff"),
+        ("After hunt", "repeat_hunt", "Repeat"),
+        ("Maintenance", "mount", "Mount"),
+        ("Maintenance", "repair", "Repair"),
+        ("Maintenance", "deposit_local", "Bank"),
+        ("Maintenance", "vault", "Vault")
     };
 
     private static readonly (string Key, string Label)[] CurrencySteps =
@@ -1619,6 +2326,8 @@ internal sealed class MainForm : Form
     {
         if (key.StartsWith("local_", StringComparison.Ordinal))
             return key == "local_morporkian";
+        if (key == "sell_mount" || key == "auto_reset" || key == "logoff_after_reset" || key == "repeat_hunt")
+            return false;
         return true;
     }
 
@@ -1633,13 +2342,43 @@ internal sealed class MainForm : Form
             if (_resetBoxes.TryGetValue(step.Key, out var box))
                 box.Checked = flags.TryGetValue(step.Key, out var on) ? on : ResetDefault(step.Key);
         }
+        if (_resetBoxes.TryGetValue("train", out var trainBox))
+            trainBox.Checked = flags.TryGetValue("train", out var trainOn) ? trainOn : ResetDefault("train");
+        ApplyRepeatRule();
+        ApplyMaintenanceRule();
         _resetLoading = false;
+    }
+
+    private void ApplyRepeatRule()
+    {
+        var resetOn = _resetBoxes.TryGetValue("auto_reset", out var resetBox) && resetBox.Checked;
+        var logoffOn = _resetBoxes.TryGetValue("logoff_after_reset", out var logoffBox) && logoffBox.Checked;
+        if (!_resetBoxes.TryGetValue("repeat_hunt", out var repeatBox))
+            return;
+        var allowed = resetOn && !logoffOn;
+        repeatBox.Enabled = allowed;
+        if (!allowed)
+            repeatBox.Checked = false;
+    }
+
+    private void ApplyMaintenanceRule()
+    {
+        var maintenanceOn = _resetBoxes.TryGetValue("auto_reset", out var maintenanceBox) && maintenanceBox.Checked;
+        foreach (var key in new[] { "mount", "repair", "deposit_local", "vault" })
+        {
+            if (_resetBoxes.TryGetValue(key, out var box))
+                box.Enabled = maintenanceOn;
+        }
     }
 
     private void SaveResetBoxes()
     {
         if (_resetLoading)
             return;
+        _resetLoading = true;
+        ApplyRepeatRule();
+        ApplyMaintenanceRule();
+        _resetLoading = false;
         var flags = new Dictionary<string, bool>();
         foreach (var step in ResetSteps)
         {
@@ -1647,14 +2386,16 @@ internal sealed class MainForm : Form
                 continue;
             flags[step.Key] = _resetBoxes.TryGetValue(step.Key, out var box) && box.Checked;
         }
+        flags["train"] = _resetBoxes.TryGetValue("train", out var trainBox) && trainBox.Checked;
         foreach (var step in CurrencySteps)
             flags[step.Key] = _currencyRadios.TryGetValue(step.Key, out var radio) ? radio.Checked : ResetDefault(step.Key);
         foreach (var step in RepairSteps)
             flags[step.Key] = _careBoxes.TryGetValue(step.Key, out var box) ? box.Checked : ReadResetSteps().GetValueOrDefault(step.Key, ResetDefault(step.Key));
+        flags["sell_mount"] = _sellMountBox?.Checked ?? ReadResetSteps().GetValueOrDefault("sell_mount", false);
         var json = JsonSerializer.Serialize(flags, new JsonSerializerOptions { WriteIndented = true });
         File.WriteAllText(ResetStepsPath, json + Environment.NewLine, new UTF8Encoding(false));
         LoadCareBoxes();
-        SetStatus("Reset steps saved.");
+        SetStatus("Maintenance steps saved.");
     }
 
     private static readonly (string Key, string Label)[] CareSteps =
@@ -1689,9 +2430,12 @@ internal sealed class MainForm : Form
     private TabPage RepairPage()
     {
         var page = RitualPage("Repair", out _repairList);
+        var top = RepairTopPanel();
         var ticks = RepairTickPanel();
         page.Controls.Add(_repairList);
         page.Controls.Add(ticks);
+        page.Controls.Add(top);
+        _repairList.SendToBack();
         LoadCareBoxes();
         _repairList.Text = RepairText();
         return page;
@@ -1700,7 +2444,10 @@ internal sealed class MainForm : Form
     private TabPage VaultPage()
     {
         var page = RitualPage("Vault", out _vaultList);
+        var bar = MakeBar();
+        bar.Controls.Add(MakeButton("Execute", () => ExecuteRitual("Vault", "vault_now.py")));
         page.Controls.Add(_vaultList);
+        page.Controls.Add(bar);
         _vaultList.Text = VaultText();
         return page;
     }
@@ -1712,32 +2459,44 @@ internal sealed class MainForm : Form
         SetStatus("Vault tab opened.");
     }
 
-    private Panel RepairTickPanel()
+    private Panel RepairTopPanel()
     {
-        var ticks = new Panel
+        var top = new Panel
         {
             Dock = DockStyle.Top,
-            Height = 248,
+            Height = 78,
             BackColor = Color.FromArgb(0x12, 0x14, 0x0f),
             Padding = new Padding(12, 8, 12, 8)
         };
         var location = new Label
         {
-            Text = "Location: guild forge, southwest, southwest, northwest from the Trainer",
+            Text = "Repair runs in the current room. Reset walks to the smithy.",
             AutoSize = true,
             ForeColor = Color.FromArgb(0xe6, 0xd3, 0x9a),
             BackColor = Color.FromArgb(0x12, 0x14, 0x0f),
             Font = new Font("Consolas", 15f, FontStyle.Regular, GraphicsUnit.Pixel),
             Location = new Point(16, 8)
         };
-        ticks.Controls.Add(location);
+        top.Controls.Add(location);
         var condition = MakeButton("Condition", () => ExecuteRitual("Condition", "condition_now.py"));
         condition.Location = new Point(16, 34);
-        ticks.Controls.Add(condition);
+        top.Controls.Add(condition);
         var repairAll = MakeButton("Repair all", () => ExecuteRitual("Repair all", "repair_now.py"));
         repairAll.Location = new Point(168, 34);
-        ticks.Controls.Add(repairAll);
-        var y = 72;
+        top.Controls.Add(repairAll);
+        return top;
+    }
+
+    private Panel RepairTickPanel()
+    {
+        var ticks = new Panel
+        {
+            Dock = DockStyle.Bottom,
+            Height = 176,
+            BackColor = Color.FromArgb(0x12, 0x14, 0x0f),
+            Padding = new Padding(12, 8, 12, 8)
+        };
+        var y = 8;
         foreach (var step in RepairSteps)
         {
             var box = new CheckBox
@@ -1892,31 +2651,32 @@ internal sealed class MainForm : Form
         {
             "Repair steps",
             "",
-            "Location: guild forge, southwest, southwest, northwest from the Trainer.",
+            "Repair runs in the current room. The buttons do not walk.",
+            "Weapons and armour need the smithy. Cloth and leather are mended here.",
             "",
             "Condition updates kept-item condition and the damage nicknames.",
             "Repair all runs the ticked repair types.",
             "",
-            "1. Read kept-item condition, including the sheathed sabre and club.",
-            "   Commands: cond all sorting down, cond sabre in scabbard, cond club in belt loop",
+            "1. Read every kept item, including the rain cloak, sheathed sabre, club, and saddlebags.",
+            "   Commands: open sa, cond all sorting down, cond rain cloak in sa, cond club in belt loop, draw sabre if needed, check dobin saddlebags",
             "2. Refresh the damage nicknames for the damaged kept items.",
             "   Nicknames: dmgcloth, dmgleather, dmgsmith",
-            "3. Walk from the Trainer to the guild forge.",
-            "   Route: southwest, southwest, northwest",
-            "4. Repair ticked damaged weapons at the forge.",
+            "3. Repair ticked damaged weapons here.",
             "   Weapons: sabre, club. Draw, fix until top condition, sheathe.",
-            "5. Repair ticked damaged armour at the forge.",
-            "   Armour: crested steel helm, steel breastplate, mail hauberk.",
+            "4. Repair ticked damaged armour here.",
+            "   Armour: crested steel helm, steel breastplate, steel greaves, mail hauberk.",
             "   Remove, fix until top condition, wear.",
-            "6. Mend ticked damaged cloth here with the pouch tools.",
+            "5. Mend ticked damaged cloth here with the pouch tools.",
+            "   Cloth: linen cloak, rain cloak, black silk backpack, large backpack.",
             "   Tools: small silver needle, thread spool",
-            "7. Mend ticked damaged leather here with the pouch tools.",
+            "6. Mend ticked damaged leather here with the pouch tools.",
+            "   Leather includes the worn grflx gear, waterskin, scabbard, belt loop, and saddlebags.",
             "   Tools: heavy-duty needle, sinew spool",
-            "8. Return to the Trainer.",
-            "   Route: southeast, northeast, northeast",
-            "9. Read condition again and refresh the damage nicknames.",
+            "7. Read condition again and refresh the damage nicknames.",
             "",
-            "Only damaged kept items are repaired. Excellent and perfect items are left alone."
+            "Reset walks from the Trainer to the smithy and back. The Reset tab shows that route for the current city.",
+            "",
+            "Every damaged kept item is repaired. Excellent and perfect items are left alone."
         });
     }
 
@@ -1926,24 +2686,21 @@ internal sealed class MainForm : Form
         {
             "Vault steps",
             "",
-            "Location: Barbican vault, from the Trainer.",
-            "Route: northeast, southeast, northeast, northeast, north, northeast, down, north",
+            "Execute runs the vault chores in the current vault. It does not walk.",
             "",
-            "1. Walk from the Trainer to Nella's vault and enter the iron-lined room.",
-            "2. Get gold things from the backpack, satchel, and pouch, then put gold things in the drawer.",
-            "3. Refill the waterskin from a tea bottle in the drawer.",
-            "   Empty tea bottles are dropped. A bottle that still holds tea goes back in the drawer.",
-            "4. Hone the sabre.",
+            "1. Get gold things from the backpack, satchel, and pouch, then put gold things in the vault container.",
+            "2. Refill the waterskin from a tea bottle in the vault container.",
+            "   Empty tea bottles are dropped. A bottle that still holds tea goes back in the vault container.",
+            "3. Hone the sabre.",
             "   Aliases: sharpen",
-            "5. Hold local currency in the backpack, put the remaining purse money in the drawer, then get the local currency back.",
-            "   Commands: put lcur in backpack, put money in drawer, get money from bp",
-            "   Nicknames: lcur",
-            "6. Drop empty bottles.",
-            "7. Look in the drawer.",
-            "8. Return to the Trainer.",
-            "   Route: south, up, southwest, south, southwest, southwest, northwest, southwest",
+            "4. Put purse coins in the vault container.",
+            "   Commands: put coins in the vault container",
+            "   Coins in the backpack, satchel, pouch, and saddlebags stay there.",
+            "5. Drop empty bottles.",
+            "6. Look in the vault container.",
             "",
-            "Reset runs these vault steps when the Vault box is ticked."
+            "Reset walks from the Trainer to the vault and back when the Vault box is ticked.",
+            "The Reset tab shows that route for the current city."
         });
     }
 
@@ -1956,10 +2713,12 @@ internal sealed class MainForm : Form
                 continue;
             flags[step.Key] = ResetDefault(step.Key);
         }
+        flags["train"] = ResetDefault("train");
         foreach (var step in CurrencySteps)
             flags[step.Key] = ResetDefault(step.Key);
         foreach (var step in RepairSteps)
             flags[step.Key] = ResetDefault(step.Key);
+        flags["sell_mount"] = ResetDefault("sell_mount");
         try
         {
             if (!File.Exists(ResetStepsPath))
@@ -1972,6 +2731,8 @@ internal sealed class MainForm : Form
                 if (doc.RootElement.TryGetProperty(step.Key, out var value) && value.ValueKind is JsonValueKind.True or JsonValueKind.False)
                     flags[step.Key] = value.GetBoolean();
             }
+            if (doc.RootElement.TryGetProperty("train", out var trainFlag) && trainFlag.ValueKind is JsonValueKind.True or JsonValueKind.False)
+                flags["train"] = trainFlag.GetBoolean();
             if (!doc.RootElement.TryGetProperty("vault", out _))
             {
                 var oldVault = new[] { "gold", "waterskin", "hone", "vault_except_local", "bottles" };
@@ -1997,6 +2758,10 @@ internal sealed class MainForm : Form
                 if (doc.RootElement.TryGetProperty(step.Key, out var value) && value.ValueKind is JsonValueKind.True or JsonValueKind.False)
                     flags[step.Key] = value.GetBoolean();
             }
+            if (doc.RootElement.TryGetProperty("sell_mount", out var sellMount) && sellMount.ValueKind is JsonValueKind.True or JsonValueKind.False)
+                flags["sell_mount"] = sellMount.GetBoolean();
+            if (doc.RootElement.TryGetProperty("repeat_hunt", out var repeatHunt) && repeatHunt.ValueKind is JsonValueKind.True or JsonValueKind.False)
+                flags["repeat_hunt"] = repeatHunt.GetBoolean();
         }
         catch (Exception)
         {
@@ -2014,18 +2779,23 @@ internal sealed class MainForm : Form
             chosen = "local_morporkian";
         foreach (var step in CurrencySteps)
             flags[step.Key] = step.Key == chosen;
+        if (!flags.GetValueOrDefault("auto_reset") || flags.GetValueOrDefault("logoff_after_reset"))
+            flags["repeat_hunt"] = false;
         return flags;
     }
 
     private void ShowProcTab()
     {
-        var title = _tabs.SelectedTab?.Text;
+        if (_tabs.SelectedTab?.Text != "Loot")
+            return;
+        var title = _lootTabs?.SelectedTab?.Text ?? "Loot";
         if (title == "Loot" && _lootList != null && string.IsNullOrWhiteSpace(_lootList.Text))
             _lootList.Text = LootText(LastOneAlias("loot"));
         if (title == "Sell" && _sellList != null && string.IsNullOrWhiteSpace(_sellList.Text))
             _sellList.Text = SellText(LastOneAlias("sellbp"), LastOneAlias("sta"), LastOneAlias("stats"));
-        if (title == "Loot" || title == "Sell")
-            SetStatus(title + " tab opened.");
+        if (title == "Sell")
+            LoadSellMount();
+        SetStatus(title + " tab opened.");
     }
 
     private async Task RefreshLootAsync()
@@ -2089,16 +2859,30 @@ internal sealed class MainForm : Form
         var path = Path.Combine(Root, "play-console.txt");
         if (!File.Exists(path))
             return "";
-        string text;
-        using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-        using (var reader = new StreamReader(stream, Encoding.UTF8, true))
-            text = reader.ReadToEnd();
-        var plain = Plain(text);
         var marker = ">> 'alias " + name + "'";
+        var plain = Plain(ReadConsoleTailUntil(path, marker));
         var at = plain.LastIndexOf(marker, StringComparison.Ordinal);
         if (at < 0)
             return "";
         return FormatOneAlias(name, plain[at..]);
+    }
+
+    private static string ReadConsoleTailUntil(string path, string marker)
+    {
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+        var length = stream.Length;
+        var window = 256 * 1024;
+        while (true)
+        {
+            var take = (int)Math.Min(length, window);
+            stream.Seek(length - take, SeekOrigin.Begin);
+            var buffer = new byte[take];
+            var read = stream.Read(buffer, 0, take);
+            var text = Encoding.UTF8.GetString(buffer, 0, read);
+            if (text.Contains(marker, StringComparison.Ordinal) || take >= length)
+                return text;
+            window *= 2;
+        }
     }
 
     private static string FormatOneAlias(string name, string plain)
@@ -2134,13 +2918,17 @@ internal sealed class MainForm : Form
             "   Aliases: sh",
             "2. Run the loot alias.",
             "   " + lootAlias,
-            "   Aliases: loot, pib, sta",
-            "3. Drop leftover unkept items except worn things, coins, and trinkets.",
+            "   Aliases: loot, pib",
+            "3. If Mount is ticked, wait for more than 100 guild points, then sta coins&not wearing&not kept.",
+            "   Aliases: sta",
+            "4. Drop leftover unkept items except worn things, coins, and trinkets.",
             "   Aliases: none",
-            "4. Bury dropped items.",
+            "5. Bury dropped items.",
             "   Aliases: none",
             "",
-            "All trinkets go to the satchel. Other packed loot goes to the backpack. Coins are stashed on the horse."
+            "All trinkets go to the satchel. Other packed loot goes to the backpack.",
+            "If Mount is ticked and the backpack is full, wait for more than 100 guild points, then sta coins&not wearing&not kept.",
+            "Do not stash to the horse when Mount is not ticked. Drop anything still held after that."
         });
     }
 
@@ -2161,44 +2949,76 @@ internal sealed class MainForm : Form
             "2. Sell unkept carried loot.",
             "   Aliases: none",
             "3. Sell backpack loot one stack at a time.",
+            "   Sell by the item word only: boots, shirts, socks. Extra adjectives make the shop miss the stack.",
+            "   Commands: sellbp 3 boots; sellbp 5 shirts; sellbp socks",
             "   " + sellbp,
             "   Aliases: sellbp",
-            "4. Add unaccepted items to trashloot max, then drop and bury them.",
-            "   Nicknames: trashloot2, trashloot3, and later trashloot nicks",
+            "   The backpack must be empty after the sale.",
+            "4. Add unaccepted items to the recorded current trashloot number, then drop and bury them.",
+            "   Keep adding to that nickname until it is too long, then start the next number and save it as current.",
+            "   Do not search the other trashloot aliases on each drop.",
+            "   Nicknames: the recorded current trashloot number",
             "   Aliases: none",
-            "5. Put stg in the satchel, then get 1 stg from satchel, sell stg, and put stg in satchel.",
-            "   Repeat until every silver thing except needles is sold.",
+            "5. Get the whole stg stack from the satchel, sell stg, and put any unsold stg back in the satchel.",
+            "   Commands: get stg from sa; sell stg; put stg in sa",
+            "   The whole stack is sold together. A failed sale puts the stack back so it is not fumbled.",
             "   Nicknames: stg",
             "   Aliases: none",
-            "6. Stash coins on the horse.",
+            "6. If Mount is ticked, sell saddlebag loot. Do not sell sacks, the grooming kit, or the towel.",
+            "   Commands: check dobin saddlebags; retrieve loot from dobin; sell loot",
+            "7. If Mount is ticked, stash coins on the horse.",
             "   " + sta,
             "   Aliases: sta",
-            "7. Put any remaining gold things in the satchel.",
-            "   Aliases: none",
             "8. Refresh spectator panels.",
             "   " + stats,
-            "   Aliases: stats"
+            "   Aliases: stats",
+            "9. If Mount is ticked, run the mount procedure."
         });
+    }
+
+    private void LoadSellMount()
+    {
+        if (_sellMountBox == null)
+            return;
+        _resetLoading = true;
+        var flags = ReadResetSteps();
+        _sellMountBox.Checked = flags.GetValueOrDefault("sell_mount", false);
+        _resetLoading = false;
+    }
+
+    private void SaveSellMount()
+    {
+        if (_resetLoading || _sellMountBox == null)
+            return;
+        var flags = ReadResetSteps();
+        flags["sell_mount"] = _sellMountBox.Checked;
+        var json = JsonSerializer.Serialize(flags, new JsonSerializerOptions { WriteIndented = true });
+        File.WriteAllText(ResetStepsPath, json + Environment.NewLine, new UTF8Encoding(false));
+        SetStatus(_sellMountBox.Checked ? "Sell will run Mount afterward." : "Sell Mount is off.");
     }
 
     private async Task ShowNameTabAsync()
     {
-        if (_tabs.SelectedTab?.Text != "Aliases" || _nameList == null)
+        if (_tabs.SelectedTab?.Text != "Aliases")
             return;
         var command = _nameKind;
+        var list = command == "nickname" ? _nickList : _nameList;
+        if (list == null)
+            return;
         var cached = await Task.Run(() => LastListing(command));
-        if (_nameKind != command || _nameList == null)
+        if (_nameKind != command)
             return;
         var noun = command == "nickname" ? "nicknames" : "aliases";
-        ShowNameEntries(_nameList, cached, "Press Refresh to load " + noun + " from the game.");
-        SetStatus(command == "nickname" ? "Nickname filter." : "Alias filter.");
+        ShowNameEntries(list, cached, "Press Refresh to load " + noun + " from the game.");
+        SetStatus(command == "nickname" ? "Nicknames tab." : "Aliases tab.");
     }
 
     private async Task RefreshNamesAsync(string command)
     {
         if (_nameBusy)
             return;
-        if (_nameList == null)
+        var list = command == "nickname" ? _nickList : _nameList;
+        if (list == null)
             return;
         if (!ProcessRunning("play_session.py", _sessionOn))
         {
@@ -2212,15 +3032,15 @@ internal sealed class MainForm : Form
             var start = ConsoleLength();
             QueueLine(command);
             var listing = await Task.Run(() => WaitForListing(command, start));
-            if (_nameKind == command && _nameList != null)
-                ShowNameEntries(_nameList, listing, "The " + command + " list did not arrive.");
+            if (_nameKind == command)
+                ShowNameEntries(list, listing, "The " + command + " list did not arrive.");
             SetStatus(command == "nickname" ? "Nicknames refreshed." : "Aliases refreshed.");
         }
         catch (Exception ex)
         {
             SetStatus("Could not refresh " + command + " list.");
-            if (_nameKind == command && _nameList != null)
-                _nameList.SetMessage(ex.Message);
+            if (_nameKind == command)
+                list.SetMessage(ex.Message);
         }
         finally
         {
@@ -2672,8 +3492,19 @@ internal sealed class DarkTabControl : TabControl
             base.WndProc(ref m);
             var rc = Marshal.PtrToStructure<RECT>(m.LParam);
             rc.Left = 0;
-            rc.Top = 0;
             rc.Right = Width;
+            // Bottom tabs keep the page at the top. Top tabs must leave the
+            // header strip uncovered, or the nested page hides the tab clicks.
+            if (Alignment == TabAlignment.Top)
+            {
+                var strip = ItemSize.Height + 4;
+                if (rc.Top < strip)
+                    rc.Top = strip;
+            }
+            else
+            {
+                rc.Top = 0;
+            }
             Marshal.StructureToPtr(rc, m.LParam, false);
             return;
         }

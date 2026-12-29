@@ -1,10 +1,9 @@
-"""Horse care from the Trainer."""
-import hatchett_train
+"""Horse care wherever dobin is standing."""
 import reset
+import ritual_stall
 
-if not hatchett_train.at_hatchett():
-    print("FAULT not at the Trainer")
-    raise SystemExit(2)
+ritual_stall.begin("mount")
 print("MOUNT start")
 reset.care_mount()
 print("DONE mount")
+ritual_stall.finish("DONE mount")

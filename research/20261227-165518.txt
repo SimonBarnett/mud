@@ -1,0 +1,70 @@
+query: In Discworld MUD, does deposit take coins only from the purse, or also from a backpack, satchel, pouch, or saddlebags? Does deposit lcur money deposit local coins that are still inside containers?
+
+context:
+Bank reset currently gets money from backpack, satchel, pouch, and saddlebags before deposit lcur money. The player wants the bank trip to deposit only purse coins, because high denomination coins kept in containers should stay there. Live bank test: purse held 7 Ankh-Morpork pence and deposit lcur money replied that the amount was too small, minimum 50p.
+
+Skip to main content
+Accessibility help
+AI Mode
+All
+Images
+Videos
+News
+More
+Sign in
+AI Mode conversation: In Discworld MUD, does deposit take coins only from the purse, or also from a backpack, satchel, pouch, or saddlebags? Does deposit lcur money deposit local coins that are still inside containers? Bank reset currently gets money from backpack, satchel, pouch, and saddlebags before deposit lcur money. The player wants the bank trip to deposit only purse coins, because high denomination coins kept in containers should stay there. Live bank test: purse held 7 Ankh-Morpork pence and deposit lcur money replied that the amount was too small, minimum 50p.
+In Discworld MUD, does deposit take coins only from the purse, or also from a backpack, satchel, pouch, or saddlebags? Does deposit lcur money deposit local coins that are still inside containers?
+
+Bank reset currently gets money from backpack, satchel, pouch, and saddlebags before deposit lcur money. The player wants the bank trip to deposit only purse coins, because high denomination coins kept in containers should stay there. Live bank test: purse held 7 Ankh-Morpork pence and deposit lcur money replied that the amount was too small, minimum 50p.
+AI Mode reply for In Discworld MUD, does deposit take coins only from the purse, or also from a backpack, satchel, pouch, or saddlebags? Does deposit lcur money deposit local coins that are still inside containers? Bank reset currently gets money from backpack, satchel, pouch, and saddlebags before deposit lcur money. The player wants the bank trip to deposit only purse coins, because high denomination coins kept in containers should stay there. Live bank test: purse held 7 Ankh-Morpork pence and deposit lcur money replied that the amount was too small, minimum 50p.
+In Discworld MUD, the deposit command only pulls coins from your purse (and loose coins directly in your top-level inventory); 
+[Highlight start]
+it does not reach inside containers like backpacks, satchels, pouches, or saddlebags
+[Highlight end]
+. 
+How deposit and Containers Interact
+Purse vs. Containers. The game treats your purse as your active wallet (money command), whereas coins placed inside standard containers are treated like ordinary inventory items rather than spendable or depositable cash.
+Behaviour of deposit lcur money. Using deposit lcur money (or deposit all) will only deposit local-currency coins currently in your purse (or loose in your main inventory) and will completely ignore local coins stored inside containers.
+Why the Live Test Failed. Your live bank test rejected the transaction solely because the 7 Ankh-Morpork pence in your purse fell below that specific bank's 50p minimum deposit threshold, not because of a container restriction. 
+Adjusting Your Bank Script
+Remove Container Extraction. If your bank reset/alias currently runs get money from backpack (or similar commands for your satchel, pouch, and saddlebags) before depositing, remove those get commands from your script.
+Keep High Denominations Safe. Leaving your high-denomination coins inside those containers ensures deposit lcur money will never touch them, depositing only the loose local change sitting in your purse.
+Verify Command Syntax. You can double-check the exact syntax supported by your specific bank branch or reading the bank's room help file (help here or help bank). 
+If you'd like, share the exact alias or trigger code your bank reset uses, and I can help rewrite it so it
++2
+WordPress.com
+Banks - The Adventurers' Guide to the Discworld MUD
+The command to open an account in either establishment is simply open account. no. Once opened, simply deposit [money] or withdraw...
+Discworld Mud
+Discworld MUD - /doc/newbie/making_money
+Looting the money and equipment from slain NPCs, and then selling it to a general store, is arguably the most common form of incom...
+discworld.atuin.net
+doc/helpdir/money
+This command shows you how much money you are carrying. shows all types of money. If you ONLY want these types, use "money default...
+Show all
+In Discworld MUD, does deposit take coins only from the purse, or also from a backpack, satchel, pouch, or saddlebags? Does deposit lcur money deposit local coins that are still inside containers?
+
+Bank reset currently gets money from backpack, satchel, pouch, and saddlebags before deposit lcur money. The player wants the bank trip to deposit only purse coins, because high denomination coins kept in containers should stay there. Live bank test: purse held 7 Ankh-Morpork pence and deposit lcur money replied that the amount was too small, minimum 50p.
+AI Mode reply for In Discworld MUD, does deposit take coins only from the purse, or also from a backpack, satchel, pouch, or saddlebags? Does deposit lcur money deposit local coins that are still inside containers? Bank reset currently gets money from backpack, satchel, pouch, and saddlebags before deposit lcur money. The player wants the bank trip to deposit only purse coins, because high denomination coins kept in containers should stay there. Live bank test: purse held 7 Ankh-Morpork pence and deposit lcur money replied that the amount was too small, minimum 50p.
+In Discworld MUD, 
+[Highlight start]
+the deposit command only pulls coins from your purse (your active cash inventory); it does not reach inside containers like a backpack, satchel, pouch, or saddlebags.
+[Highlight end]
+How deposit and Containers Interact
+Purse vs. Containers. The game treats your virtual purse (money command) as your active wallet, whereas coins placed inside containers are treated as ordinary stored objects rather than spendable or depositable cash.
+Behaviour of deposit lcur money. Running deposit lcur money only deposits local-currency coins currently in your purse and ignores any local coins still inside containers.
+Why the Live Test Failed. Your live test only failed because the 7 Ankh-Morpork pence in your purse fell below the bank's 50p minimum deposit limit, confirming that the command was not pulling any coins out of your containers. 
+Adjusting Your Bank Reset Script
+Remove Container Extraction. Remove the commands in your bank reset that get money from your backpack, satchel, pouch, and saddlebags before running deposit lcur money.
+Keep High Denominations Safe. Leaving your high-denomination coins inside those containers ensures deposit lcur money will leave them untouched and only deposit the local coins in your purse.
+Keep a Backup Note. Per the Discworld MUD money documentation, storing coins inside containers or vaults has historically carried a small risk of bug-related loss compared to keeping funds in a bank account. 
+If you'd like, share the exact alias or trigger code your bank reset uses, and I can help rewrite it so it only deposits purse coins cleanly.
+AI responses may include mistakes. Learn more
+discworld.atuin.net
+doc/helpdir/money
+This command shows you how much money you are carrying. money is put in containers, Your purse contains one Ankh-Morpork dollar, o...
+discworld.atuin.net
+Discworld MUD
+This command shows you the contents of a container, including clothing with pockets. You can only check containers in your invento...
+Skip to previous prompt
+AI Mode response is ready

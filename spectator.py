@@ -71,7 +71,18 @@ _skill_repair = {"stats": None}
 PAGE_TAIL = {"crafts": "husbandry", "magic": "dancing"}
 _view_key = None
 _view_body = None
-_log_cache = {"size": -1, "text": ""}
+_view_seq = 0
+_RENDER_LOCK = threading.Lock()
+_log_cache = {
+    "size": -1,
+    "text": "",
+    "parts": [],
+    "joined": -1,
+    "tail": "",
+    "fresh": "",
+}
+_LOG_COND = threading.Condition()
+_log_gen = 0
 _cmd_cursor = {"size": None, "lines": [], "console_from": None}
 CMD_VIEW_LOCK = threading.Lock()
 _LOG_LOCK = threading.Lock()
@@ -117,11 +128,11 @@ PAGE = """<!DOCTYPE html>
   #log::-webkit-scrollbar-thumb { background: #3a4230; }
   h1, #status, #plan, #fight { display: none; }
   p { margin: 0; color: #8d927f; }
-  .side { position: absolute; top: 6px; right: 22px; z-index: 9; display: flex; flex-direction: row; align-items: flex-start; gap: 6px; }
-  #mapbox { position: absolute; top: 6px; right: 50.5px; width: 128px; height: 32px; z-index: 8; }
+  .side { position: absolute; top: 6px; right: 12px; z-index: 9; display: flex; flex-direction: row; align-items: flex-start; gap: 6px; }
+  #mapbox { position: absolute; top: 6px; right: 40.5px; width: 128px; height: 32px; z-index: 8; }
   #map { position: absolute; top: 0; left: 0; z-index: 8; width: 128px; height: auto; box-sizing: border-box; background: #12140f; border: 1px solid #5a4030; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden; }
-  #daynight { position: absolute; top: 6px; right: 181px; left: auto; z-index: 9; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: #2a3324; color: #e6d39a; border: 1px solid #5a6848; box-sizing: border-box; }
-  #compass { position: absolute; top: 34px; right: 181px; left: auto; z-index: 9; width: 43px; height: 42px; box-sizing: border-box; background: #12140f; border: 1px solid #5a4030; }
+  #daynight { position: absolute; top: 78px; right: 181px; left: auto; z-index: 9; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: #2a3324; color: #e6d39a; border: 1px solid #5a6848; box-sizing: border-box; }
+  #compass { position: absolute; top: 6px; right: 171px; left: auto; z-index: 9; width: 43px; height: 42px; box-sizing: border-box; background: #12140f; border: 1px solid #5a4030; }
   #compass::before { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border: 1px solid #5a6848; border-radius: 50%; box-sizing: border-box; pointer-events: none; }
   #compass::after { content: ''; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; background: #e6d39a; border-radius: 50%; pointer-events: none; }
   #bars { position: absolute; top: 129px; left: 0; width: 128px; z-index: 8; display: flex; flex-direction: column; gap: 3px; }
@@ -158,6 +169,9 @@ PAGE = """<!DOCTYPE html>
   #fullmaphunts.show { display: flex; }
   #fullmaphunts button { background: #2a3324; color: #e6d39a; border: 1px solid #5a6848; font: 13px Consolas, monospace; padding: 4px 8px; cursor: pointer; }
   #fullmaphunts button.on { border-color: #9be08a; color: #ffffff; }
+  #fullmapitemsrow { display: none; padding: 8px 12px; background: #161910; border-bottom: 1px solid #3a4230; }
+  #fullmapitemsrow.show { display: flex; }
+  #fullmapitems { width: 420px; max-width: 100%; background: #12140f; color: #e6d39a; border: 1px solid #5a6848; font: 15px Consolas, monospace; padding: 6px 8px; }
   #map pre { display: none; }
   #street { margin-top: 0; width: 100%; box-sizing: border-box; padding: 2px 3px; background: #fffdd0; color: #800000; font: 9px/10px Consolas, monospace; text-align: center; white-space: normal; overflow: hidden; max-height: 24px; }
   #exits { position: absolute; inset: 0; pointer-events: none; z-index: 9; }
@@ -176,6 +190,8 @@ PAGE = """<!DOCTYPE html>
   #rosewords { position: absolute; z-index: 9; color: #e6d39a; font: 9px/11px Consolas, monospace; text-align: left; pointer-events: none; white-space: pre; }
   .hovers { display: flex; flex-direction: column; gap: 6px; }
   .hover { position: relative; width: 24px; height: 24px; padding: 0; background: #2a3324; color: #e6d39a; border: 1px solid #5a6848; font-size: 11.25px; display: flex; align-items: center; justify-content: center; }
+  @keyframes refreshspin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  #btn-refresh.busy i { animation: refreshspin 0.8s linear infinite; }
   .tip { display: none; position: absolute; right: calc(100% + 4px); top: 0; width: min(720px, calc(100vw - 72px)); max-width: min(720px, calc(100vw - 72px)); min-width: 0; max-height: 320px; overflow-x: auto; overflow-y: auto; z-index: 12; padding: 4px 8px 8px; text-align: left; background: #1c2118; color: #d7d2c4; border: 1px solid #3a4230; font: 13px/1.4 Consolas, monospace; box-sizing: border-box; }
   .tipbar { position: sticky; top: 0; display: flex; justify-content: flex-end; gap: 4px; padding: 0 10px 4px 0; background: #1c2118; }
   .tipbar.hovertop { justify-content: space-between; align-items: center; gap: 8px; }
@@ -240,6 +256,7 @@ PAGE = """<!DOCTYPE html>
   <div id="mapbox"><div id="map" aria-label="Room map"><div id="street"></div><div id="citywrap"><img id="citymap" alt="City map"><canvas id="citymark"></canvas></div><pre hidden></pre></div><div id="bars"><div class="bar" id="hpbar" aria-label="Health"><i></i><span>HP —</span></div><div class="bar" id="gpbar" aria-label="Guild points"><i></i><span>GP —</span></div><div class="bar" id="xpbar" aria-label="Experience"><i></i><span>XP —</span></div><div class="bar" id="burdenbar" aria-label="Burden"><i></i><span>Burden —</span></div><div id="steprow"><div class="bar" id="stepbar" aria-label="Hunt steps"><i></i><span>Steps —</span></div><button type="button" id="stepcancel" aria-label="Cancel route" title="Cancel route">X</button></div></div></div>
   <aside class="side">
     <div class="hovers">
+      <button type="button" class="hover" id="btn-refresh" aria-label="Refresh stats" title="Refresh stats"><i class="fa-solid fa-rotate" aria-hidden="true"></i></button>
       <button type="button" class="hover" id="btn-inv" aria-label="inv"><i class="fa-solid fa-shirt" aria-hidden="true"></i><span class="tip" id="tip-inv"><span class="tipbar"><span class="copytip" role="button" tabindex="-1" aria-label="Copy inventory" title="Copy"><i class="fa-solid fa-copy" aria-hidden="true"></i></span><span class="closetip" role="button" tabindex="-1" aria-label="Close inventory" title="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></span></span><span class="tiptext">No inventory seen yet.</span></span></button>
       <button type="button" class="hover" id="btn-pack" aria-label="Containers"><i class="fa-solid fa-suitcase" aria-hidden="true"></i><span class="tip" id="tip-pack"><span class="tipbar hovertop"><span class="hoverlinks" id="pack-links"><a href="#" class="hoverlink" data-container="purse">Purse</a><a href="#" class="hoverlink" data-container="carried">Carried</a><a href="#" class="hoverlink" data-container="backpack">Backpack</a><a href="#" class="hoverlink" data-container="pouch">Pouch</a><a href="#" class="hoverlink" data-container="satchel">Satchel</a><a href="#" class="hoverlink" data-container="waterskin">Waterskin</a><a href="#" class="hoverlink" data-container="scabbards">Scabbards</a><a href="#" class="hoverlink" data-container="saddlebags">Saddlebags</a></span><span class="copytip copyall" role="button" tabindex="-1" aria-label="Copy all containers" title="Copy all"><i class="fa-solid fa-copy" aria-hidden="true"></i></span><span class="closetip" role="button" tabindex="-1" aria-label="Close containers" title="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></span></span><span class="containerbox" data-container="purse"><span class="tipbar treebar"><span class="treelabel">Purse</span><span class="copytip" role="button" tabindex="-1" aria-label="Copy purse" title="Copy purse"><i class="fa-solid fa-copy" aria-hidden="true"></i></span></span><span class="tiptext">No purse seen yet.</span></span><span class="containerbox" data-container="carried"><span class="tipbar treebar"><span class="treelabel">Carried</span><span class="copytip" role="button" tabindex="-1" aria-label="Copy carried" title="Copy carried"><i class="fa-solid fa-copy" aria-hidden="true"></i></span></span><span class="tiptext">Nothing carried.</span></span><span class="containerbox" data-container="backpack"><span class="tipbar treebar"><span class="treelabel">Backpack</span><span class="copytip" role="button" tabindex="-1" aria-label="Copy backpack" title="Copy backpack"><i class="fa-solid fa-copy" aria-hidden="true"></i></span></span><span class="tiptext">No backpack seen yet.</span></span><span class="containerbox" data-container="pouch"><span class="tipbar treebar"><span class="treelabel">Pouch</span><span class="copytip" role="button" tabindex="-1" aria-label="Copy pouch" title="Copy pouch"><i class="fa-solid fa-copy" aria-hidden="true"></i></span></span><span class="tiptext">No pouch seen yet.</span></span><span class="containerbox" data-container="satchel"><span class="tipbar treebar"><span class="treelabel">Satchel</span><span class="copytip" role="button" tabindex="-1" aria-label="Copy satchel" title="Copy satchel"><i class="fa-solid fa-copy" aria-hidden="true"></i></span></span><span class="tiptext">No satchel seen yet.</span></span><span class="containerbox" data-container="waterskin"><span class="tipbar treebar"><span class="treelabel">Waterskin</span><span class="copytip" role="button" tabindex="-1" aria-label="Copy waterskin" title="Copy waterskin"><i class="fa-solid fa-copy" aria-hidden="true"></i></span></span><span class="tiptext">No waterskin seen yet.</span></span><span class="containerbox" data-container="scabbards"><span class="tipbar treebar"><span class="treelabel">Scabbards</span><span class="copytip" role="button" tabindex="-1" aria-label="Copy scabbards" title="Copy scabbards"><i class="fa-solid fa-copy" aria-hidden="true"></i></span></span><span class="tiptext">No scabbards seen yet.</span></span><span class="containerbox" data-container="saddlebags"><span class="tipbar treebar"><span class="treelabel">Saddlebags</span><span class="copytip" role="button" tabindex="-1" aria-label="Copy saddlebags" title="Copy saddlebags"><i class="fa-solid fa-copy" aria-hidden="true"></i></span></span><span class="tiptext">No saddlebags seen yet.</span></span></span></button>
       <button type="button" class="hover" id="btn-skills" aria-label="skills"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span class="tip" id="tip-skills"><span class="tipbar hovertop"><span class="hoverlinks" id="skill-links"><a href="#" class="hoverlink" data-tree="adventuring">Adventuring</a><a href="#" class="hoverlink" data-tree="covert">Covert</a><a href="#" class="hoverlink" data-tree="crafts">Crafts</a><a href="#" class="hoverlink" data-tree="faith">Faith</a><a href="#" class="hoverlink" data-tree="fighting">Fighting</a><a href="#" class="hoverlink" data-tree="magic">Magic</a><a href="#" class="hoverlink" data-tree="people">People</a><a href="#" class="hoverlink" data-tree="languages">Languages</a></span><span class="copytip copyall" role="button" tabindex="-1" aria-label="Copy all skills" title="Copy all"><i class="fa-solid fa-copy" aria-hidden="true"></i></span><span class="closetip" role="button" tabindex="-1" aria-label="Close skills" title="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></span></span><span class="skilltree" data-tree="adventuring"><span class="tipbar treebar"><span class="treelabel">Adventuring</span><span class="copytip" role="button" tabindex="-1" aria-label="Copy adventuring" title="Copy adventuring"><i class="fa-solid fa-copy" aria-hidden="true"></i></span></span><span class="tiptext">No adventuring tree seen yet.</span></span><span class="skilltree" data-tree="covert"><span class="tipbar treebar"><span class="treelabel">Covert</span><span class="copytip" role="button" tabindex="-1" aria-label="Copy covert" title="Copy covert"><i class="fa-solid fa-copy" aria-hidden="true"></i></span></span><span class="tiptext">No covert tree seen yet.</span></span><span class="skilltree" data-tree="crafts"><span class="tipbar treebar"><span class="treelabel">Crafts</span><span class="copytip" role="button" tabindex="-1" aria-label="Copy crafts" title="Copy crafts"><i class="fa-solid fa-copy" aria-hidden="true"></i></span></span><span class="tiptext">No crafts tree seen yet.</span></span><span class="skilltree" data-tree="faith"><span class="tipbar treebar"><span class="treelabel">Faith</span><span class="copytip" role="button" tabindex="-1" aria-label="Copy faith" title="Copy faith"><i class="fa-solid fa-copy" aria-hidden="true"></i></span></span><span class="tiptext">No faith tree seen yet.</span></span><span class="skilltree" data-tree="fighting"><span class="tipbar treebar"><span class="treelabel">Fighting</span><span class="copytip" role="button" tabindex="-1" aria-label="Copy fighting" title="Copy fighting"><i class="fa-solid fa-copy" aria-hidden="true"></i></span></span><span class="tiptext">No fighting tree seen yet.</span></span><span class="skilltree" data-tree="magic"><span class="tipbar treebar"><span class="treelabel">Magic</span><span class="copytip" role="button" tabindex="-1" aria-label="Copy magic" title="Copy magic"><i class="fa-solid fa-copy" aria-hidden="true"></i></span></span><span class="tiptext">No magic tree seen yet.</span></span><span class="skilltree" data-tree="people"><span class="tipbar treebar"><span class="treelabel">People</span><span class="copytip" role="button" tabindex="-1" aria-label="Copy people" title="Copy people"><i class="fa-solid fa-copy" aria-hidden="true"></i></span></span><span class="tiptext">No people tree seen yet.</span></span><span class="skilltree" data-tree="languages"><span class="tipbar treebar"><span class="treelabel">Languages</span><span class="copytip" role="button" tabindex="-1" aria-label="Copy languages" title="Copy languages"><i class="fa-solid fa-copy" aria-hidden="true"></i></span></span><span class="tiptext">No languages seen yet.</span></span></span></button>
@@ -253,8 +270,12 @@ PAGE = """<!DOCTYPE html>
     <button type="button" data-mode="hunt">Hunt</button>
     <button type="button" data-mode="route">Route Hunt</button>
     <button type="button" data-mode="survey">Survey</button>
+    <button type="button" data-mode="itemhunt">Item hunt</button>
     <button type="button" id="fullmapswap" hidden>City map</button>
     <span id="fullmapstatus"></span>
+  </div>
+  <div id="fullmapitemsrow">
+    <input id="fullmapitems" type="text" placeholder="Items, comma separated" aria-label="Item hunt items" autocomplete="off">
   </div>
   <div id="fullmaphunts"></div>
   <div id="fullmapview"><div id="fullmapstage"><img id="fullmapimg" alt="Full map" draggable="false"><canvas id="fullmapdraw"></canvas></div></div>
@@ -314,28 +335,23 @@ const EXIT_LABEL = {north: '\u2191', northeast: '\u2197', east: '\u2192', southe
 const ROSE_DIRS = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest', 'up', 'down'];
 function placeCompass() {
   const rose = document.getElementById('compass');
-  const sky = document.getElementById('daynight');
   const map = document.getElementById('map');
   const inv = document.getElementById('btn-inv');
-  if (!rose || !sky || !map || !inv) return;
+  if (!rose || !map || !inv) return;
   const mapRect = map.getBoundingClientRect();
   const invRect = inv.getBoundingClientRect();
-  const skyRect = sky.getBoundingClientRect();
   const gap = invRect.left - mapRect.right;
-  rose.style.top = (skyRect.bottom + gap) + 'px';
-  rose.style.left = (skyRect.right - rose.getBoundingClientRect().width) + 'px';
+  rose.style.top = mapRect.top + 'px';
+  rose.style.left = (mapRect.left - gap - rose.getBoundingClientRect().width) + 'px';
   rose.style.right = 'auto';
 }
 function placeDayNight() {
   const sky = document.getElementById('daynight');
-  const map = document.getElementById('map');
-  const inv = document.getElementById('btn-inv');
-  if (!sky || !map || !inv) return;
-  const mapRect = map.getBoundingClientRect();
-  const invRect = inv.getBoundingClientRect();
-  const gap = invRect.left - mapRect.right;
-  sky.style.top = invRect.top + 'px';
-  sky.style.left = (mapRect.left - gap - sky.getBoundingClientRect().width) + 'px';
+  const rose = document.getElementById('compass');
+  if (!sky || !rose) return;
+  const roseRect = rose.getBoundingClientRect();
+  sky.style.top = (roseRect.bottom + 4) + 'px';
+  sky.style.left = (roseRect.right - sky.getBoundingClientRect().width) + 'px';
   sky.style.right = 'auto';
 }
 function placeMapBars() {
@@ -346,17 +362,19 @@ function placeMapBars() {
   bars.style.top = (map.offsetHeight + 3) + 'px';
   const bottom = box.offsetTop + bars.offsetTop + bars.offsetHeight;
   log.style.paddingTop = (bottom + 10) + 'px';
-  placeDayNight();
   placeCompass();
+  placeDayNight();
   placeRoseWords();
   scrollTextEnd();
 }
 function placeRoseWords() {
   const words = document.getElementById('rosewords');
   const rose = document.getElementById('compass');
+  const sky = document.getElementById('daynight');
   if (!words || !rose) return;
   const roseRect = rose.getBoundingClientRect();
-  words.style.top = (roseRect.bottom + 2) + 'px';
+  const below = sky ? sky.getBoundingClientRect().bottom : roseRect.bottom;
+  words.style.top = (below + 2) + 'px';
   words.style.left = roseRect.left + 'px';
 }
 function showDayNight(day) {
@@ -701,9 +719,9 @@ function dropTargetNode(node) {
 function lookCommands(store) {
   const name = storeNoun(store);
   if (name === 'purse' || name === 'carried') return ['inv'];
-  if (name === 'backpack') return ['open backpack', 'look in backpack'];
+  if (name === 'backpack' || name === 'large backpack') return ['open bp', 'look bp'];
   if (name === 'pouch') return ['open pouch', 'look in pouch'];
-  if (name === 'satchel') return ['open satchel', 'look in satchel'];
+  if (name === 'satchel' || name === 'black silk backpack') return ['open sa', 'look sa'];
   if (name === 'waterskin') return ['open waterskin', 'look waterskin'];
   if (name === 'scabbard' || name === 'belt loop') return ['look scabbards'];
   if (name === 'saddlebags') return ['check dobin saddlebags'];
@@ -1280,6 +1298,7 @@ function appendPendingCommands() {
     if (prev && prev.nodeType === 3 && prev.textContent === '\\n') prev.remove();
   });
   pendingCmds.forEach((item) => {
+    if (item.command === 'stats') return;
     const span = document.createElement('span');
     span.className = 'cmd pending-cmd';
     span.textContent = commandLine(item.command);
@@ -1288,7 +1307,7 @@ function appendPendingCommands() {
   });
 }
 function showSentCommand(command, snap) {
-  if (!command) return;
+  if (!command || command === 'stats') return;
   const base = snap || '';
   const already = pendingCmds.filter((item) => item.command === command).length;
   pendingCmds.push({command: command, before: echoCount(base, command) + already, snap: base, local: !snap || snap === queuedSnap});
@@ -1310,7 +1329,7 @@ function showQueuedCommands(commands) {
     return false;
   });
   list.forEach((command) => {
-    if (!command || command === '[[BLANK]]') return;
+    if (!command || command === '[[BLANK]]' || command === 'stats') return;
     const already = pendingCmds.some((item) => item.command === command && !echoArrived(command, item.before, item.snap));
     if (already) return;
     showSentCommand(command, serverLogText);
@@ -1403,6 +1422,8 @@ cmdbar.addEventListener('submit', async (event) => {
   setSendEnabled(false);
   scrollTextEnd(true);
   const sentSnap = serverLogText;
+  if (typed) noteQueued(text, sentSnap);
+  cmd.value = '';
   try {
     const res = await fetch('/cmd', {
       method: 'POST',
@@ -1412,8 +1433,6 @@ cmdbar.addEventListener('submit', async (event) => {
     const msg = await res.json();
     if (msg.ok) {
       rememberCommand(typed);
-      cmd.value = '';
-      if (typed) noteQueued(text, sentSnap);
       setSendEnabled(true);
     } else {
       cmdstatus.textContent = msg.message || 'Queued.';
@@ -1475,6 +1494,37 @@ document.addEventListener('keydown', async (event) => {
   cmdKeyBusy = false;
 }, true);
 loadPlan();
+const refreshbtn = document.getElementById('btn-refresh');
+let refreshBusy = false;
+let refreshSawPending = false;
+let refreshTimer = 0;
+function setRefreshBusy(on) {
+  refreshBusy = !!on;
+  if (!refreshBusy) refreshSawPending = false;
+  if (refreshTimer) {
+    clearTimeout(refreshTimer);
+    refreshTimer = 0;
+  }
+  if (refreshBusy) {
+    refreshTimer = setTimeout(() => { setRefreshBusy(false); }, 180000);
+  }
+  if (!refreshbtn) return;
+  refreshbtn.classList.toggle('busy', refreshBusy);
+  refreshbtn.disabled = refreshBusy;
+}
+if (refreshbtn) refreshbtn.addEventListener('click', async () => {
+  if (refreshBusy) return;
+  setRefreshBusy(true);
+  try {
+    await fetch('/cmd', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({cmd: 'stats'})
+    });
+  } catch (err) {
+    setRefreshBusy(false);
+  }
+});
 const HOVER_CMD = {inv: ['inv'], skills: ['skills ad', 'skills co', 'skills cr', 'skills fa', 'skills fi', 'skills ma', 'skills pe', 'languages'], pack: ['l containers'], score: ['score']};
 const SKILL_TREES = ['adventuring', 'covert', 'crafts', 'faith', 'fighting', 'magic', 'people', 'languages'];
 const HOVER_BTN = {inv: 'btn-inv', skills: 'btn-skills', pack: 'btn-pack', score: 'btn-score'};
@@ -1897,6 +1947,27 @@ function renderTells(records) {
   scrollTellsNewest();
   requestAnimationFrame(scrollTellsNewest);
 }
+function appendTells(records) {
+  if (!telllog) return;
+  const rows = Array.isArray(records) ? records.slice() : [];
+  if (!rows.length) return;
+  rows.sort((a, b) => {
+    const offset = (Number(a && a.offset) || 0) - (Number(b && b.offset) || 0);
+    if (offset) return offset;
+    return (Number(a && a.seq) || 0) - (Number(b && b.seq) || 0);
+  });
+  rows.forEach((row) => {
+    const html = row && row.html ? row.html : '';
+    const name = row && row.name ? String(row.name) : '';
+    const node = document.createElement('div');
+    node.className = 'tellrow';
+    node.dataset.name = name;
+    node.innerHTML = html;
+    telllog.appendChild(node);
+    wrapTellName(node);
+  });
+  scrollTellsNewest();
+}
 if (telllog) telllog.addEventListener('click', (event) => {
   const hit = event.target.closest ? event.target.closest('.tellname') : null;
   if (!hit || !telllog.contains(hit)) return;
@@ -1911,7 +1982,8 @@ async function loadTells(openOnNew) {
   }
   tellLoading = true;
   try {
-    const res = await fetch('/tells', {cache: 'no-store'});
+    const since = tellReady ? tellSeq : 0;
+    const res = await fetch('/tells?since=' + since, {cache: 'no-store'});
     const data = await res.json();
     const seq = Number(data && data.seq) || 0;
     const alertSeq = Number(data && data.alertSeq) || 0;
@@ -1921,7 +1993,8 @@ async function loadTells(openOnNew) {
       setTellOpen(true);
       if (wasClosed) tellDing();
     }
-    renderTells(data && data.records);
+    if (tellReady && since > 0) appendTells(data && data.records);
+    else renderTells(data && data.records);
     tellSeq = seq;
     tellAlertSeq = alertSeq;
     if (!tellReady) tellReady = true;
@@ -1989,11 +2062,27 @@ source.onopen = () => {
 source.onerror = () => { status.textContent = 'Reconnecting…'; };
 let mapQueue = [];
 let mapTimer = 0;
+let lastMapPathKey = '';
+function noteMinimap(ok) {
+  fetch('/minimap/missing', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({missing: !ok})
+  }).catch(() => {});
+  if (ok) return;
+  const citymap = document.getElementById('citymap');
+  if (!citymap || !citymap.dataset.stamp || citymap.dataset.retry === citymap.dataset.stamp) return;
+  citymap.dataset.retry = citymap.dataset.stamp;
+  setTimeout(() => {
+    citymap.src = '/minimap.png?v=' + encodeURIComponent(citymap.dataset.stamp) + '&r=' + Date.now();
+  }, 800);
+}
 function showMapStep(step) {
   const citymap = document.getElementById('citymap');
   if (citymap && step.stamp && citymap.dataset.stamp !== step.stamp) {
     citymap.dataset.stamp = step.stamp;
-    citymap.onload = () => { placeMapBars(); };
+    citymap.onload = () => { noteMinimap(true); placeMapBars(); };
+    citymap.onerror = () => { noteMinimap(false); };
     citymap.src = '/minimap.png?v=' + encodeURIComponent(step.stamp);
   }
   if (step.mark) miniMark = step.mark;
@@ -2026,6 +2115,8 @@ function queueMapPath(path) {
 }
 source.onmessage = (event) => {
   const msg = JSON.parse(event.data);
+  if (refreshBusy && msg.statsPending === true) refreshSawPending = true;
+  if (refreshBusy && refreshSawPending && msg.statsPending === false) setRefreshBusy(false);
   setBar('hpbar', msg.hp_pct, msg.hp == null ? 'HP' : ('HP ' + msg.hp + '/' + msg.hp_max));
   setBar('gpbar', msg.gp_pct, msg.gp == null ? 'GP' : ('GP ' + msg.gp + '/' + msg.gp_max));
   setXpBar(msg.xp);
@@ -2033,13 +2124,16 @@ source.onmessage = (event) => {
   if (typeof msg.log === 'string') showServerLog(msg.log);
   if (msg.pending) showQueuedCommands(msg.pending);
   noteTellSeq(msg.tellSeq, msg.tellAlertSeq);
-  if (msg.map_path && msg.map_path.length) {
+  const mapPathKey = (msg.map_path || []).map((step) => (step.stamp || '') + '#' + (step.room_id || step.street || '')).join('|');
+  if (msg.map_path && msg.map_path.length && mapPathKey !== lastMapPathKey) {
+    lastMapPathKey = mapPathKey;
     queueMapPath(msg.map_path);
   } else {
     const citymap = document.getElementById('citymap');
     if (citymap && msg.map_stamp && citymap.dataset.stamp !== msg.map_stamp) {
       citymap.dataset.stamp = msg.map_stamp;
-      citymap.onload = () => { placeMapBars(); };
+      citymap.onload = () => { noteMinimap(true); placeMapBars(); };
+      citymap.onerror = () => { noteMinimap(false); };
       citymap.src = '/minimap.png?v=' + encodeURIComponent(msg.map_stamp);
       mapStepHere = null;
       refreshOpenFullMap(msg.map_stamp);
@@ -2063,7 +2157,14 @@ source.onmessage = (event) => {
     }
   }
   placeMapBars();
+  const huntEnded = !msg.huntstep && !!lastHuntStep;
+  lastHuntStep = msg.huntstep || '';
   setStepBar(msg.huntstep);
+  if (huntEnded) {
+    mapBusy = false;
+    refreshMapGo();
+  }
+  if (fullmap && fullmap.classList.contains('open') && !msg.huntstep) syncMapBusy();
   const tips = {inv: 'tip-inv', score: 'tip-score'};
   Object.keys(tips).forEach((key) => {
     const node = document.getElementById(tips[key]);
@@ -2176,6 +2277,8 @@ const fullmapcancel = document.getElementById('fullmapcancel');
 const fullmapnote = document.getElementById('fullmapnote');
 const fullmapstatus = document.getElementById('fullmapstatus');
 const fullmaphunts = document.getElementById('fullmaphunts');
+const fullmapitems = document.getElementById('fullmapitems');
+const fullmapitemsrow = document.getElementById('fullmapitemsrow');
 const fullmapswap = document.getElementById('fullmapswap');
 const citymapOpen = document.getElementById('citymap');
 let mapState = null;
@@ -2185,6 +2288,7 @@ let mapPick = null;
 let mapHunt = '';
 let mapPathOk = false;
 let mapBusy = false;
+let lastHuntStep = '';
 let mapFlashOn = true;
 let mapFlashTimer = null;
 function mapNote(text) {
@@ -2208,7 +2312,9 @@ function setMapMode(mode) {
     btn.classList.toggle('on', btn.dataset.mode === mode);
   });
   if (fullmaphunts) fullmaphunts.classList.toggle('show', mode === 'route');
-  refreshMapGo();
+  if (fullmapitemsrow) fullmapitemsrow.classList.toggle('show', mode === 'itemhunt');
+  if (mapPick && (mode === 'speedwalk' || mode === 'hunt')) loadMapPath();
+  else refreshMapGo();
 }
 function fitFullMap() {
   if (!fullmap || !fullmap.classList.contains('open') || !fullmapimg) return;
@@ -2303,6 +2409,7 @@ function refreshMapGo() {
   if (mapBusy) ready = false;
   else if (mapMode === 'survey') ready = true;
   else if (mapMode === 'route') ready = !!mapHunt;
+  else if (mapMode === 'itemhunt') ready = !!(fullmapitems && fullmapitems.value.trim());
   else ready = !!(mapPick && mapPathOk);
   fullmapgo.disabled = !ready;
 }
@@ -2604,7 +2711,8 @@ if (fullmapgo) {
         body: JSON.stringify({
           mode: mapMode,
           room_id: mapPick ? mapPick.room_id : '',
-          hunt: mapHunt
+          hunt: mapHunt,
+          items: fullmapitems ? fullmapitems.value : ''
         })
       });
       const msg = await res.json();
@@ -2621,6 +2729,9 @@ if (fullmapgo) {
     refreshMapGo();
   });
 }
+if (fullmapitems) {
+  fullmapitems.addEventListener('input', () => { refreshMapGo(); });
+}
 if (fullmapcancel) {
   fullmapcancel.addEventListener('click', async () => {
     try {
@@ -2628,6 +2739,7 @@ if (fullmapcancel) {
     } catch (err) {}
     mapBusy = false;
     closeFullMap();
+    syncMapBusy();
   });
 }
 const stepcancel = document.getElementById('stepcancel');
@@ -2640,6 +2752,7 @@ if (stepcancel) {
     setStepBar('');
     placeMapBars();
     refreshMapGo();
+    syncMapBusy();
   });
 }
 startMapFlash();
@@ -3008,14 +3121,25 @@ def reply_body(lines: list[str], start: int, missing: str) -> str:
 
 
 def last_reply(text: str, commands: tuple[str, ...], missing: str, exact: bool = False) -> str:
-    lines = text.splitlines()
-    for i in range(len(lines) - 1, -1, -1):
-        plain = plain_text(lines[i]).strip()
-        if not (plain.startswith(">> '") and plain.endswith("'")):
-            continue
-        if command_matches(plain[4:-1], commands, exact):
-            return reply_body(lines, i, missing)
-    return missing
+    """Latest reply for these commands, scanning back only until the echo is found."""
+    source = text or ""
+    span = 80000
+    while True:
+        chunk = source[-span:] if len(source) > span else source
+        if len(source) > len(chunk):
+            cut = chunk.find("\n")
+            if cut >= 0:
+                chunk = chunk[cut + 1 :]
+        lines = chunk.splitlines()
+        for i in range(len(lines) - 1, -1, -1):
+            plain = plain_text(lines[i]).strip()
+            if not (plain.startswith(">> '") and plain.endswith("'")):
+                continue
+            if command_matches(plain[4:-1], commands, exact):
+                return reply_body(lines, i, missing)
+        if span >= len(source) or span >= 2000000:
+            return missing
+        span = min(len(source), span * 2)
 
 
 def keep_person(name: str) -> str:
@@ -3128,6 +3252,20 @@ def current_exits(text: str) -> list[str]:
     return found
 
 
+def cheap_street(text: str) -> str:
+    """Street name from the latest room text, without a map locate."""
+    global _last_street
+    import room_map
+
+    block = daftjunk_minimap.room_block(text)
+    if not block:
+        return _last_street
+    room = room_map.room_from_block(block)
+    if room and room.get("street_name"):
+        _last_street = room["street_name"]
+    return _last_street
+
+
 def current_street(text: str) -> str:
     """Street name for the latest room. Keep the last name if this tail has no room."""
     global _last_street
@@ -3155,9 +3293,7 @@ def recent_text(text: str, window: int = 40000) -> str:
     tail = text[-window:]
     if "obvious exit" in tail or "obvious exit" in hunt_loop.plain(tail).lower():
         return tail
-    at = text.rfind("obvious exit")
-    if at < 0:
-        at = text.lower().rfind("obvious exit")
+    at = quow_map._exit_at(text)
     if at >= 0:
         return text[max(0, at - 6000) :]
     # A colour code can split the phrase. Search back only far enough to find the room.
@@ -3263,6 +3399,15 @@ def room_people(text: str) -> list[str]:
         if counts.get(low):
             counts[low] -= 1
             return
+        # A leave can shorten the listed name, as in "The blood bay horse
+        # leaves south" after "LostHorse the blood bay horse" arrived.
+        for shown in order:
+            key = shown.lower()
+            if not counts.get(key):
+                continue
+            if key.endswith(" " + low) or low.endswith(" " + key):
+                counts[key] -= 1
+                return
         # The list can keep a count in the name, as in "two bodyguards".
         wanted = re.sub(r"^(?:two|three|four|five|six|seven|eight|nine|ten)\s+", "", low)
         words = {
@@ -3315,11 +3460,36 @@ def room_people(text: str) -> list[str]:
         low = stripped.lower()
         if not any(
             token in low
-            for token in ("arriv", "appears", "rushes in", "heads in", "you kill", " is dead", "corpse of", "cannot find", "leave")
+            for token in (
+                "arriv",
+                "appears",
+                "rushes in",
+                "heads in",
+                "gallops in",
+                "rides in",
+                "walks in",
+                "wanders in",
+                "hobbles in",
+                "trots in",
+                "runs in",
+                "you kill",
+                " is dead",
+                "death blow",
+                "corpse of",
+                "cannot find",
+                "leave",
+            )
         ):
             continue
-        arrived = re.match(
-            r"^(.+?)\s+(?:arrives? from|appears from|rushes in(?!to)|heads in)\b",
+        # A called horse enters as "gallops in from", not "arrives from".
+        # A door can also print "slams open as <name> gallops in".
+        arrived = re.search(
+            r"\bas\s+(.+?)\s+gallops in\b",
+            stripped,
+            re.I,
+        ) or re.match(
+            r"^(.+?)\s+(?:arrives? from|appears from|rushes in(?!to)|heads in|"
+            r"gallops in|rides in|walks in|wanders in|hobbles in|trots in|runs in)\b",
             stripped,
             re.I,
         )
@@ -3330,6 +3500,14 @@ def room_people(text: str) -> list[str]:
         killed = re.match(r"^You kill (?:the |a |an )?(.+?)\.?$", stripped, re.I)
         if killed:
             remove(killed.group(1))
+            continue
+        blow = re.search(
+            r"\bdeals the death blow to (?:the |a |an )?(.+?)\.?$",
+            stripped,
+            re.I,
+        )
+        if blow:
+            remove_named(blow.group(1))
             continue
         dead = re.match(r"^(?:The |A |An )?(.+?) is dead\.?$", stripped, re.I)
         if dead:
@@ -3371,9 +3549,9 @@ def room_people(text: str) -> list[str]:
 
 CONTAINERS = (
     ("Purse", ("look purse", "l purse", "look in purse"), "Your purse contains"),
-    ("Backpack", ("look in backpack", "l bp", "look bp", "look backpack"), "This is a large canvas backpack"),
-    ("Pouch", ("look pouch", "look in pouch", "l po"), "It is a durable simple brown leather shoulder pouch"),
-    ("Satchel", ("l sa", "look sa", "look satchel", "look in satchel"), "It is a durable brown linen medium satchel"),
+    ("Backpack", ("look bp", "l bp", "lbp", "look large backpack", "look in large backpack"), "This is a large canvas backpack"),
+    ("Pouch", ("look pouch", "look in pouch", "l po", "lpo"), "It is a durable simple brown leather shoulder pouch"),
+    ("Satchel", ("l sa", "lsa", "look sa", "look black silk backpack", "look in black silk backpack"), "This backpack is made of hard silk"),
     ("Waterskin", ("look waterskin", "look waterbottle"), "Camel skin has been scraped clean"),
     ("Scabbards", ("look scabbards", "l scabbards"), "A long, curved scabbard"),
     ("Saddlebags", ("check dobin saddlebags", "mnt", "ldo"), "This simple but appealing pair of saddlebags"),
@@ -3462,6 +3640,8 @@ def container_result(
             continue
         if stripped.lower().startswith("look from ") or "return to continue" in stripped.lower():
             continue
+        if stripped.lower() == "what?":
+            continue
         low = stripped.lower()
         if skipping_action:
             if stripped.endswith("."):
@@ -3515,13 +3695,15 @@ def container_result(
             "It is closed.",
         ) or bool(re.search(r"^It is in .+ condition\.$", last))
         has_condition = "condition" in text
+        if signature.startswith("Your purse contains"):
+            return text, bool(text) and (ended or text.rstrip().endswith("."))
         return text, has_condition and (ended or finished_line)
     if failure:
         return failure, True
     return "", False
 
 
-COMBINED_LOOKS = ("l containers", "look containers", "lc", "lcnt")
+COMBINED_LOOKS = ("l containers", "look containers", "lc", "lcnt", "l cnt", "look cnt")
 
 
 def container_listing(lines: list[str], specs: tuple | None = None) -> tuple[str, bool]:
@@ -3627,23 +3809,37 @@ def container_listing_text(text: str) -> tuple[str, bool]:
 
 def latest_saddlebag_body(text: str) -> str:
     """Latest dressed-saddlebag look, even when it is older than stats."""
-    lines = text.splitlines()
-    start = None
     signature = "This simple but appealing pair of saddlebags"
-    for index in range(len(lines) - 1, -1, -1):
-        plain = plain_text(lines[index]).strip()
-        if echo_command(lines[index]) in ("check dobin saddlebags", "mnt", "ldo"):
-            start = index
-            break
-        if plain.lower().startswith("queued command: check dobin saddlebags"):
-            start = index
-            break
-        if plain.startswith(signature) or plain.lstrip("> ").startswith(signature):
-            start = max(index - 1, 0)
-            break
-    if start is None:
+    markers = (
+        ">> 'check dobin saddlebags'",
+        '>> "check dobin saddlebags"',
+        ">> 'mnt'",
+        '>> "mnt"',
+        ">> 'ldo'",
+        '>> "ldo"',
+        "Queued command: check dobin saddlebags",
+        signature,
+    )
+    at = -1
+    source = text or ""
+    window = source[-250000:] if len(source) > 250000 else source
+    base = len(source) - len(window)
+    for marker in markers:
+        found = window.rfind(marker)
+        if found >= 0 and base + found > at:
+            at = base + found
+    if at < 0:
         return ""
-    body, _done = container_result(lines, start, signature)
+    line_at = source.rfind("\n", 0, at)
+    # container_result reads the look from the command line, so keep that echo.
+    prev = source.rfind("\n", 0, line_at) if line_at >= 0 else -1
+    start_at = 0 if prev < 0 else prev + 1
+    # The look itself is short. A bounded window avoids splitting the whole console.
+    chunk = source[start_at : start_at + 8000]
+    lines = chunk.splitlines()
+    if not lines:
+        return ""
+    body, _done = container_result(lines, 0, signature)
     return body
 
 
@@ -3668,39 +3864,44 @@ def container_texts(text: str) -> str:
 
 def _nickname_expansion(text: str, nick: str) -> str:
     """Latest expansion text for one nickname, including a wrapped change line."""
-    found = ""
-    lines = text.splitlines()
+    source = text or ""
     expands = "nickname " + nick + " expands to "
     changed = "changed nickname " + nick + " from "
     added = "added nickname " + nick + " for "
-    for index in range(len(lines) - 1, -1, -1):
-        plain = plain_text(lines[index]).strip()
-        low = plain.lower()
-        chunk = plain
-        if index + 1 < len(lines):
-            nxt = plain_text(lines[index + 1]).strip()
-            if nxt and not nxt.startswith(">>") and not nxt.startswith(">"):
-                chunk = plain + " " + nxt
-        low_chunk = chunk.lower()
-        marker = ""
-        source = chunk
-        if expands in low or expands in low_chunk:
-            marker = "expands to "
-        elif low.startswith(changed) or low_chunk.startswith(changed):
-            marker = " to "
-        elif added in low or added in low_chunk:
-            marker = " for "
-        else:
-            continue
-        at = source.lower().rfind(marker)
-        if at < 0:
-            source = plain
-            at = source.lower().rfind(marker)
-        if at < 0:
-            continue
-        found = source[at + len(marker):].strip().rstrip(".")
-        break
-    return found
+    # Search backward in tails. Lowercasing the whole console made every
+    # container refresh wait on a multi-megabyte scan.
+    span = 80000
+    while True:
+        region = source[-span:] if len(source) > span else source
+        low = region.lower()
+        hits = []
+        for marker, kind in ((expands, "expands"), (changed, "changed"), (added, "added")):
+            at = low.rfind(marker)
+            if at >= 0:
+                hits.append((at, kind, marker))
+        if hits:
+            at, kind, marker = max(hits, key=lambda item: item[0])
+            line_at = region.rfind("\n", 0, at)
+            chunk = region[0 if line_at < 0 else line_at + 1 :]
+            plain = plain_text(chunk.splitlines()[0] if chunk else "").strip()
+            joined = plain
+            for nxt in chunk.splitlines()[1:]:
+                piece = plain_text(nxt).strip()
+                if not piece or piece.startswith(">>") or piece.startswith(">"):
+                    break
+                joined = joined + " " + piece
+                if joined.rstrip().endswith("."):
+                    break
+            token = "expands to " if kind == "expands" else (" to " if kind == "changed" else " for ")
+            cut = joined.lower().rfind(token)
+            if cut < 0:
+                cut = plain.lower().rfind(token)
+                joined = plain
+            if cut >= 0:
+                return joined[cut + len(token):].strip().rstrip(".")
+        if span >= len(source) or span >= 2000000:
+            return ""
+        span = min(len(source), span * 2)
 
 
 _nickname_cache = {"size": -1, "names": None}
@@ -3716,7 +3917,15 @@ def containers_nickname(text: str) -> list[str]:
     if not found or found.lower() in ("containers", "cnt"):
         names = []
     else:
-        names = [part.strip().lower() for part in found.split("&") if part.strip()]
+        names = []
+        for part in found.split("&"):
+            name = part.strip().lower()
+            if name == "black silk backpack":
+                name = "satchel"
+            elif name == "large backpack":
+                name = "backpack"
+            if name:
+                names.append(name)
     _nickname_cache["size"] = size
     _nickname_cache["names"] = names
     return list(names)
@@ -4454,30 +4663,92 @@ def apply_carried_moves(text: str, carried: str) -> str:
 
 def logged_item_moves(text: str, start: int) -> list[tuple[str, str, str]]:
     """Successful get/put moves after a console index, as (verb, name, store)."""
+    # A missing look used to mean start 0, and the regex then scanned the whole
+    # console. That held the map update for about twenty seconds, so the marker
+    # stayed one room behind every move.
     if start < 0:
-        start = 0
+        return []
+    if len(text) - start > 250000:
+        start = len(text) - 250000
+        cut = text.find("\n", start)
+        if cut >= 0:
+            start = cut + 1
     tail = text[start:]
     found = []
     matches = list(re.finditer(r"(?m)^>> '((?:get|put|retrieve|stash) [^']*)'\r?$|^>> \"((?:get|put|retrieve|stash) [^\"]*)\"\r?$", tail))
+    next_echo = list(re.finditer(r"(?m)^>> ", tail))
     for index, match in enumerate(matches):
         cmd = match.group(1) or match.group(2) or ""
-        end = matches[index + 1].start() if index + 1 < len(matches) else len(tail)
+        end = len(tail)
+        for echo in next_echo:
+            if echo.start() > match.start():
+                end = echo.start()
+                break
         reply = tail[match.end():end].lower()
         if "cannot find" in reply or "no match" in reply or "get kicked" in reply:
             continue
-        if cmd.startswith("retrieve ") and "you retrieve" in reply and " from " in cmd:
+        if cmd.startswith("retrieve ") and _reply_has_move(reply, "get") and " from " in cmd:
             name = cmd[9:].split(" from ", 1)[0]
-            found.append(("get", name.strip(), "saddlebags"))
-        elif cmd.startswith("stash ") and "you stash" in reply and " in " in cmd:
+            store = "saddlebags"
+            verb = "get"
+        elif cmd.startswith("stash ") and _reply_has_move(reply, "put") and " in " in cmd:
             name = cmd[6:].split(" in ", 1)[0]
-            found.append(("put", name.strip(), "saddlebags"))
-        elif cmd.startswith("get ") and "you get" in reply and " from " in cmd:
+            store = "saddlebags"
+            verb = "put"
+        elif cmd.startswith("get ") and _reply_has_move(reply, "get") and " from " in cmd:
             name, store = cmd[4:].rsplit(" from ", 1)
-            found.append(("get", name.strip(), store.strip().lower()))
-        elif cmd.startswith("put ") and "you put" in reply and " in " in cmd:
+            verb = "get"
+        elif cmd.startswith("put ") and _reply_has_move(reply, "put") and " in " in cmd:
             name, store = cmd[4:].rsplit(" in ", 1)
-            found.append(("put", name.strip(), store.strip().lower()))
+            verb = "put"
+        else:
+            continue
+        name = name.strip()
+        store = store.strip().lower()
+        if not concrete_move_name(name) or " except " in store:
+            continue
+        found.append((verb, name, store))
     return found
+
+
+_MOVE_SKIP_NAMES = {
+    "money",
+    "coins",
+    "coin",
+    "lcur",
+    "casham",
+    "fxmoney",
+    "cashbp",
+    "cashla",
+    "cashep",
+    "cashdj",
+    "cashsl",
+    "stg",
+    "gtg",
+    "cnt",
+}
+
+
+def concrete_move_name(name: str) -> bool:
+    """False for coin filters and nicknames that are not one packed item."""
+    low = " ".join(str(name or "").lower().split())
+    if not low or low in _MOVE_SKIP_NAMES:
+        return False
+    if " except " in low or low.startswith("every ") or "&" in low:
+        return False
+    return True
+
+
+def _reply_has_move(reply: str, verb: str) -> bool:
+    """True when a reply line reports a successful get or put."""
+    want = ("you get ", "you retrieve ") if verb == "get" else ("you put ", "you stash ")
+    for line in str(reply or "").splitlines():
+        low = plain_text(line).strip().lower()
+        if low.startswith("> "):
+            low = low[2:].strip()
+        if low.startswith(want):
+            return True
+    return False
 
 
 def move_store_key(store: str) -> str:
@@ -4485,8 +4756,12 @@ def move_store_key(store: str) -> str:
     low = (store or "").strip().lower()
     if low in ("scabbard", "scabbards", "belt loop"):
         return "scabbards"
-    if low in ("bp", "cnt"):
+    if low in ("bp", "backpack", "large backpack"):
         return "backpack"
+    if low in ("sa", "satchel", "black silk backpack"):
+        return "satchel"
+    if low in ("po", "pouch"):
+        return "pouch"
     return low
 
 
@@ -4518,7 +4793,10 @@ def apply_purse_moves(text: str, purse: str) -> str:
 
 def apply_container_moves(text: str, parts: dict) -> dict:
     """Update container panels from successful gets and puts after the latest look."""
-    start = latest_echo_at(text, container_commands(text))
+    start = max(
+        latest_echo_at(text, container_commands(text)),
+        latest_echo_at(text, ("stats",)),
+    )
     updated = dict(parts)
     for verb, name, store in logged_item_moves(text, start):
         key = move_store_key(store)
@@ -4688,14 +4966,20 @@ def skill_tree_key(tree: str) -> str:
 def skill_trees(text: str) -> dict:
     """Show each top-level skill tree, and languages, separately."""
     trees = empty_skill_trees()
-    trees["adventuring"] = last_reply(text, ("skills ad", "skills adventuring"), trees["adventuring"], exact=True)
-    trees["covert"] = last_reply(text, ("skills co", "skills covert"), trees["covert"], exact=True)
-    trees["crafts"] = last_reply(text, ("skills cr", "skills crafts"), trees["crafts"], exact=True)
-    trees["faith"] = last_reply(text, ("skills fa", "skills faith"), trees["faith"], exact=True)
-    trees["fighting"] = last_reply(text, ("skills fi", "skills fighting"), trees["fighting"], exact=True)
-    trees["magic"] = last_reply(text, ("skills ma", "skills magic"), trees["magic"], exact=True)
-    trees["people"] = last_reply(text, ("skills pe", "skills people"), trees["people"], exact=True)
-    trees["languages"] = last_reply(text, ("languages", "language"), trees["languages"], exact=True)
+    source = text or ""
+    tail = source[-250000:] if len(source) > 250000 else source
+    if len(source) > len(tail):
+        cut = tail.find("\n")
+        if cut >= 0:
+            tail = tail[cut + 1 :]
+    trees["adventuring"] = last_reply(tail, ("skills ad", "skills adventuring"), trees["adventuring"], exact=True)
+    trees["covert"] = last_reply(tail, ("skills co", "skills covert"), trees["covert"], exact=True)
+    trees["crafts"] = last_reply(tail, ("skills cr", "skills crafts"), trees["crafts"], exact=True)
+    trees["faith"] = last_reply(tail, ("skills fa", "skills faith"), trees["faith"], exact=True)
+    trees["fighting"] = last_reply(tail, ("skills fi", "skills fighting"), trees["fighting"], exact=True)
+    trees["magic"] = last_reply(tail, ("skills ma", "skills magic"), trees["magic"], exact=True)
+    trees["people"] = last_reply(tail, ("skills pe", "skills people"), trees["people"], exact=True)
+    trees["languages"] = last_reply(tail, ("languages", "language"), trees["languages"], exact=True)
     return trees
 
 
@@ -4798,8 +5082,30 @@ def _stats_chunk(lines: list[str], start: int, end: int) -> list[str]:
             continue
         if stripped.lower().startswith("look from "):
             continue
+        if stripped.lower() == "what?":
+            continue
         chunk.append(plain)
     return chunk
+
+
+def stats_panel_break(line: str) -> bool:
+    """True when a stats line starts inventory, a container look, score, or skills."""
+    low = line.strip().lower()
+    if skill_block_start(line):
+        return True
+    if low.startswith("you have ") and "hit points" in low:
+        return True
+    if low.startswith("you are ") and " by:" in low:
+        return True
+    return (
+        low.startswith("this is a large canvas backpack")
+        or low.startswith("it is a durable")
+        or low.startswith("this backpack is made of hard silk")
+        or low.startswith("camel skin has been scraped")
+        or low.startswith("a long, curved scabbard")
+        or low.startswith("this loop is made")
+        or low.startswith("this simple but appealing pair of saddlebags")
+    )
 
 
 def _take_until(chunk: list[str], start: int, stop) -> tuple[str, int]:
@@ -4825,22 +5131,24 @@ def panels_from_stats(lines: list[str], start: int, end: int) -> dict:
     i = 0
     while i < len(chunk):
         low = chunk[i].strip().lower()
-        if low.startswith("you are ") and ("burdened" in low or "comfortable" in low or " by:" in low):
+        if low.startswith("you are ") and " by:" in low and ("burdened" in low or "comfortable" in low):
             inv, i = _take_until(
                 chunk,
                 i,
-                lambda line: line.strip().lower().startswith("this is a large canvas backpack")
-                    or skill_block_start(line)
-                or line.strip().lower().startswith("you have ") and "hit points" in line.lower(),
+                lambda line: stats_panel_break(line)
+                or line.strip().lower().startswith("you open ")
+                or bool(re.search(r"^the .+ \(\d+\) is in .+ condition\.$", line.strip(), re.I)),
             )
             continue
         if (
             low.startswith("this is a large canvas backpack")
             or low.startswith("it is a durable")
+            or low.startswith("this backpack is made of hard silk")
             or low.startswith("camel skin has been scraped")
             or low.startswith("a long, curved scabbard")
         ):
             pack_lines = []
+            skipping_action = False
             while i < len(chunk):
                 here = chunk[i].strip()
                 low_here = here.lower()
@@ -4848,8 +5156,17 @@ def panels_from_stats(lines: list[str], start: int, end: int) -> dict:
                     low_here.startswith("you have ") and "hit points" in low_here
                 ):
                     break
+                if skipping_action:
+                    if here.endswith("."):
+                        skipping_action = False
+                    i += 1
+                    continue
                 # lcnt can close containers while a look pager is still open.
                 if low_here.startswith("you close ") or low_here.startswith("you open "):
+                    skipping_action = not here.endswith(".")
+                    i += 1
+                    continue
+                if low_here == "what?":
                     i += 1
                     continue
                 pack_lines.append(chunk[i])
@@ -4862,18 +5179,24 @@ def panels_from_stats(lines: list[str], start: int, end: int) -> dict:
             i += 1
             while i < len(chunk) and not skill_block_start(chunk[i]):
                 here = chunk[i].strip().lower()
+                if stats_panel_break(chunk[i]) and not (
+                    here.startswith("you have ") and "hit points" in here
+                ):
+                    break
                 if here.startswith("you have ") and "hit points" in here:
-                    if score == "No score seen yet.":
-                        score_lines = []
-                        while i < len(chunk) and not skill_block_start(chunk[i]):
-                            score_here = chunk[i].strip().lower()
-                            if score_here.startswith("=======") or _skill_listing_line(chunk[i]):
-                                break
-                            score_lines.append(chunk[i])
-                            i += 1
-                        score = trim_score("\n".join(score_lines).strip()) or score
-                    else:
+                    score_lines = []
+                    while i < len(chunk) and not skill_block_start(chunk[i]):
+                        score_here = chunk[i].strip().lower()
+                        if score_here.startswith("=======") or _skill_listing_line(chunk[i]):
+                            break
+                        if stats_panel_break(chunk[i]) and not (
+                            score_here.startswith("you have ") and "hit points" in score_here
+                        ):
+                            break
+                        score_lines.append(chunk[i])
                         i += 1
+                    if score == "No score seen yet.":
+                        score = trim_score("\n".join(score_lines).strip()) or score
                     continue
                 tree_lines.append(chunk[i])
                 i += 1
@@ -4885,6 +5208,11 @@ def panels_from_stats(lines: list[str], start: int, end: int) -> dict:
         if low.startswith("you have ") and "hit points" in low:
             score_lines = []
             while i < len(chunk) and not skill_block_start(chunk[i]):
+                if stats_panel_break(chunk[i]) and not (
+                    chunk[i].strip().lower().startswith("you have ")
+                    and "hit points" in chunk[i].strip().lower()
+                ):
+                    break
                 score_lines.append(chunk[i])
                 i += 1
             score = trim_score("\n".join(score_lines).strip()) or score
@@ -4982,7 +5310,14 @@ def _refresh_echo_index(text: str) -> None:
         if len(text) == size:
             return
         # A command echo can be split across two reads. Rescan a short overlap.
-        start = max(0, size - 120)
+        # The first pass only needs recent echoes. Scanning the whole console
+        # held the hover store for most of a second.
+        if size == 0 and len(text) > 400000:
+            start = len(text) - 400000
+            cut = text.find("\n", start)
+            start = cut + 1 if cut >= 0 else start
+        else:
+            start = max(0, size - 120)
         chunk = text[start:]
         found = _echo_index["at"]
         for match in _ECHO_LINE.finditer(chunk):
@@ -5016,14 +5351,16 @@ def finished_reply_after(text: str, echo_at: int) -> str:
     newline = text.find("\n", echo_at)
     if newline < 0:
         return ""
+    rest = text[newline + 1 :]
     body = []
     finished = False
-    for line in text[newline + 1 :].splitlines():
+    for line in rest.splitlines():
         plain = plain_text(line).rstrip()
         stripped = plain.strip()
         if stripped in (">> ''", '>> ""'):
             continue
-        if stripped.startswith(">> ") or stripped == ">":
+        # A pager blank is not the end of the reply. The next real command is.
+        if echo_command(line) or stripped == ">":
             finished = True
             break
         # A queued reply often arrives on the prompt line: "> You are unburdened".
@@ -5047,11 +5384,12 @@ def reply_is_open(text: str, echo_at: int) -> bool:
     newline = text.find("\n", echo_at)
     if newline < 0:
         return True
-    for line in text[newline + 1 :].splitlines():
+    rest = text[newline + 1 :]
+    for line in rest.splitlines():
         stripped = plain_text(line).strip()
         if stripped in (">> ''", '>> ""'):
             continue
-        if stripped.startswith(">> ") or stripped == ">" or stripped.startswith("> "):
+        if echo_command(line) or stripped == ">" or stripped.startswith("> "):
             return False
     return True
 
@@ -5181,6 +5519,22 @@ def overlay_seen_panels(text: str, panels: dict) -> dict:
         reply = finished_reply_after(text, skill_at)
         if not reply:
             continue
+        kept = []
+        started = False
+        for line in reply.splitlines():
+            plain = line.strip()
+            if not started:
+                if skill_block_start(plain) or plain.lower().startswith("======="):
+                    started = True
+                else:
+                    continue
+            low = plain.lower()
+            if "return to continue" in low or low.startswith("skills from "):
+                continue
+            kept.append(line)
+        reply = "\n".join(kept).strip()
+        if not reply:
+            continue
         first = reply.splitlines()[0].strip() if reply.splitlines() else ""
         if not skill_block_start(first):
             continue
@@ -5239,22 +5593,42 @@ def stored_hover_panels(text: str) -> dict:
         with HOVER_LOCK:
             _hover_snap["size"] = size
         return dict(cached)
+    # Inventory, score, and container looks refresh from the latest reply.
+    # They must not split the whole console just to look for an old stats block.
+    if cached is not None and seen and not new_stats and not pending and prev >= 0:
+        panels = overlay_seen_panels(text, dict(cached))
+        with HOVER_LOCK:
+            _hover_snap["size"] = size
+            pack_at = latest_echo_at(text, container_commands(text))
+            pack_pending = reply_is_open(text, pack_at)
+            _hover_snap["seen_pending"] = pack_pending or any(
+                reply_is_open(text, latest_echo_at(text, commands))
+                for commands in (INV_COMMANDS, SCORE_COMMANDS, SKILL_COMMANDS)
+            )
+            _hover_snap["panels"] = panels
+        return dict(panels)
     # A stats snapshot that is still open must not rescan the whole log on
     # every later fight or movement line. The map stamp waits on this view.
     if cached is not None and pending and not new_stats and not seen and prev >= 0:
         added_low = added.lower()
-        if "your current experience" not in added_low and ">> 'skills" not in added_low and '>> "skills' not in added_low:
-            with HOVER_LOCK:
-                _hover_snap["size"] = size
-            return dict(cached)
-    lines = text.splitlines()
+        if "your current experience" not in added_low and "========languages" not in added_low and ">> 'skills" not in added_low and '>> "skills' not in added_low:
+            # Stats can finish on a later line than the score. Keep checking
+            # until the alias span is complete.
+            probe_at = max(text.rfind(">> 'stats'"), text.rfind('>> "stats"'))
+            probe = text[probe_at:].splitlines() if probe_at >= 0 else []
+            if stats_span(probe) is None:
+                with HOVER_LOCK:
+                    _hover_snap["size"] = size
+                return dict(cached)
+    stats_at = max(text.rfind(">> 'stats'"), text.rfind('>> "stats"'))
+    lines = text[stats_at:].splitlines() if stats_at >= 0 else text[-250000:].splitlines()
     span = stats_span(lines)
     panels = None
     with HOVER_LOCK:
         _hover_snap["size"] = size
         if span is not None:
             start, end = span
-            key = f"stats-all:{start}:{lines[start][:40]}"
+            key = f"stats-all:{stats_at}:{start}:{lines[start][:40]}"
             if _hover_snap["key"] != key or _hover_snap["panels"] is None:
                 previous = _hover_snap["panels"] or load_hover_snap() or {}
                 panels = panels_from_stats(lines, start, end)
@@ -5334,7 +5708,8 @@ def login_landed_after(text: str, start: int) -> int:
 
 def truncated_paged_skills(text: str, panels: dict) -> list[str]:
     """Skill commands whose stats listing paged and lost the last line."""
-    lines = text.splitlines()
+    at = max(text.rfind(">> 'stats'"), text.rfind('>> "stats"'))
+    lines = (text[at:] if at >= 0 else text[-250000:]).splitlines()
     span = stats_span(lines)
     if span is None:
         return []
@@ -5397,28 +5772,28 @@ def hover_watch_loop() -> None:
             deadline = time.time() + 8
             while time.time() < deadline:
                 raw = console_text()
-                lines = raw.splitlines()
-                span = stats_span(lines)
-                if span is not None:
-                    login_line = raw[:landed].count("\n")
-                    if span[0] >= login_line:
-                        stored_hover_panels(raw)
-                        _login_watch["seen"] = landed
-                        break
+                stats_at = max(raw.rfind(">> 'stats'"), raw.rfind('>> "stats"'))
+                tail = raw[stats_at:] if stats_at >= 0 else raw[-250000:]
+                span = stats_span(tail.splitlines())
+                if span is not None and stats_at >= landed:
+                    stored_hover_panels(raw)
+                    _login_watch["seen"] = landed
+                    break
                 time.sleep(0.4)
             else:
                 raw = console_text()
-                lines = raw.splitlines()
-                span = stats_span(lines)
-                login_line = raw[:landed].count("\n")
-                if span is None or span[0] < login_line:
+                stats_at = max(raw.rfind(">> 'stats'"), raw.rfind('>> "stats"'))
+                tail = raw[stats_at:] if stats_at >= 0 else raw[-250000:]
+                span = stats_span(tail.splitlines())
+                if span is None or stats_at < landed:
                     queue_hover_store()
                     wait_until = time.time() + 150
                     while time.time() < wait_until:
                         raw = console_text()
-                        lines = raw.splitlines()
-                        span = stats_span(lines)
-                        if span is not None and span[0] >= login_line:
+                        stats_at = max(raw.rfind(">> 'stats'"), raw.rfind('>> "stats"'))
+                        tail = raw[stats_at:] if stats_at >= 0 else raw[-250000:]
+                        span = stats_span(tail.splitlines())
+                        if span is not None and stats_at >= landed:
                             stored_hover_panels(raw)
                             break
                         time.sleep(0.4)
@@ -5442,7 +5817,13 @@ def start_hover_watch() -> None:
 
 def panel_texts(text: str) -> dict:
     """Latest inv, skills, containers, and score, found in one backward scan."""
-    lines = text.splitlines()
+    source = text or ""
+    tail = source[-250000:] if len(source) > 250000 else source
+    if len(source) > len(tail):
+        cut = tail.find("\n")
+        if cut >= 0:
+            tail = tail[cut + 1 :]
+    lines = tail.splitlines()
     wanted = (
         ("inv", ("inv",), False, "No inventory seen yet."),
         ("adventuring", ("skills ad", "skills adventuring"), True, "No adventuring tree seen yet."),
@@ -5674,7 +6055,14 @@ def vault_looks_from(text: str) -> dict[str, str]:
     if prev_chars < 0 or size < prev_chars:
         if not looks:
             looks = load_vault_looks()
-        lines = text.splitlines()
+        # A saved vault snapshot already has the old looks. Rescanning the
+        # whole console here held the spectator for seconds.
+        source = text if not looks else text[-250000:]
+        if source is not text:
+            cut = source.find("\n")
+            if cut >= 0:
+                source = source[cut + 1 :]
+        lines = source.splitlines()
         looks.update(scan_vault_looks(lines))
         scanned_to = size if not unfinished_storage_look(lines) else -1
     elif size == prev_chars:
@@ -5755,6 +6143,10 @@ def hover_command(cmd: str) -> bool:
     low = (cmd or "").strip().lower()
     if not low:
         return False
+    if low in COMBINED_LOOKS or low in ("lbp", "lsa", "lpo", "stats"):
+        return True
+    if any(low == command for _label, commands, _signature in CONTAINERS for command in commands):
+        return True
     head = low.split()[0]
     if head in ("look", "l"):
         return " in " in low or low.endswith(" in")
@@ -5787,7 +6179,7 @@ def hover_panels(text: str) -> dict:
         return cached
     if cached is not None and 0 <= prev < size:
         added = text[prev:]
-        if not hover_refresh_needed(added) and not panel_reply_open(text):
+        if not hover_refresh_needed(added) and not panel_reply_open(text) and not _hover_snap.get("pending"):
             _hover_view["size"] = size
             return cached
     panels = stored_hover_panels(text)
@@ -5805,6 +6197,7 @@ def hover_panels(text: str) -> dict:
     bag = latest_saddlebag_body(text)
     if bag and "saddlebags" in order:
         panels["packParts"]["saddlebags"] = indent_container_body(bag)
+    saddlebag_body = bag
     purse = purse_from_inventory(str(panels.get("inv") or ""))
     if purse:
         panels["packParts"]["purse"] = purse
@@ -5861,7 +6254,7 @@ def hover_panels(text: str) -> dict:
         panels.get("invConditions") or [],
     )
     apply_move_overlay(text, panels)
-    bag = latest_saddlebag_body(text)
+    bag = saddlebag_body
     if bag and "saddlebags" in order:
         current = str((panels.get("packParts") or {}).get("saddlebags") or "")
         if not current or current.startswith("No "):
@@ -6132,7 +6525,6 @@ def _tell_write_scan_locked() -> None:
     with tmp.open("w", encoding="utf-8") as handle:
         json.dump(payload, handle)
         handle.flush()
-        os.fsync(handle.fileno())
     tmp.replace(TELL_SCAN)
 
 
@@ -6141,7 +6533,6 @@ def _tell_append_locked(record: dict) -> None:
     with TELL_LOG.open("a", encoding="utf-8") as handle:
         handle.write(line)
         handle.flush()
-        os.fsync(handle.fileno())
     _tell_state["records"].append(record)
     _tell_state["seen"].add((int(record["offset"]), str(record["raw"])))
     _tell_state["hidden"].add(str(record["raw"]))
@@ -6163,7 +6554,6 @@ def _tell_sort_locked() -> None:
         for item in ordered:
             handle.write(json.dumps(item, ensure_ascii=False) + "\n")
         handle.flush()
-        os.fsync(handle.fileno())
     tmp.replace(TELL_LOG)
     _tell_state["records"] = ordered
     _tell_state["seq"] = len(ordered)
@@ -6212,7 +6602,6 @@ def _tell_backfill_talker_locked() -> None:
             for item in records:
                 handle.write(json.dumps(item, ensure_ascii=False) + "\n")
             handle.flush()
-            os.fsync(handle.fileno())
         tmp.replace(TELL_LOG)
         _tell_state["records"] = records
         _tell_state["seen"] = {(int(item.get("offset") or 0), str(item.get("raw") or "")) for item in records}
@@ -6227,9 +6616,9 @@ def _tell_backfill_talker_locked() -> None:
 
 def _scan_tells_locked() -> None:
     _tell_load_locked()
-    if not LOG.exists():
+    size = byte_size(LOG)
+    if size < 0:
         return
-    size = LOG.stat().st_size
     offset = int(_tell_state["offset"])
     if size < offset:
         offset = 0
@@ -6287,7 +6676,6 @@ def _scan_tells_locked() -> None:
             for record in pending:
                 handle.write(json.dumps(record, ensure_ascii=False) + "\n")
             handle.flush()
-            os.fsync(handle.fileno())
         for record in pending:
             _tell_state["records"].append(record)
             _tell_state["seen"].add((int(record["offset"]), str(record["raw"])))
@@ -6295,10 +6683,12 @@ def _scan_tells_locked() -> None:
             _tell_state["seq"] = int(record["seq"])
     _tell_state["players"] = players
     _tell_state["open"] = open_tell
-    _tell_state["offset"] = offset + len(complete)
+    moved = offset + len(complete)
+    _tell_state["offset"] = moved
     if read_to < _tell_state["offset"]:
         _tell_state["offset"] = read_to
-    _tell_write_scan_locked()
+    if pending or moved != offset:
+        _tell_write_scan_locked()
 
 
 def scan_tells() -> None:
@@ -6307,18 +6697,20 @@ def scan_tells() -> None:
 
 
 def tell_seq() -> int:
+    """Current tell sequence. The tell watcher scans the console."""
     with TELL_LOCK:
         try:
-            _scan_tells_locked()
+            _tell_load_locked()
         except Exception:
             pass
         return int(_tell_state["seq"])
 
 
 def tell_alert_seq() -> int:
+    """Current tell alert sequence. The tell watcher scans the console."""
     with TELL_LOCK:
         try:
-            _scan_tells_locked()
+            _tell_load_locked()
         except Exception:
             pass
         return int(_tell_state["alert"])
@@ -6357,31 +6749,45 @@ def tell_hidden_raw() -> set[str]:
         return set(_tell_state["hidden"])
 
 
-def tell_payload() -> dict:
+_tell_payload = {"seq": -1, "alert": -1, "records": None}
+
+
+def tell_payload(since: int = 0) -> dict:
     with TELL_LOCK:
         try:
             _scan_tells_locked()
         except Exception:
             pass
-        records = []
-        state = {"fg": None, "bg": None, "bold": False}
-        ordered = sorted(
-            _tell_state["records"],
-            key=lambda item: (int(item.get("offset") or 0), int(item.get("seq") or 0)),
-        )
-        for item in ordered:
-            raw = str(item.get("raw") or "")
-            records.append({
-                "seq": int(item.get("seq") or 0),
-                "offset": int(item.get("offset") or 0),
-                "text": str(item.get("text") or ""),
-                "name": tell_click_name(raw, str(item.get("name") or ""), str(item.get("kind") or "")),
-                "html": colourise(raw, state),
-            })
+        seq = int(_tell_state["seq"])
+        alert = int(_tell_state["alert"])
+        cached = _tell_payload["records"]
+        if cached is None or int(_tell_payload["seq"]) != seq or int(_tell_payload["alert"]) != alert:
+            records = []
+            state = {"fg": None, "bg": None, "bold": False}
+            ordered = sorted(
+                _tell_state["records"],
+                key=lambda item: (int(item.get("offset") or 0), int(item.get("seq") or 0)),
+            )
+            for item in ordered:
+                raw = str(item.get("raw") or "")
+                records.append({
+                    "seq": int(item.get("seq") or 0),
+                    "offset": int(item.get("offset") or 0),
+                    "text": str(item.get("text") or ""),
+                    "name": tell_click_name(raw, str(item.get("name") or ""), str(item.get("kind") or "")),
+                    "html": colourise(raw, state),
+                })
+            _tell_payload["seq"] = seq
+            _tell_payload["alert"] = alert
+            _tell_payload["records"] = records
+            cached = records
+        if since > 0:
+            cached = [item for item in cached if int(item.get("seq") or 0) > since]
         return {
-            "seq": int(_tell_state["seq"]),
-            "alertSeq": int(_tell_state["alert"]),
-            "records": records,
+            "seq": seq,
+            "alertSeq": alert,
+            "records": list(cached),
+            "since": since,
         }
 
 
@@ -6402,50 +6808,232 @@ def start_tell_watch() -> None:
     threading.Thread(target=tell_watch_loop, daemon=True).start()
 
 
+def arm_speedwalk_map(raw: str) -> None:
+    """Use the known speedwalk rooms. Placement waits until the walk ends."""
+    state = daftjunk_minimap.speedwalk_state(raw)
+    if state["done"] or not state["steps"]:
+        if daftjunk_minimap._route["rooms"]:
+            daftjunk_minimap.end_route()
+        return
+    key = state["key"]
+    steps = state["steps"]
+    if daftjunk_minimap._route["key"] == key:
+        return
+    if daftjunk_minimap._route["rooms"]:
+        daftjunk_minimap.end_route()
+    # The start room is the one printed before spw, not a room already walked.
+    spw_at = int(state["spw_at"])
+    prefix = raw[:spw_at] if spw_at >= 0 else raw
+    fix = daftjunk_minimap.locate(prefix)
+    start_id = fix.get("room_id") or ""
+    if start_id and daftjunk_minimap.begin_route(start_id, steps, key):
+        daftjunk_minimap.catch_route(state["printed"], daftjunk_minimap.room_block(raw))
+        # catch_route already placed the rooms printed so far. Advancing those
+        # same rooms again would step the marker one room past the character.
+        daftjunk_minimap._advance_at = len(raw)
+
+
+def view_watch_loop() -> None:
+    """Rebuild map and hover panels off the log event stream."""
+    while True:
+        try:
+            live_view()
+        except Exception:
+            pass
+        time.sleep(0.05)
+
+
+def start_view_watch() -> None:
+    threading.Thread(target=view_watch_loop, daemon=True).start()
+
+
+def start_exit_stall() -> None:
+    """Wake the agent when live exits stay different from the map exits."""
+    import subprocess
+
+    import exit_stall
+
+    pid_path = exit_stall.PIDFILE
+    if pid_path.exists():
+        old = pid_path.read_text(encoding="utf-8").strip()
+        if old.isdigit() and ritual_stall_alive(int(old)):
+            return
+    subprocess.Popen(
+        [sys.executable.replace("python.exe", "pythonw.exe"), "-u", str(ROOT / "exit_stall.py")],
+        cwd=str(ROOT),
+        creationflags=0x00000008 | 0x08000000,
+        close_fds=True,
+    )
+
+
+def start_minimap_stall() -> None:
+    """Watch the minimap image and wake the agent when it stays missing."""
+    import subprocess
+
+    import minimap_stall
+
+    pid_path = minimap_stall.PIDFILE
+    if pid_path.exists():
+        old = pid_path.read_text(encoding="utf-8").strip()
+        if old.isdigit() and ritual_stall_alive(int(old)):
+            return
+    subprocess.Popen(
+        [sys.executable.replace("python.exe", "pythonw.exe"), "-u", str(ROOT / "minimap_stall.py")],
+        cwd=str(ROOT),
+        creationflags=0x00000008 | 0x08000000,
+        close_fds=True,
+    )
+
+
+def ritual_stall_alive(pid: int) -> bool:
+    import ritual_stall
+
+    return ritual_stall._alive(pid)
+
+
 def render_log() -> str:
     if not LOG.exists():
         return "(waiting for the game)"
-    text = LOG.read_text(encoding="utf-8", errors="replace")
-    return render_log_text(text)
+    console_tail()
+    return render_log_text("")
+
+
+STATS_REPAIR = {"skills cr", "skills crafts", "skills ma", "skills magic"}
 
 
 def without_stats_output(text: str) -> str:
     """Drop stats alias output from the main window text."""
     kept = []
     hiding = False
+    hide_repair = False
     for line in str(text or "").splitlines():
         cmd = echo_command(line)
         if cmd == "stats":
             hiding = True
+            hide_repair = True
             continue
         if hiding:
-            if cmd:
+            if cmd and not (hide_repair and cmd in STATS_REPAIR):
                 hiding = False
+                hide_repair = False
                 kept.append(line)
             continue
         kept.append(line)
     return "\n".join(kept)
 
 
-def render_log_text(text: str) -> str:
-    # The window only shows the recent tail. Scanning the whole console here
-    # made every room change wait on a multi-second pass.
-    if len(text) > 120000:
-        text = text[-120000:]
-    text = without_tell_lines(text)
-    text = without_stats_output(text)
-    if len(text) > 80000:
-        text = text[-80000:]
-    lines = text.splitlines()[-500:]
-    state = {"fg": None, "bg": None, "bold": False}
-    parts = []
-    for line in lines:
-        if line.startswith(">> "):
-            parts.append(f'<span class="cmd">{escape(line)}</span>')
-            state = {"fg": None, "bg": None, "bold": False}
+_render_log = {
+    "chars": 0,
+    "carry": "",
+    "parts": [],
+    "state": {"fg": None, "bg": None, "bold": False},
+    "open_tell": False,
+    "hiding": False,
+    "hide_repair": False,
+}
+
+
+def _render_log_line(line: str, players: set[str]) -> None:
+    """Append one console line to the recent log view."""
+    kind = classify_tell_line(line, players, bool(_render_log["open_tell"]))
+    if kind:
+        _render_log["open_tell"] = kind in ("tell", "wrap", "group", "talker")
+        return
+    _render_log["open_tell"] = False
+    cmd = echo_command(line)
+    if cmd == "stats":
+        _render_log["hiding"] = True
+        _render_log["hide_repair"] = True
+        return
+    if _render_log["hiding"]:
+        if cmd and not (_render_log["hide_repair"] and cmd in STATS_REPAIR):
+            _render_log["hiding"] = False
+            _render_log["hide_repair"] = False
         else:
-            parts.append(colourise(line, state))
-    body = "\n".join(parts)
+            return
+    state = _render_log["state"]
+    if line.startswith(">> "):
+        _render_log["parts"].append(f'<span class="cmd">{escape(line)}</span>')
+        _render_log["state"] = {"fg": None, "bg": None, "bold": False}
+    else:
+        _render_log["parts"].append(colourise(line, state))
+    if len(_render_log["parts"]) > 500:
+        _render_log["parts"] = _render_log["parts"][-500:]
+
+
+def render_log_text(text: str) -> str:
+    """Colour the recent log, rendering only lines added since the last call."""
+    with _RENDER_LOCK:
+        return _render_log_text(text)
+
+
+def _reset_render_log() -> None:
+    _render_log["chars"] = 0
+    _render_log["carry"] = ""
+    _render_log["parts"] = []
+    _render_log["state"] = {"fg": None, "bg": None, "bold": False}
+    _render_log["open_tell"] = False
+    _render_log["hiding"] = False
+    _render_log["hide_repair"] = False
+
+
+def _render_log_text(text: str) -> str:
+    source = ""
+    with _LOG_LOCK:
+        if _log_cache.get("reset_render"):
+            _log_cache["reset_render"] = False
+            reset = True
+        else:
+            reset = False
+        fresh = str(_log_cache.get("fresh") or "")
+        if fresh:
+            _log_cache["fresh"] = ""
+            source = fresh
+    if reset:
+        _reset_render_log()
+    if not source and text and int(_log_cache.get("size") or -1) < 0:
+        # Direct callers still pass the console. Render only what is new.
+        if len(text) < int(_render_log["chars"]):
+            _reset_render_log()
+        start = int(_render_log["chars"])
+        if start == 0 and len(text) > 120000:
+            start = len(text) - 120000
+            cut = text.find("\n", start)
+            start = cut + 1 if cut >= 0 else start
+        source = text[start:]
+        _render_log["chars"] = len(text)
+        _render_log["carry"] = ""
+    data = str(_render_log.get("carry") or "") + source
+    end = data.rfind("\n")
+    chunk = data[: end + 1] if end >= 0 else ""
+    _render_log["carry"] = data[end + 1 :] if end >= 0 else data
+    with TELL_LOCK:
+        try:
+            _tell_load_locked()
+        except Exception:
+            pass
+        players = set(_tell_state["players"])
+    for line in chunk.splitlines():
+        _render_log_line(line, players)
+    parts = list(_render_log["parts"])
+    partial = str(_render_log.get("carry") or "")
+    if partial:
+        # The prompt often arrives without a newline. Show it without consuming it.
+        saved = {
+            "parts": list(_render_log["parts"]),
+            "state": dict(_render_log["state"]),
+            "open_tell": _render_log["open_tell"],
+            "hiding": _render_log["hiding"],
+            "hide_repair": _render_log["hide_repair"],
+        }
+        _render_log_line(partial, players)
+        parts = list(_render_log["parts"])
+        _render_log["parts"] = saved["parts"]
+        _render_log["state"] = saved["state"]
+        _render_log["open_tell"] = saved["open_tell"]
+        _render_log["hiding"] = saved["hiding"]
+        _render_log["hide_repair"] = saved["hide_repair"]
+    body = "\n".join(parts[-500:])
     return body or "(waiting for the game)"
 
 
@@ -6468,11 +7056,14 @@ HUNT_LOGS = (
     ("_longhunt.py", ROOT / "longhunt.log"),
     ("_ankhhunt.py", ROOT / "ankhhunt.log"),
     ("_mapgo.py", ROOT / "mapgo.log"),
+    ("item_hunt.py", ROOT / "itemhunt.log"),
 )
 MAPGO = ROOT / "_mapgo.py"
 MAPGO_STOP = ROOT / "mapgo.stop"
+ITEMHUNT = ROOT / "item_hunt.py"
+ITEMHUNT_STOP = ROOT / "itemhunt.stop"
 MAPGO_PY = r"C:\Python\Python312\python.exe"
-_PROGRESS = {"at": 0.0, "commands": "", "text": ""}
+_PROGRESS = {"at": 0.0, "commands": "", "text": "", "gen": 0}
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
@@ -6492,6 +7083,8 @@ _PROGRESS_BUSY = False
 def _refresh_python_commands() -> None:
     """Refresh the python command list without blocking the spectator event stream."""
     global _PROGRESS_BUSY
+    with _PROGRESS_LOCK:
+        gen = int(_PROGRESS.get("gen") or 0)
     try:
         out = hidden_check_output(
             [
@@ -6506,14 +7099,17 @@ def _refresh_python_commands() -> None:
     except (OSError, subprocess.CalledProcessError):
         out = ""
     with _PROGRESS_LOCK:
-        _PROGRESS["at"] = time.time()
-        _PROGRESS["commands"] = out
+        # A cancel can clear the cache while this scan still lists the walker.
+        if gen == int(_PROGRESS.get("gen") or 0):
+            _PROGRESS["at"] = time.time()
+            _PROGRESS["commands"] = out
         _PROGRESS_BUSY = False
 
 
 def forget_python_commands() -> None:
     """Drop the cached process list so a stopped walker is not still marked running."""
     with _PROGRESS_LOCK:
+        _PROGRESS["gen"] = int(_PROGRESS.get("gen") or 0) + 1
         _PROGRESS["at"] = 0.0
         _PROGRESS["commands"] = ""
 
@@ -6595,14 +7191,25 @@ def qfil_progress() -> str:
         return ""
     newest = None
     newest_mtime = 0.0
-    for path in folder.glob("*.txt"):
+    cutoff = time.time() - 7200
+    try:
+        entries = list(folder.glob("*.txt"))
+    except OSError:
+        entries = []
+    for path in entries:
         try:
-            head = path.read_text(encoding="utf-8", errors="replace")[:400]
+            mtime = path.stat().st_mtime
+        except OSError:
+            continue
+        if mtime < cutoff:
+            continue
+        try:
+            with path.open("r", encoding="utf-8", errors="replace") as handle:
+                head = handle.read(400)
         except OSError:
             continue
         if "_qfil.py" not in head or "status: running" not in head:
             continue
-        mtime = path.stat().st_mtime
         if mtime >= newest_mtime:
             newest = path
             newest_mtime = mtime
@@ -6680,27 +7287,37 @@ def mapgo_hunt_progress() -> str:
     if not name:
         placed = quow_map.place_of(dest_id) or {}
         name = placed.get("name") or dest_id
-    remaining = None
-    fix = current_map_fix()
-    here = fix.get("room_id") or ""
-    if here:
-        live = quow_map.shortest_path(here, dest_id)
-        if live is not None:
-            remaining = len(live)
-    if remaining is None and total is not None:
-        remaining = max(0, total - current)
-    if remaining is None:
-        return ""
+    # The event stream calls this on every update. Locating the room and
+    # recomputing the path here held the log for several seconds.
     if total is None:
-        total = remaining + current
-    done = max(0, total - remaining)
-    return f"{name} {done}/{total}"
+        if current <= 0:
+            return ""
+        total = current
+    if current > total:
+        total = current
+    return f"{name} {current}/{total}"
+
+
+def pidfile_alive(name: str) -> bool:
+    """True when the pid file names a process that is still running."""
+    path = ROOT / name
+    try:
+        pid = int(path.read_text(encoding="utf-8").strip())
+    except (OSError, ValueError):
+        return False
+    return ritual_stall_alive(pid)
 
 
 def hunt_progress() -> str:
     """x/n while a hunt walker or keypad hunt is active. Empty otherwise."""
     commands = python_commands()
-    if "_mapgo.py" in commands or "_hunt_dest.py" in commands or (ROOT / "mapgo.pid").exists():
+    # A finished walker can stay in the cached process list. The pid file is
+    # the live check, so the step bar and the Go button clear when the hunt ends.
+    if pidfile_alive("itemhunt.pid"):
+        text = itemhunt_progress()
+        if text:
+            return text
+    if pidfile_alive("mapgo.pid") or "_hunt_dest.py" in commands:
         text = mapgo_route_progress()
         if text:
             return text
@@ -6753,9 +7370,11 @@ def fight_writer_running() -> bool:
 
 def hunt_walker_running() -> bool:
     """True when a hunt, survey, or map walker is alive."""
+    if pidfile_alive("mapgo.pid") or pidfile_alive("itemhunt.pid"):
+        return True
     out = python_commands()
-    markers = [script for script, _log in HUNT_LOGS]
-    markers.extend(("_qfil.py", "_mapgo.py", "_survey"))
+    markers = [script for script, _log in HUNT_LOGS if script not in ("_mapgo.py", "item_hunt.py")]
+    markers.extend(("_qfil.py", "_survey"))
     for line in out.splitlines():
         low = line.lower()
         if "python" not in low:
@@ -6959,6 +7578,7 @@ def start_hunt(name: str) -> dict:
     name = (name or "").strip()
     if not name:
         return set_plan(message="Keypad planning is idle.")
+    clear_send_stop()
     if hunt_walker_running():
         return set_plan(message="Another hunt walker is running. Stop it before planning.")
     with PLAN_LOCK:
@@ -7004,6 +7624,7 @@ def plan_key(code: str) -> dict:
     cmd = KEY_CMD.get(code or "")
     if not cmd:
         return plan_state()
+    clear_send_stop()
     with PLAN_LOCK:
         if not PLAN["hunt"]:
             PLAN["message"] = "Keypad planning is idle."
@@ -7248,19 +7869,20 @@ def edit_store_body(body: str, name: str, add: bool, holder: str = "") -> str:
             out.extend(lines[index:nxt])
         index = nxt
     if add and not changed:
-        if lines and not any("contains:" in line.lower() or "full with:" in line.lower() for line in lines):
-            rewritten = rewrite_contents_line(" ".join(line.strip() for line in lines if line.strip()), name, True)
-            return rewritten or ("  It contains: " + name + ".")
-        out.append("  It contains: " + name + ".")
-    if not add and not changed and lines and len(lines) <= 3:
-        joined = " ".join(line.strip() for line in lines if line.strip())
-        if "contains:" not in joined.lower() and "full with:" not in joined.lower():
-            return rewrite_contents_line(joined, name, False)
+        kept = "\n".join(line.rstrip() for line in lines).strip()
+        if kept and not kept.startswith("No "):
+            return kept + "\n  It contains: " + name + "."
+        return "  It contains: " + name + "."
+    if not add and not changed:
+        return str(body or "").strip()
     return "\n".join(out).strip()
 
 
 def apply_move_overlay(text: str, panels: dict) -> None:
-    pack_at = latest_echo_at(text, container_commands(text))
+    pack_at = max(
+        latest_echo_at(text, container_commands(text)),
+        latest_echo_at(text, ("stats",)),
+    )
     inv_at = latest_echo_at(text, INV_COMMANDS)
     with MOVE_LOCK:
         if pack_at > int(_move_overlay["pack_at"]):
@@ -7308,6 +7930,15 @@ def run_item_move(name: str, source: str, dest: str) -> dict:
         start = len(console_text())
         if command.startswith("stash "):
             verb = "stash"
+            tries = 0
+            while "don't feel up to stashing anything" in ANSI.sub("", reply or "").lower() and tries < 8:
+                tries += 1
+                time.sleep(10)
+                queued = queue_command(command)
+                if not queued.get("ok"):
+                    return queued
+                reply = wait_queued_reply(command, start)
+                start = len(console_text())
         elif command.startswith("retrieve "):
             verb = "retrieve"
         elif command.startswith("put "):
@@ -7366,8 +7997,24 @@ def run_item_move(name: str, source: str, dest: str) -> dict:
     }
 
 
+SEND_STOP = ROOT / "send.stop"
+
+
+def send_stopped() -> bool:
+    return SEND_STOP.exists()
+
+
+def clear_send_stop() -> None:
+    try:
+        SEND_STOP.unlink()
+    except FileNotFoundError:
+        pass
+
+
 def queue_command(cmd: str) -> dict:
     """Append one emergency command. play_session.py sends it from cmds.txt."""
+    if send_stopped():
+        return {"ok": False, "message": "Emergency stop is holding commands."}
     text = " ".join(str(cmd).splitlines()).strip()
     if not text:
         text = "[[BLANK]]"
@@ -7377,6 +8024,60 @@ def queue_command(cmd: str) -> dict:
         with CMDS.open("a", encoding="utf-8", newline="\n") as handle:
             handle.write(text + "\n")
     return {"ok": True, "message": "Queued: " + text}
+
+
+def clear_command_queue() -> None:
+    """Drop unsent cmds.txt lines. Do not rewrite cmds.txt."""
+    (ROOT / "cmds.skip").write_text("skip", encoding="utf-8")
+
+
+def emergency_stop() -> dict:
+    """Stop every command sender and clear the unsent command queue."""
+    SEND_STOP.write_text("stop", encoding="utf-8")
+    clear_command_queue()
+    MAPGO_STOP.write_text("stop", encoding="utf-8")
+    ITEMHUNT_STOP.write_text("stop", encoding="utf-8")
+    set_fight(busy=False, message="Emergency stop.")
+    killed = stop_senders()
+    return {"ok": True, "killed": killed, "message": "Emergency stop. Nothing is sending."}
+
+
+def stop_senders() -> int:
+    """Kill mud python writers. Leave play_session.py and spectator.py running."""
+    keep = ("play_session.py", "spectator.py", "minimap_stall.py", "exit_stall.py", "_roommap.py")
+    killed = 0
+    try:
+        out = hidden_check_output(
+            [
+                "powershell",
+                "-NoProfile",
+                "-WindowStyle",
+                "Hidden",
+                "-Command",
+                "Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'python' } | ForEach-Object { '{0}`t{1}' -f $_.ProcessId, $_.CommandLine }",
+            ]
+        )
+    except (OSError, subprocess.CalledProcessError):
+        out = ""
+    for line in out.splitlines():
+        pid, _, command = line.partition("\t")
+        pid = pid.strip()
+        low = command.lower()
+        if not pid.isdigit():
+            continue
+        if any(name in low for name in keep):
+            continue
+        if "mud" not in low and "_mapgo" not in low and "_qfil" not in low:
+            continue
+        subprocess.run(
+            ["taskkill", "/PID", pid, "/F"],
+            capture_output=True,
+            text=True,
+            creationflags=NO_WINDOW,
+        )
+        killed += 1
+    forget_python_commands()
+    return killed
 
 
 FIGHT_LOCK = threading.Lock()
@@ -7434,6 +8135,9 @@ def run_manual_fight(name: str) -> None:
         quiet_since = time.time()
         saw_combat = False
         while True:
+            if send_stopped():
+                set_fight(message="Emergency stop.")
+                return
             text = hunt_loop.console()
             low = text[mark:].lower()
             if "your feet run away" in low:
@@ -7474,6 +8178,7 @@ def run_manual_fight(name: str) -> None:
 
 def queue_consider(name: str) -> dict:
     """Queue consider for the selected person in this room."""
+    clear_send_stop()
     target = room_target(name)
     if not target:
         return {"ok": False, "message": "Select someone in this room."}
@@ -7485,6 +8190,7 @@ def queue_consider(name: str) -> dict:
 
 def queue_fight(name: str) -> dict:
     """Start one manual fight. Refuse while a hunt writer is already sending."""
+    clear_send_stop()
     if fight_writer_running():
         return {"ok": False, "message": "Another hunt walker is running."}
     target = room_target(name)
@@ -7498,32 +8204,139 @@ def queue_fight(name: str) -> dict:
     return {"ok": True, "message": "Fighting " + target + "."}
 
 
+def file_stat(path: Path):
+    """Stat a session file. Path.stat on the UNC share was about 35ms a call."""
+    try:
+        return os.stat(path)
+    except OSError:
+        return None
+
+
+_SIZE_LOCK = threading.Lock()
+_SIZE_HANDLES = {}
+
+
+def byte_size(path: Path) -> int:
+    """Current file size from a kept handle. UNC stat was about 35ms a call."""
+    key = str(path)
+    with _SIZE_LOCK:
+        handle = _SIZE_HANDLES.get(key)
+        try:
+            if handle is None or handle.closed:
+                handle = path.open("rb")
+                _SIZE_HANDLES[key] = handle
+            handle.seek(0, 2)
+            return handle.tell()
+        except OSError:
+            try:
+                if handle is not None:
+                    handle.close()
+            except OSError:
+                pass
+            _SIZE_HANDLES[key] = None
+            return -1
+
+
+def _tail_of(text: str, limit: int = 200000) -> str:
+    if len(text) <= limit:
+        return text
+    tail = text[-limit:]
+    cut = tail.find("\n")
+    return tail[cut + 1 :] if cut >= 0 else tail
+
+
+def _remember_console(decoded: str, reset: bool) -> None:
+    """Keep the new console text without copying the whole log on every read."""
+    global _log_gen
+    if reset:
+        _log_cache["parts"] = [decoded] if decoded else []
+        _log_cache["text"] = decoded
+        _log_cache["joined"] = _log_cache["size"]
+        _log_cache["reset_render"] = True
+        seed = decoded[-120000:] if len(decoded) > 120000 else decoded
+        if len(decoded) > len(seed):
+            cut = seed.find("\n")
+            seed = seed[cut + 1 :] if cut >= 0 else seed
+        _log_cache["fresh"] = seed
+        _log_cache["tail"] = _tail_of(decoded)
+    elif decoded:
+        _log_cache["parts"].append(decoded)
+        _log_cache["joined"] = -1
+        _log_cache["fresh"] = str(_log_cache.get("fresh") or "") + decoded
+        _log_cache["tail"] = _tail_of(str(_log_cache.get("tail") or "") + decoded)
+    _log_gen += 1
+    with _LOG_COND:
+        _LOG_COND.notify_all()
+
+
+def _ingest_console_locked() -> None:
+    """Read bytes added since the last ingest. Caller holds _LOG_LOCK."""
+    file_size = byte_size(LOG)
+    if file_size < 0:
+        _log_cache["size"] = -1
+        _log_cache["text"] = ""
+        _log_cache["parts"] = []
+        _log_cache["joined"] = -1
+        _log_cache["tail"] = ""
+        _log_cache["fresh"] = ""
+        return
+    size = int(_log_cache["size"])
+    if file_size == size:
+        return
+    if size < 0 or file_size < size:
+        data = LOG.read_bytes()
+        _log_cache["size"] = len(data)
+        _remember_console(data.decode("utf-8", errors="replace"), True)
+        return
+    with LOG.open("rb") as handle:
+        handle.seek(size)
+        chunk = handle.read()
+        # Record the bytes actually read. A size taken before the read can
+        # sit behind a write that arrived during the read, and the next
+        # poll would append that tail again.
+        _log_cache["size"] = handle.tell()
+    if chunk:
+        _remember_console(chunk.decode("utf-8", errors="replace"), False)
+
+
 def console_text() -> str:
     """Keep the console in memory and read only the bytes added since last time."""
     with _LOG_LOCK:
-        if not LOG.exists():
-            _log_cache["size"] = -1
-            _log_cache["text"] = ""
-            return ""
-        size = _log_cache["size"]
-        file_size = LOG.stat().st_size
-        if file_size == size:
-            return _log_cache["text"]
-        if size < 0 or file_size < size:
-            data = LOG.read_bytes()
-            _log_cache["text"] = data.decode("utf-8", errors="replace")
-            _log_cache["size"] = len(data)
-            return _log_cache["text"]
-        with LOG.open("rb") as handle:
-            handle.seek(size)
-            chunk = handle.read()
-            # Record the bytes actually read. A size taken before the read can
-            # sit behind a write that arrived during the read, and the next
-            # poll would append that tail again.
-            _log_cache["size"] = handle.tell()
-        if chunk:
-            _log_cache["text"] += chunk.decode("utf-8", errors="replace")
-        return _log_cache["text"]
+        _ingest_console_locked()
+        joined = _log_cache.get("joined")
+        if joined is None or int(joined) != int(_log_cache["size"]):
+            _log_cache["text"] = "".join(_log_cache.get("parts") or [])
+            _log_cache["joined"] = _log_cache["size"]
+        return str(_log_cache.get("text") or "")
+
+
+def console_tail(limit: int = 200000) -> str:
+    """Recent console text for the live display. Does not join the whole log."""
+    with _LOG_LOCK:
+        _ingest_console_locked()
+        tail = str(_log_cache.get("tail") or "")
+    if limit >= len(tail):
+        return tail
+    return _tail_of(tail, limit)
+
+
+def console_watch_loop() -> None:
+    """Notice new game text immediately and wake the display stream."""
+    while True:
+        try:
+            with _LOG_LOCK:
+                before = int(_log_cache["size"])
+                _ingest_console_locked()
+                changed = int(_log_cache["size"]) != before
+            if changed:
+                render_log_text("")
+        except Exception:
+            pass
+        time.sleep(0.005)
+
+
+def start_console_watch() -> None:
+    threading.Thread(target=console_watch_loop, daemon=True).start()
 
 
 DAY_TIME = re.compile(
@@ -7547,16 +8360,32 @@ def map_is_day(text: str) -> bool:
         span = min(limit, span * 2)
 
 
+_pending_cache = {"key": None, "value": []}
+
+
 def pending_commands() -> list[str]:
     """Commands written to cmds.txt that the console has not echoed yet."""
+    cmd_size = byte_size(CMDS)
+    log_size = byte_size(LOG)
+    if cmd_size < 0:
+        cmd_size = 0
+    if log_size < 0:
+        log_size = 0
+    cache_key = (cmd_size, log_size)
     with CMD_VIEW_LOCK:
-        if not CMDS.exists():
+        if _pending_cache["key"] == cache_key:
+            return list(_pending_cache["value"])
+        if cmd_size <= 0 and not CMDS.exists():
+            _pending_cache["key"] = cache_key
+            _pending_cache["value"] = []
             return []
-        size = CMDS.stat().st_size
+        size = cmd_size
         if _cmd_cursor["size"] is None or size < _cmd_cursor["size"]:
             _cmd_cursor["size"] = size
             _cmd_cursor["lines"] = []
             _cmd_cursor["console_from"] = len(console_text())
+            _pending_cache["key"] = cache_key
+            _pending_cache["value"] = []
             return []
         if size > _cmd_cursor["size"]:
             with CMDS.open("rb") as handle:
@@ -7564,12 +8393,11 @@ def pending_commands() -> list[str]:
                 chunk = handle.read().decode("utf-8", errors="replace")
             _cmd_cursor["size"] = size
             console_now = console_text()
-            blank_now = console_now.count(">> ''") + console_now.count('>> ""')
             for line in chunk.splitlines():
                 cmd = line.strip()
                 if cmd and cmd != "[[QUITSESSION]]":
                     _cmd_cursor["lines"].append(
-                        {"cmd": cmd, "mark": len(console_now), "blanks": blank_now}
+                        {"cmd": cmd, "mark": len(console_now), "blanks": 0}
                     )
         raw = console_text()
         # Match echoes in command order from the console position at spectator
@@ -7607,26 +8435,93 @@ def pending_commands() -> list[str]:
             if found < 0 and index > last_echoed
         ]
         _cmd_cursor["lines"] = still
-        return [item["cmd"] for item in still if item["cmd"] != "[[BLANK]]"]
+        value = [item["cmd"] for item in still if item["cmd"] not in ("[[BLANK]]", "stats")]
+        _pending_cache["key"] = cache_key
+        _pending_cache["value"] = value
+        return list(value)
+
+
+_log_view = {"key": None, "body": None}
+_LOG_VIEW_LOCK = threading.Lock()
+
+
+def live_log() -> dict:
+    """Log and vitals for the current console, without waiting on hover panels."""
+    size = byte_size(LOG)
+    key = size if size >= 0 else None
+    with _LOG_VIEW_LOCK:
+        if key == _log_view["key"] and _log_view["body"] is not None:
+            body = dict(_log_view["body"])
+        else:
+            raw = console_tail() if key else ""
+            summary = fight_summary(raw)
+            body = {
+                "log": render_log_text(""),
+                "fight": summary["fight"],
+                "tone": summary["tone"],
+                "hp_pct": summary["hp_pct"],
+                "gp_pct": summary["gp_pct"],
+                "hp": summary["hp"],
+                "hp_max": summary["hp_max"],
+                "gp": summary["gp"],
+                "gp_max": summary["gp_max"],
+                "xp": summary["xp"],
+                "burden_pct": burden_percent(raw),
+                "exits": current_exits(raw),
+                "street": cheap_street(raw),
+                "vaultHere": current_vault(raw),
+                "day": map_is_day(raw),
+                "people": room_people(raw),
+            "fighting": hunt_loop.still_fighting(raw[-30000:]),
+            "tellSeq": tell_seq(),
+            "tellAlertSeq": tell_alert_seq(),
+            "statsPending": bool(_hover_snap.get("pending")),
+        }
+            _log_view["key"] = key
+            _log_view["body"] = body
+            body = dict(body)
+    held = _view_body or {}
+    if held.get("panels") is not None:
+        body["panels"] = held["panels"]
+    for field in ("map", "map_stamp", "map_path", "map_mark", "statsPending"):
+        if field in held:
+            body[field] = held[field]
+    body["statsPending"] = bool(_hover_snap.get("pending"))
+    return body
 
 
 def live_view() -> dict:
     """Render the log once per console change. SSE clients share that result."""
-    global _view_key, _view_body
-    if LOG.exists():
-        stat = LOG.stat()
-        key = (stat.st_mtime_ns, stat.st_size, tell_seq())
+    global _view_key, _view_body, _view_seq
+    size = byte_size(LOG)
+    if size >= 0:
+        key = (size, tell_seq())
     else:
         key = None
     with VIEW_LOCK:
         if key == _view_key and _view_body is not None:
             return _view_body
         raw = console_text() if key else ""
+        arm_speedwalk_map(raw)
         map_path = daftjunk_minimap.advance(raw)
         summary = fight_summary(raw)
         map_stamp = daftjunk_minimap.stamp(raw)
+        # The exit watcher reads this file. Write it before hover panels, which
+        # can take many seconds and otherwise leave the marker one room behind.
+        fix = daftjunk_minimap.locate(raw)
+        try:
+            (ROOT / "map-fix.json").write_text(
+                json.dumps({
+                    "room_id": fix.get("room_id") or "",
+                    "name": fix.get("name") or "",
+                    "stamp": map_stamp or "",
+                }),
+                encoding="utf-8",
+            )
+        except OSError:
+            pass
         body = {
-            "log": render_log_text(raw),
+            "log": render_log_text(""),
             "fight": summary["fight"],
             "tone": summary["tone"],
             "hp_pct": summary["hp_pct"],
@@ -7646,6 +8541,7 @@ def live_view() -> dict:
             "vaultHere": current_vault(raw),
             "day": map_is_day(raw),
             "panels": hover_panels(raw),
+            "statsPending": bool(_hover_snap.get("pending")),
             "people": room_people(raw),
             "fighting": hunt_loop.still_fighting(raw[-30000:]),
             "tellSeq": tell_seq(),
@@ -7653,6 +8549,7 @@ def live_view() -> dict:
         }
         _view_key = key
         _view_body = body
+        _view_seq += 1
         return body
 
 
@@ -7674,6 +8571,10 @@ def map_id_of(fix: dict) -> int | None:
     name = Path(image).name.lower() if image else ""
     for map_id, (_label, filename) in quow_map.MAPS.items():
         if filename.lower() == name:
+            return int(map_id)
+    label = fix.get("map") or ""
+    for map_id, (map_label, _filename) in quow_map.MAPS.items():
+        if map_label == label or map_label.replace(" ", "_") == label:
             return int(map_id)
     return None
 
@@ -7730,9 +8631,9 @@ def fullmap_state(view: str = "building") -> dict:
             "x": int(anchor["x"]),
             "y": int(anchor["y"]),
         }
-    elif fix.get("room_id") and fix.get("x") is not None:
+    elif fix.get("x") is not None and fix.get("y") is not None:
         here = {
-            "room_id": fix.get("room_id"),
+            "room_id": fix.get("room_id") or "",
             "name": fix.get("name") or "",
             "x": int(fix["x"]),
             "y": int(fix["y"]),
@@ -7780,12 +8681,41 @@ def fullmap_path(room_id: str) -> dict:
     }
 
 
+def itemhunt_progress() -> str:
+    """Shop count while an item hunt is walking."""
+    path = ROOT / "itemhunt.log"
+    if not path.exists():
+        return ""
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    total = 0
+    seen = 0
+    for line in lines:
+        started = re.match(r"ITEM HUNT .+ shops=(\d+)$", line)
+        if started:
+            total = int(started.group(1))
+            seen = 0
+            continue
+        if line.startswith("SHOP "):
+            seen += 1
+    tail = "\n".join(lines[-8:])
+    if "DONE" in tail or "FAULT" in tail or "HALT" in tail:
+        return ""
+    if total <= 0:
+        return "Item hunt"
+    shown = seen if seen else 1
+    if shown > total:
+        shown = total
+    return f"Item hunt {shown}/{total}"
+
+
 def map_walker_running() -> bool:
-    return any("_mapgo.py" in line.lower() for line in python_commands().splitlines())
+    """True only while the map walker process named by its pid file is alive."""
+    return pidfile_alive("mapgo.pid") or pidfile_alive("itemhunt.pid")
 
 
 def stop_map_walker() -> dict:
     MAPGO_STOP.write_text("stop", encoding="utf-8")
+    ITEMHUNT_STOP.write_text("stop", encoding="utf-8")
     killed = 0
     try:
         out = hidden_check_output(
@@ -7795,7 +8725,7 @@ def stop_map_walker() -> dict:
                 "-WindowStyle",
                 "Hidden",
                 "-Command",
-                "Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'python' -and $_.CommandLine -match '_mapgo.py' } | ForEach-Object { $_.ProcessId }",
+                "Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'python' -and ($_.CommandLine -match '_mapgo.py' -or $_.CommandLine -match 'item_hunt.py') } | ForEach-Object { $_.ProcessId }",
             ]
         )
     except (OSError, subprocess.CalledProcessError):
@@ -7819,10 +8749,28 @@ def start_map_walker(body: dict) -> dict:
     mode = str(body.get("mode") or "").strip().lower()
     room_id = str(body.get("room_id") or "").strip()
     hunt = str(body.get("hunt") or "").strip()
-    if mode not in ("speedwalk", "hunt", "route", "survey"):
+    if mode not in ("speedwalk", "hunt", "route", "survey", "itemhunt"):
         return {"ok": False, "running": False, "message": "Choose a map mode first."}
+    clear_send_stop()
     if hunt_walker_running() or map_walker_running():
         return {"ok": False, "running": map_walker_running(), "message": "Another hunt or survey walker is already running."}
+    if mode == "itemhunt":
+        items = str(body.get("items") or "").strip()
+        if not items:
+            return {"ok": False, "running": False, "message": "Enter the item names, comma separated."}
+        if ITEMHUNT_STOP.exists():
+            ITEMHUNT_STOP.unlink()
+        if MAPGO_STOP.exists():
+            MAPGO_STOP.unlink()
+        visited = ROOT / "item-hunt-visited.json"
+        if visited.exists():
+            visited.unlink()
+        subprocess.Popen(
+            [MAPGO_PY, "-u", str(ITEMHUNT), "run", items],
+            cwd=str(ROOT),
+            creationflags=NO_WINDOW,
+        )
+        return {"ok": True, "running": True, "message": "Started item hunt."}
     if mode in ("speedwalk", "hunt"):
         path = fullmap_path(room_id)
         if not path.get("ok"):
@@ -7850,12 +8798,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith("/minimap.png"):
             raw = ""
-            try:
-                raw = console_text()
-            except Exception:
-                raw = ""
             query = parse_qs(urlparse(self.path).query)
             stamp = (query.get("v") or [""])[0]
+            # A stamp already names the crop. Do not re-read placement for it.
+            if not stamp:
+                try:
+                    raw = console_text()
+                except Exception:
+                    raw = ""
             data = daftjunk_minimap.crop_stamp(raw, stamp)
             self.send_response(200)
             self.send_header("Content-Type", "image/png")
@@ -7916,7 +8866,10 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(data)
             return
         if self.path.startswith("/tells"):
-            data = json.dumps(tell_payload()).encode("utf-8")
+            query = parse_qs(urlparse(self.path).query)
+            since_text = (query.get("since") or ["0"])[0]
+            since = int(since_text) if str(since_text).isdigit() else 0
+            data = json.dumps(tell_payload(since)).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
@@ -7940,25 +8893,42 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             last = None
             last_sig = None
+            last_size = None
             try:
                 while True:
-                    size = LOG.stat().st_size if LOG.exists() else 0
-                    mtime = LOG.stat().st_mtime_ns if LOG.exists() else 0
+                    size = byte_size(LOG)
+                    if size < 0:
+                        size = 0
+                    mtime = size
+                    # Fight text has to reach the screen before hover, map, and
+                    # panel work. Those rebuilds were holding the log for seconds.
+                    step = hunt_progress()
+                    if size != last_size:
+                        packet = live_log()
+                        packet["plan"] = plan_state()
+                        packet["fightjob"] = fight_state()
+                        packet["huntstep"] = step
+                        encoded = json.dumps(packet)
+                        if encoded != last:
+                            self.wfile.write(f"data: {encoded}\n\n".encode("utf-8"))
+                            self.wfile.flush()
+                            last = encoded
+                        last_size = size
                     sig = (
                         size,
                         mtime,
+                        _view_seq,
                         tell_seq(),
                         plan_state().get("message"),
                         fight_state().get("busy") if isinstance(fight_state(), dict) else fight_state(),
-                        hunt_progress(),
+                        step,
                         tuple(pending_commands()),
                     )
                     if sig != last_sig:
-                        view = live_view()
-                        packet = dict(view)
+                        packet = live_log()
                         packet["plan"] = plan_state()
                         packet["fightjob"] = fight_state()
-                        packet["huntstep"] = hunt_progress()
+                        packet["huntstep"] = step
                         packet["pending"] = pending_commands()
                         encoded = json.dumps(packet)
                         if encoded != last:
@@ -7966,7 +8936,12 @@ class Handler(BaseHTTPRequestHandler):
                             self.wfile.flush()
                             last = encoded
                         last_sig = sig
-                    time.sleep(0.1)
+                        last_size = size
+                    with _LOG_COND:
+                        seen = _log_gen
+                    if seen == _log_gen:
+                        with _LOG_COND:
+                            _LOG_COND.wait(0.02)
             except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, TimeoutError, OSError):
                 return
             return
@@ -7985,7 +8960,11 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(raw.decode("utf-8") or "{}")
         except json.JSONDecodeError:
             body = {}
-        if self.path.startswith("/cmd"):
+        if self.path.startswith("/stop"):
+            payload = emergency_stop()
+        elif self.path.startswith("/cmd"):
+            # A typed command is the user asking to send again.
+            clear_send_stop()
             payload = queue_command(str(body.get("cmd", "")))
         elif self.path.startswith("/plan/start"):
             payload = start_hunt(str(body.get("name", "")))
@@ -8005,6 +8984,11 @@ class Handler(BaseHTTPRequestHandler):
             payload = start_map_walker(body)
         elif self.path.startswith("/fullmap/cancel"):
             payload = stop_map_walker()
+        elif self.path.startswith("/minimap/missing"):
+            import minimap_stall
+
+            minimap_stall.note_client(bool(body.get("missing")))
+            payload = {"ok": True}
         else:
             payload = {"message": "Unknown planner path."}
         data = json.dumps(payload).encode("utf-8")
@@ -8028,6 +9012,10 @@ class DualServer(ThreadingHTTPServer):
 
 
 if __name__ == "__main__":
+    start_console_watch()
     start_hover_watch()
     start_tell_watch()
+    start_view_watch()
+    start_minimap_stall()
+    start_exit_stall()
     DualServer(("::", PORT), Handler).serve_forever()
